@@ -4,7 +4,7 @@ Tags: updraftplus, backup, pulizia, manutenzione
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.1
+Stable tag: 2.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,7 @@ UpdraftPlus non elimina da solo i propri backup intermedi automatici ("Backup au
 
 * **Backup pre-aggiornamento** – tutti tranne i più recenti N
 * **Backup regolari** – facoltativo, tutti tranne i più recenti N
+* **Età minima** – facoltativo: i set vengono eliminati solo se sono anche più vecchi di X giorni
 * **In locale e in remoto** (Google Drive, Dropbox, S3, FTP, OneDrive, …)
 
 Con modalità simulazione per provare senza rischi. Per sicurezza il plugin non fa nulla finché le impostazioni non sono state salvate almeno una volta. Le impostazioni si trovano in **Impostazioni → Cleaner for UpdraftPlus**.
@@ -32,6 +33,13 @@ Plugin indipendente – non affiliato né approvato da UpdraftPlus o Team Updraf
 Gli aggiornamenti vengono recuperati automaticamente dal repository GitHub, non serve alcun server di aggiornamento separato.
 
 == Changelog ==
+
+= 2.7.1 =
+* Correzione: con la pagina delle impostazioni aperta veniva evidenziata la voce di menu sbagliata (UpdraftPlus) – l'indirizzo della pagina ora è options-general.php?page=udpc-cleaner, il vecchio indirizzo viene reindirizzato
+
+= 2.7.0 =
+* Novità: regola di retention "Età minima" – un set viene eliminato solo se non è tra i più recenti N ed è più vecchio di X giorni (separata per backup pre-aggiornamento e regolari, predefinito 0 = disattivata)
+* La panoramica mostra se un set viene mantenuto per il numero o per l'età minima
 
 = 2.6.1 =
 * Rinominato in "Cleaner for UpdraftPlus"; aggiunta una nota che il plugin è indipendente e non affiliato a UpdraftPlus
@@ -62,6 +70,12 @@ Gli aggiornamenti vengono recuperati automaticamente dal repository GitHub, non 
 La cronologia dettagliata delle versioni precedenti è nel codice del plugin (costante UDPC_CHANGELOG) e nella [cronologia dei commit su GitHub](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.7.1 =
+Corregge l'evidenziazione errata del menu. L'indirizzo della pagina delle impostazioni è cambiato; il vecchio indirizzo viene reindirizzato.
+
+= 2.7.0 =
+Nuova regola di retention facoltativa "Età minima". Con i valori predefiniti (0) il comportamento esistente non cambia.
 
 = 2.6.1 =
 Solo cambio di nome e avviso, nessuna modifica funzionale.

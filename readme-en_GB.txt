@@ -4,7 +4,7 @@ Tags: updraftplus, backup, cleanup, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.1
+Stable tag: 2.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,7 @@ UpdraftPlus does not delete its automatic intermediate backups ("Automatic backu
 
 * **Pre-update backups** – all except the newest N
 * **Regular backups** – optional, all except the newest N
+* **Minimum age** – optional: sets are only deleted if they are also older than X days
 * **Locally and remotely** (Google Drive, Dropbox, S3, FTP, OneDrive, …)
 
 Includes a simulation mode for safe testing. For safety, the plugin does nothing until the settings have been saved once. You will find the settings under **Settings → Cleaner for UpdraftPlus**.
@@ -32,6 +33,13 @@ Independent plugin – not affiliated with or endorsed by UpdraftPlus or Team Up
 Updates are fetched automatically from the GitHub repository, no separate update server needed.
 
 == Changelog ==
+
+= 2.7.1 =
+* Fix: with the settings page open, the wrong admin menu item (UpdraftPlus) was highlighted – the page address is now options-general.php?page=udpc-cleaner, the old address redirects
+
+= 2.7.0 =
+* New: "Minimum age" retention rule – a set is only deleted if it is not among the newest N and is older than X days (separate for pre-update and regular backups, default 0 = off)
+* The overview shows whether a set is kept because of the count or because of the minimum age
 
 = 2.6.1 =
 * Renamed to "Cleaner for UpdraftPlus"; added a note that the plugin is independent and not affiliated with UpdraftPlus
@@ -62,6 +70,12 @@ Updates are fetched automatically from the GitHub repository, no separate update
 The detailed history of earlier versions is in the plugin code (constant UDPC_CHANGELOG) and the [GitHub commit history](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.7.1 =
+Fixes the wrong menu highlighting. The settings page address has changed; the old address redirects.
+
+= 2.7.0 =
+New optional retention rule "Minimum age". With the default values (0), nothing changes in the existing behavior.
 
 = 2.6.1 =
 Name change and notice only, no functional change.

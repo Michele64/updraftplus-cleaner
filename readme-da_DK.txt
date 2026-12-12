@@ -4,7 +4,7 @@ Tags: updraftplus, sikkerhedskopi, oprydning, vedligeholdelse
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.1
+Stable tag: 2.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,7 @@ UpdraftPlus sletter ikke selv sine automatiske mellemliggende sikkerhedskopier (
 
 * **Sikkerhedskopier før opdatering** – alle undtagen de nyeste N
 * **Almindelige sikkerhedskopier** – valgfrit, alle undtagen de nyeste N
+* **Mindstealder** – valgfrit: sæt slettes kun, hvis de desuden er ældre end X dage
 * **Lokalt og eksternt** (Google Drive, Dropbox, S3, FTP, OneDrive, …)
 
 Med simuleringstilstand til sikker afprøvning. Af sikkerhedshensyn gør pluginet først noget, når indstillingerne er gemt én gang. Indstillingerne findes under **Indstillinger → Cleaner for UpdraftPlus**.
@@ -32,6 +33,13 @@ Uafhængigt plugin – ikke tilknyttet eller godkendt af UpdraftPlus eller Team 
 Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdateringsserver er nødvendig.
 
 == Changelog ==
+
+= 2.7.1 =
+* Fix: Når indstillingssiden var åben, blev det forkerte menupunkt (UpdraftPlus) fremhævet i admin-menuen – sidens adresse er nu options-general.php?page=udpc-cleaner, den gamle adresse omdirigerer
+
+= 2.7.0 =
+* Nyt: opbevaringsreglen "Mindstealder" – et sæt slettes kun, hvis det ikke er blandt de nyeste N og er ældre end X dage (adskilt for sikkerhedskopier fra før opdatering og almindelige, standard 0 = fra)
+* Oversigten viser, om et sæt beholdes på grund af antallet eller på grund af mindstealderen
 
 = 2.6.1 =
 * Omdøbt til "Cleaner for UpdraftPlus"; tilføjet en note om, at pluginet er uafhængigt og ikke tilknyttet UpdraftPlus
@@ -62,6 +70,12 @@ Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdatering
 Den detaljerede historik for tidligere versioner findes i plugin-koden (konstanten UDPC_CHANGELOG) og i [GitHub-commit-historikken](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.7.1 =
+Rettet forkert menufremhævning. Indstillingssidens adresse er ændret; den gamle adresse omdirigerer.
+
+= 2.7.0 =
+Ny valgfri opbevaringsregel "Mindstealder". Med standardværdierne (0) ændres den hidtidige adfærd ikke.
 
 = 2.6.1 =
 Kun navneændring og note, ingen funktionsændring.

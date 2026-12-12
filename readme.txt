@@ -4,7 +4,7 @@ Tags: updraftplus, backup, bereinigung, wartung
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.1
+Stable tag: 2.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,7 @@ UpdraftPlus löscht automatische Zwischensicherungen („Automatische Sicherung 
 
 * **Pre-Update-Sicherungen** – alle außer den neuesten N
 * **Reguläre Sicherungen** – optional, alle außer den neuesten N
+* **Mindestalter** – optional: Sets werden nur gelöscht, wenn sie zusätzlich älter als X Tage sind
 * **Lokal und remote** (Google Drive, Dropbox, S3, FTP, OneDrive, …)
 
 Mit Simulationsmodus zum gefahrlosen Ausprobieren. Aus Sicherheitsgründen tut das Plugin erst etwas, nachdem die Einstellungen einmal gespeichert wurden. Die Einstellungen finden sich unter **Einstellungen → Cleaner for UpdraftPlus**.
@@ -32,6 +33,13 @@ Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und n
 Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlicher Update-Server nötig.
 
 == Changelog ==
+
+= 2.7.1 =
+* Fix: Bei geöffneter Einstellungsseite wurde im Admin-Menü der falsche Punkt (UpdraftPlus) hervorgehoben – die Seiten-Adresse lautet jetzt options-general.php?page=udpc-cleaner, die alte Adresse leitet weiter
+
+= 2.7.0 =
+* Neu: Retention-Regel „Mindestalter" – ein Set wird nur gelöscht, wenn es nicht zu den neuesten N gehört und älter als X Tage ist (getrennt für Pre-Update- und reguläre Sicherungen, Standard 0 = aus)
+* Die Übersicht zeigt, ob ein Set wegen der Anzahl oder wegen des Mindestalters behalten wird
 
 = 2.6.1 =
 * Umbenannt in „Cleaner for UpdraftPlus"; Hinweis, dass das Plugin unabhängig und nicht mit UpdraftPlus verbunden ist
@@ -62,6 +70,12 @@ Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlich
 Der ausführliche Verlauf früherer Versionen steht im Plugin-Code (Konstante UDPC_CHANGELOG) und im [GitHub-Commit-Verlauf](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.7.1 =
+Behebt die falsche Menü-Hervorhebung. Die Adresse der Einstellungsseite hat sich geändert, die alte Adresse leitet weiter.
+
+= 2.7.0 =
+Neue optionale Retention-Regel „Mindestalter". Mit den Standardwerten (0) ändert sich nichts am bisherigen Verhalten.
 
 = 2.6.1 =
 Nur Namensänderung und Hinweis, keine Funktionsänderung.

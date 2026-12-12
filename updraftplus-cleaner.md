@@ -1,6 +1,8 @@
 # Cleaner for UpdraftPlus – Anleitung und Entwicklerhinweise
 
-Aktuelle Version: **2.6.1** (Schema `major.minor.patch`; die Versionsnummer steht nur im Plugin-Header, `UDPC_VERSION` wird daraus gelesen) · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
+**Version:** 2.7.1
+
+Schema `major.minor.patch`; die Versionsnummer wird beim Entwickeln in alle Dateien geschrieben (Plugin-Header, `readme.txt`, `readme-{locale}.txt`, `README.md`, diese Datei), `UDPC_VERSION` wird aus dem Plugin-Header gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
 
 > Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und nicht von ihnen unterstützt. Der frühere Name war „UpdraftPlus Cleaner"; Ordner, Slug und interne Namen sind unverändert geblieben.
 
@@ -14,6 +16,7 @@ Das Plugin bereinigt automatisch:
 
 - **Pre-Update-Sicherungen** – alle außer den neuesten N
 - **Reguläre Sicherungen** – optional, alle außer den neuesten N
+- **Mindestalter** – optional, je Typ getrennt: Sets werden nur gelöscht, wenn sie zusätzlich älter als X Tage sind (siehe „Retention-Regel")
 - **Lokal und remote** (Dropbox, Google Drive, S3, FTP, OneDrive, …)
 
 ---
@@ -49,7 +52,9 @@ Nach der Aktivierung erscheint die Warnung **„Noch nicht konfiguriert"** – d
 | Einstellung | Standard | Bedeutung |
 |---|---|---|
 | Pre-Update-Sets behalten | 1 | Neueste N „Automatische Sicherung vor Update"-Sets bleiben. Empfehlung 1, sonst verdrängen sie reguläre Sicherungen. |
+| Pre-Update: Mindestalter (Tage) | 0 | 0 = aus. Größer 0 = ein Pre-Update-Set wird erst gelöscht, wenn es älter als diese Anzahl Tage ist (zusätzlich zur Anzahl-Regel). |
 | Reguläre Sicherungen behalten | 0 | 0 = reguläre Sicherungen nicht bereinigen (UpdraftPlus verwaltet sie selbst). Größer 0 = nur die neuesten N behalten. |
+| Reguläre: Mindestalter (Tage) | 0 | 0 = aus. Wirkt nur, wenn „Reguläre Sicherungen behalten" größer als 0 ist. |
 | Remote-Backups löschen | an | Auch auf Remote-Speichern löschen; aus = nur lokale Dateien. |
 | Automatisch bereinigen | an | WP-Cron-Job aktivieren. |
 | Häufigkeit | täglich | stündlich, zweimal täglich, täglich, wöchentlich. |
@@ -58,6 +63,23 @@ Nach der Aktivierung erscheint die Warnung **„Noch nicht konfiguriert"** – d
 > Bei Hostern mit echtem Server-Cronjob (z. B. one.com) wird der nächste Termin nicht angezeigt, die Bereinigung läuft trotzdem.
 
 Die rechte Spalte zeigt alle Sicherungen mit Typ, Diensten und Status (behalten / wird gelöscht) sowie das Log der letzten Läufe.
+
+---
+
+## Retention-Regel (ab 2.7.0)
+
+Je Typ (Pre-Update, regulär) gilt dieselbe Regel. Ein Set wird **nur gelöscht, wenn beide Bedingungen zutreffen**:
+
+1. Es gehört **nicht** zu den neuesten N Sets seines Typs (Rang > N).
+2. Es ist **älter** als das Mindestalter in Tagen (0 = Altersregel aus).
+
+Beispiel (N = 1, Mindestalter 30): Pre-Update-Sets von vor 1, 5, 20 und 40 Tagen → nur das 40 Tage alte wird gelöscht; die 5 und 20 Tage alten bleiben, weil sie jünger als 30 Tage sind. Mit Mindestalter 0 (Standard) würden alle außer dem neuesten gelöscht – exakt das Verhalten früherer Versionen, bestehende Seiten ändern sich also nicht.
+
+- Die Anzahl N schützt immer: die neuesten N Sets bleiben unabhängig vom Alter erhalten.
+- Das Alter wird am Zeitstempel des Sets in der UpdraftPlus-Historie gemessen; genau X Tage alte Sets gelten bereits als „älter".
+- Die Altersregel allein bereinigt **keine** regulären Sicherungen: bei „Reguläre Sicherungen behalten" = 0 bleibt alles unberührt.
+- Der Simulationsmodus und die Übersichtstabelle verwenden dieselbe Entscheidungsfunktion (`udpc_retention_decision()`); die Tabelle zeigt „Behalten (jünger als X Tage)", wenn ein Set nur wegen des Mindestalters bleibt.
+- Die Regel „Alter ODER Anzahl" (strengere gewinnt) gibt es bewusst nicht: sie würde nach einem Update-Marathon frische Sets löschen.
 
 ---
 
@@ -93,7 +115,7 @@ Unterstützt: Google Drive, Dropbox, Amazon S3, S3-kompatibel, FTP, SFTP, OneDri
 - `languages/` – `.pot`, `.po`, `.mo` für en_US, en_GB, da_DK, it_IT, fr_FR
 - `readme.txt`, `readme-{locale}.txt` – Quelle für das „Details anzeigen"-Popup (lokalisiert)
 - `vendor/plugin-update-checker/` – Updates über GitHub
-- `bump-version.sh` – Version setzen, optional committen, pushen, Release erstellen
+- `release.sh` – Version aus `README.md` lesen, mit `<projekt>.md`, Plugin-Header und readmes abgleichen, committen, pushen, Release erstellen (ändert selbst keine Dateien)
 - `.gitignore`, `.gitattributes` – `export-ignore` hält Doku, Skript und `.po`/`.pot` aus dem Release-ZIP
 
 ### Neue Version veröffentlichen
@@ -102,7 +124,8 @@ Unterstützt: Google Drive, Dropbox, Amazon S3, S3-kompatibel, FTP, SFTP, OneDri
 2. Changelog-Eintrag `= x.y.z =` in `readme.txt` und allen `readme-{locale}.txt` ergänzen, Upgrade Notice falls nötig
 3. Neue Version oben in `udpc_get_changelog()` eintragen (übersetzbar mit `__()`); ältere Einträge bleiben in `UDPC_CHANGELOG`
 4. Neue oder geänderte Texte in `.pot`, `.po` und `.mo` (en, da, it, fr) nachziehen
-5. `./bump-version.sh x.y.z --yes --release` – setzt die Version (Header, readmes), committet, pusht und erstellt das GitHub-Release `vx.y.z` mit dem Changelog-Text (setzt `gh auth login` voraus)
+5. Neue Version überall eintragen (Plugin-Header, `Stable tag` in `readme.txt` und `readme-{locale}.txt`, `**Version:**`-Zeile in `README.md` und `updraftplus-cleaner.md`)
+6. `./release.sh --yes --release` – prüft, dass die Version überall gleich ist, committet, pusht und erstellt das GitHub-Release `vx.y.z` mit dem Changelog-Text (setzt `gh auth login` voraus; `./release.sh --check` prüft nur)
 
 ### Hinweise
 
@@ -116,6 +139,8 @@ Unterstützt: Google Drive, Dropbox, Amazon S3, S3-kompatibel, FTP, SFTP, OneDri
 
 | Version | Wichtigste Änderung |
 |---------|---------------------|
+| 2.7.1 | Fix: falscher Menüpunkt (UpdraftPlus) im Admin-Menü hervorgehoben; Seiten-Adresse jetzt `options-general.php?page=udpc-cleaner` (alte Adresse leitet weiter) |
+| 2.7.0 | Retention-Regel „Mindestalter" (Tage) für Pre-Update- und reguläre Sicherungen, Statusanzeige „jünger als X Tage" |
 | 2.6.1 | Umbenannt in „Cleaner for UpdraftPlus", Hinweis auf Unabhängigkeit |
 | 2.6.0 | Updates über GitHub, Übersetzungen (en/da/it/fr), Fix: Feld „Reguläre Sicherungen behalten", Zeitzone, Nonce, uninstall.php |
 | 2.5.x | Reguläre Sicherungen optional bereinigen, gemeinsame Übersicht |

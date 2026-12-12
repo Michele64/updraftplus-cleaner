@@ -4,7 +4,7 @@ Tags: updraftplus, sauvegarde, nettoyage, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.6.1
+Stable tag: 2.7.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,7 @@ UpdraftPlus ne supprime pas lui-même ses sauvegardes intermédiaires automatiqu
 
 * **Sauvegardes avant mise à jour** – toutes sauf les N plus récentes
 * **Sauvegardes régulières** – facultatif, toutes sauf les N plus récentes
+* **Âge minimum** – facultatif : les jeux ne sont supprimés que s'ils ont aussi plus de X jours
 * **En local et à distance** (Google Drive, Dropbox, S3, FTP, OneDrive, …)
 
 Avec un mode simulation pour tester sans risque. Par sécurité, l'extension ne fait rien tant que les réglages n'ont pas été enregistrés une fois. Les réglages se trouvent sous **Réglages → Cleaner for UpdraftPlus**.
@@ -32,6 +33,13 @@ Extension indépendante – non affiliée à UpdraftPlus ou Team Updraft, ni app
 Les mises à jour sont récupérées automatiquement depuis le dépôt GitHub — aucun serveur de mise à jour séparé n'est nécessaire.
 
 == Changelog ==
+
+= 2.7.1 =
+* Correction : lorsque la page de réglages était ouverte, le mauvais élément du menu d'administration (UpdraftPlus) était mis en surbrillance – l'adresse de la page est désormais options-general.php?page=udpc-cleaner, l'ancienne adresse redirige
+
+= 2.7.0 =
+* Nouveau : règle de rétention « Âge minimum » – un jeu n'est supprimé que s'il ne fait pas partie des N plus récents et a plus de X jours (séparée pour les sauvegardes avant mise à jour et régulières, par défaut 0 = désactivée)
+* L'aperçu indique si un jeu est conservé en raison du nombre ou de l'âge minimum
 
 = 2.6.1 =
 * Renommé en « Cleaner for UpdraftPlus » ; ajout d'une mention indiquant que l'extension est indépendante et non affiliée à UpdraftPlus
@@ -62,6 +70,12 @@ Les mises à jour sont récupérées automatiquement depuis le dépôt GitHub �
 L'historique détaillé des versions antérieures se trouve dans le code de l'extension (constante UDPC_CHANGELOG) et dans l'[historique des commits GitHub](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.7.1 =
+Corrige la mise en surbrillance erronée du menu. L'adresse de la page de réglages a changé ; l'ancienne adresse redirige.
+
+= 2.7.0 =
+Nouvelle règle de rétention facultative « Âge minimum ». Avec les valeurs par défaut (0), le comportement existant ne change pas.
 
 = 2.6.1 =
 Changement de nom et mention uniquement, aucune modification fonctionnelle.

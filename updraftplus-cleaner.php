@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Cleaner for UpdraftPlus
  * Description:       Löscht automatisch veraltete UpdraftPlus-Sicherungen lokal UND auf Remote-Speichern (Google Drive, S3, Dropbox, …). Unabhängiges Plugin, nicht mit UpdraftPlus verbunden.
- * Version:           2.6.1
+ * Version:           2.7.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -56,11 +56,14 @@ if ( file_exists( __DIR__ . '/vendor/plugin-update-checker/plugin-update-checker
     );
 }
 
-// Die Versionsnummer steht nur im Plugin-Header (eine Stelle, von bump-version.sh gepflegt).
+// Die Versionsnummer steht nur im Plugin-Header (eine Stelle im Code; release.sh prüft sie gegen die Dokumentation).
 $udpc_header = get_file_data( __FILE__, [ 'Version' => 'Version' ] );
 define( 'UDPC_VERSION',   $udpc_header['Version'] );
 unset( $udpc_header );
-define( 'UDPC_SLUG',      'updraftplus-cleaner' );
+// Slug der Einstellungsseite. Bewusst OHNE das Präfix "updraftplus": Menü-Hervorhebung und Skripte
+// anderer Plugins reagieren auf Seiten-Slugs, die mit "updraftplus" beginnen bzw. es enthalten.
+define( 'UDPC_SLUG',      'udpc-cleaner' );
+define( 'UDPC_LEGACY_SLUG', 'updraftplus-cleaner' ); // Slug bis 2.7.0, wird weitergeleitet
 define( 'UDPC_OPTION',    'udpc_settings' );
 define( 'UDPC_CRON_HOOK', 'udpc_scheduled_cleanup' );
 
@@ -211,6 +214,13 @@ add_action( 'init', function () {
  */
 function udpc_get_changelog() {
     $current = [
+        '2.7.1' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Fix: Bei geöffneter Einstellungsseite wurde im Admin-Menü der falsche Punkt (UpdraftPlus) hervorgehoben – die Seiten-Adresse lautet jetzt options-general.php?page=udpc-cleaner, die alte Adresse leitet weiter', 'updraftplus-cleaner' ),
+        ]],
+        '2.7.0' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Neu: Retention-Regel „Mindestalter" – ein Set wird nur gelöscht, wenn es nicht zu den neuesten N gehört und älter als X Tage ist (getrennt für Pre-Update- und reguläre Sicherungen, Standard 0 = aus)', 'updraftplus-cleaner' ),
+            __( 'Die Übersicht zeigt, ob ein Set wegen der Anzahl oder wegen des Mindestalters behalten wird', 'updraftplus-cleaner' ),
+        ]],
         '2.6.1' => [ 'date' => '2026-12-12', 'changes' => [
             __( 'Umbenannt in „Cleaner for UpdraftPlus"; Hinweis, dass das Plugin unabhängig und nicht mit UpdraftPlus verbunden ist', 'updraftplus-cleaner' ),
         ]],
@@ -282,6 +292,8 @@ function udpc_defaults() {
     return [
         'keep_sets'      => 1,
         'keep_regular'   => 0,   // 0 = reguläre Sicherungen nicht bereinigen
+        'min_age_days'         => 0, // Retention: Pre-Update-Sets erst ab diesem Alter löschen (0 = aus)
+        'min_age_regular_days' => 0, // Retention: reguläre Sets erst ab diesem Alter löschen (0 = aus)
         'auto_clean'     => true,
         'schedule'       => 'daily',
         'dry_run'        => false,
@@ -377,6 +389,40 @@ function udpc_get_history_sets( $autobackup_only = false ) {
     }
     krsort( $history ); // neueste zuerst
     return $history;
+}
+
+/* =========================================================
+   Retention-Regel
+   ========================================================= */
+
+/**
+ * Entscheidet, ob ein Backup-Set behalten oder gelöscht wird.
+ *
+ * Ein Set wird nur gelöscht, wenn BEIDE Bedingungen zutreffen:
+ *   1. Es gehört nicht zu den neuesten $keep Sets seines Typs (Rang > $keep).
+ *   2. Es ist älter als $min_age_days Tage (0 = Altersregel aus).
+ *
+ * Mit $min_age_days = 0 verhält sich die Regel exakt wie die reine Anzahl-Regel früherer Versionen.
+ *
+ * @param int      $rank         Position innerhalb des Typs, neuestes Set = 1.
+ * @param int      $timestamp    Zeitstempel des Sets (Schlüssel der UpdraftPlus-History).
+ * @param int      $keep         Anzahl der Sets, die immer bleiben.
+ * @param int      $min_age_days Mindestalter in Tagen (0 = aus).
+ * @param int|null $now          Aktueller Zeitstempel (nur für Tests).
+ * @return string 'newest' (unter den neuesten N), 'young' (jünger als das Mindestalter) oder 'delete'.
+ */
+function udpc_retention_decision( $rank, $timestamp, $keep, $min_age_days, $now = null ) {
+    if ( (int) $rank <= (int) $keep ) {
+        return 'newest';
+    }
+    $min_age_days = max( 0, (int) $min_age_days );
+    if ( $min_age_days > 0 ) {
+        $now = ( null === $now ) ? time() : (int) $now;
+        if ( ( $now - (int) $timestamp ) < $min_age_days * DAY_IN_SECONDS ) {
+            return 'young';
+        }
+    }
+    return 'delete';
 }
 
 /* =========================================================
@@ -602,6 +648,9 @@ function udpc_run_cleanup( $dry_run = null ) {
     $dry_run       = ( $dry_run !== null ) ? (bool) $dry_run : (bool) $opts['dry_run'];
     $keep          = max( 1, (int) $opts['keep_sets'] );
     $keep_regular  = (int) $opts['keep_regular']; // 0 = nicht bereinigen
+    $min_age       = max( 0, (int) $opts['min_age_days'] );         // 0 = Altersregel aus
+    $min_age_reg   = max( 0, (int) $opts['min_age_regular_days'] ); // 0 = Altersregel aus
+    $now           = time();
     $delete_remote = (bool) $opts['delete_remote'];
     $dir           = udpc_get_backup_dir();
 
@@ -611,6 +660,8 @@ function udpc_run_cleanup( $dry_run = null ) {
         'delete_remote'       => $delete_remote,
         'keep'                => $keep,
         'keep_regular'        => $keep_regular,
+        'min_age_days'        => $min_age,
+        'min_age_regular_days'=> $min_age_reg,
         'dir'                 => $dir,
         'sets'                => 0,
         'sets_deleted'        => 0,
@@ -635,7 +686,7 @@ function udpc_run_cleanup( $dry_run = null ) {
             $nonce    = isset( $backup['nonce'] ) ? $backup['nonce'] : '';
             $label    = date( 'Y-m-d H:i', (int) $ts_key ) . ( $nonce ? " [{$nonce}]" : '' );
 
-            if ( $i <= $keep ) {
+            if ( 'delete' !== udpc_retention_decision( $i, (int) $ts_key, $keep, $min_age, $now ) ) {
                 $result['kept'][] = $label;
                 continue;
             }
@@ -695,7 +746,7 @@ function udpc_run_cleanup( $dry_run = null ) {
             $j++;
             $nonce = isset( $backup['nonce'] ) ? $backup['nonce'] : '';
             $label = date( 'Y-m-d H:i', (int) $ts_key ) . ( $nonce ? " [{$nonce}]" : '' );
-            if ( $j <= $keep_regular ) {
+            if ( 'delete' !== udpc_retention_decision( $j, (int) $ts_key, $keep_regular, $min_age_reg, $now ) ) {
                 continue;
             }
             $result['sets_regular_deleted']++;
@@ -804,6 +855,40 @@ function udpc_add_menu() {
 }
 
 /**
+ * Hebt im Admin-Menü sicher "Einstellungen → Cleaner for UpdraftPlus" hervor.
+ * Läuft spät (Priorität 999), damit andere Plugins die Hervorhebung nicht überschreiben.
+ */
+function udpc_menu_parent_file( $parent_file ) {
+    global $plugin_page;
+    return ( UDPC_SLUG === $plugin_page ) ? 'options-general.php' : $parent_file;
+}
+function udpc_menu_submenu_file( $submenu_file ) {
+    global $plugin_page;
+    return ( UDPC_SLUG === $plugin_page ) ? UDPC_SLUG : $submenu_file;
+}
+add_filter( 'parent_file',  'udpc_menu_parent_file',  999 );
+add_filter( 'submenu_file', 'udpc_menu_submenu_file', 999 );
+
+/**
+ * Ziel-URL für die alte Seiten-Adresse (options-general.php?page=updraftplus-cleaner) oder ''.
+ * Übrige Parameter (z. B. udpc_saved) bleiben erhalten.
+ */
+function udpc_legacy_redirect_url() {
+    global $pagenow;
+    if ( 'options-general.php' === $pagenow && isset( $_GET['page'] ) && UDPC_LEGACY_SLUG === $_GET['page'] ) {
+        return add_query_arg( 'page', UDPC_SLUG );
+    }
+    return '';
+}
+add_action( 'admin_init', function() {
+    $url = udpc_legacy_redirect_url();
+    if ( $url ) {
+        wp_safe_redirect( $url );
+        exit;
+    }
+} );
+
+/**
  * Gibt einen Text mit wenigen erlaubten Auszeichnungs-Tags (strong, em, small, br) aus.
  * Die Tags werden über %-Platzhalter eingesetzt, damit sie nicht in der Übersetzung stehen.
  */
@@ -826,6 +911,8 @@ function udpc_handle_actions() {
         $new_opts = [
             'keep_sets'     => max( 1, (int) ( $_POST['keep_sets'] ?? 1 ) ),
             'keep_regular'  => max( 0, (int) ( $_POST['keep_regular'] ?? 0 ) ),
+            'min_age_days'         => min( 3650, max( 0, (int) ( $_POST['min_age_days'] ?? 0 ) ) ),
+            'min_age_regular_days' => min( 3650, max( 0, (int) ( $_POST['min_age_regular_days'] ?? 0 ) ) ),
             'auto_clean'    => ! empty( $_POST['auto_clean'] ),
             'schedule'      => in_array( $schedule, [ 'hourly', 'twicedaily', 'daily', 'weekly' ], true ) ? $schedule : 'daily',
             'dry_run'       => ! empty( $_POST['dry_run'] ),
@@ -991,12 +1078,30 @@ function udpc_settings_page() {
                             </td>
                         </tr>
                         <tr>
+                            <th><label for="min_age_days"><?php esc_html_e( 'Pre-Update: Mindestalter (Tage)', 'updraftplus-cleaner' ); ?></label></th>
+                            <td>
+                                <input type="number" id="min_age_days" name="min_age_days"
+                                       value="<?php echo (int) $opts['min_age_days']; ?>"
+                                       min="0" max="3650" class="small-text">
+                                <p class="description"><?php echo udpc_kses( sprintf( __( '%1$s0%2$s = kein Mindestalter. Ein Pre-Update-Set wird nur gelöscht, wenn es nicht zu den neuesten %3$sN%4$s Sets gehört und älter als diese Anzahl Tage ist. Jüngere Sets bleiben immer erhalten.', 'updraftplus-cleaner' ), '<strong>', '</strong>', '<em>', '</em>' ) ); ?></p>
+                            </td>
+                        </tr>
+                        <tr>
                             <th><label for="keep_regular"><?php esc_html_e( 'Reguläre Sicherungen behalten', 'updraftplus-cleaner' ); ?></label></th>
                             <td>
                                 <input type="number" id="keep_regular" name="keep_regular"
                                        value="<?php echo (int) $opts['keep_regular']; ?>"
                                        min="0" max="99" class="small-text">
                                 <p class="description"><?php echo udpc_kses( sprintf( __( '%1$s0%2$s = reguläre Sicherungen nicht bereinigen (UpdraftPlus verwaltet sie selbst über die eigene Retention-Einstellung). Bei einem Wert größer als 0 werden nur die neuesten Sets behalten, ältere gelöscht.', 'updraftplus-cleaner' ), '<strong>', '</strong>' ) ); ?></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label for="min_age_regular_days"><?php esc_html_e( 'Reguläre: Mindestalter (Tage)', 'updraftplus-cleaner' ); ?></label></th>
+                            <td>
+                                <input type="number" id="min_age_regular_days" name="min_age_regular_days"
+                                       value="<?php echo (int) $opts['min_age_regular_days']; ?>"
+                                       min="0" max="3650" class="small-text">
+                                <p class="description"><?php echo udpc_kses( sprintf( __( '%1$s0%2$s = kein Mindestalter. Gilt nur, wenn die Anzahl der zu behaltenden regulären Sicherungen größer als 0 ist: Ein reguläres Set wird dann nur gelöscht, wenn es nicht zu den neuesten Sets gehört und älter als diese Anzahl Tage ist.', 'updraftplus-cleaner' ), '<strong>', '</strong>' ) ); ?></p>
                             </td>
                         </tr>
                         <tr>
@@ -1099,6 +1204,9 @@ function udpc_settings_page() {
                     <?php else : ?>
                     <br><span style="color:#27ae60;">✅ <?php echo esc_html( sprintf( __( 'Pre-Update: neueste %d behalten. Reguläre Sicherungen werden nicht bereinigt.', 'updraftplus-cleaner' ), (int) $opts['keep_sets'] ) ); ?></span>
                     <?php endif; ?>
+                    <?php if ( (int) $opts['min_age_days'] > 0 || (int) $opts['min_age_regular_days'] > 0 ) : ?>
+                    <br><span style="color:#27ae60;">⏳ <?php echo esc_html( sprintf( __( 'Mindestalter vor dem Löschen: Pre-Update %1$d Tage, Reguläre %2$d Tage (0 = kein Mindestalter).', 'updraftplus-cleaner' ), (int) $opts['min_age_days'], (int) $opts['min_age_regular_days'] ) ); ?></span>
+                    <?php endif; ?>
                 </p>
 
                 <?php if ( empty( $all_history ) ) : ?>
@@ -1123,13 +1231,18 @@ function udpc_settings_page() {
 
                             if ( $is_pre ) {
                                 $pre_i++;
-                                $keep_this  = $pre_i <= $opts['keep_sets'];
+                                $decision   = udpc_retention_decision( $pre_i, (int) $ts_key, (int) $opts['keep_sets'], (int) $opts['min_age_days'] );
+                                $age_days   = (int) $opts['min_age_days'];
                                 $type_label = '<span style="color:#0073aa;font-weight:bold;">' . esc_html__( '⬆ Pre-Update', 'updraftplus-cleaner' ) . '</span>';
                             } else {
                                 $reg_i++;
-                                $keep_this  = (int) $opts['keep_regular'] === 0 || $reg_i <= $opts['keep_regular'];
+                                $decision   = ( (int) $opts['keep_regular'] === 0 )
+                                    ? 'newest'
+                                    : udpc_retention_decision( $reg_i, (int) $ts_key, (int) $opts['keep_regular'], (int) $opts['min_age_regular_days'] );
+                                $age_days   = (int) $opts['min_age_regular_days'];
                                 $type_label = '<span style="color:#555;">' . esc_html__( '● Regulär', 'updraftplus-cleaner' ) . '</span>';
                             }
+                            $keep_this = 'delete' !== $decision;
                         ?>
                             <tr>
                                 <td><?php echo esc_html( wp_date( 'j.n.Y H:i', (int) $ts_key ) ); ?></td>
@@ -1143,7 +1256,11 @@ function udpc_settings_page() {
                                 </td>
                                 <td>
                                     <?php if ( $keep_this ) : ?>
-                                        <span style="color:green;"><?php esc_html_e( '✅ Behalten', 'updraftplus-cleaner' ); ?></span>
+                                        <span style="color:green;"><?php
+                                            echo ( 'young' === $decision )
+                                                ? esc_html( sprintf( __( '✅ Behalten (jünger als %d Tage)', 'updraftplus-cleaner' ), $age_days ) )
+                                                : esc_html__( '✅ Behalten', 'updraftplus-cleaner' );
+                                        ?></span>
                                     <?php else : ?>
                                         <span style="color:red;"><?php
                                             echo ( $opts['delete_remote'] && $set_services )
