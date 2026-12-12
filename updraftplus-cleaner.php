@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Cleaner for UpdraftPlus
  * Description:       Löscht automatisch veraltete UpdraftPlus-Sicherungen lokal UND auf Remote-Speichern (Google Drive, S3, Dropbox, …). Unabhängiges Plugin, nicht mit UpdraftPlus verbunden.
- * Version:           2.11.0
+ * Version:           2.13.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -214,6 +214,15 @@ add_action( 'init', function () {
  */
 function udpc_get_changelog() {
     $current = [
+        '2.13.0' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Fix: In UpdraftPlus gesperrte Sicherungen („nur manuell löschen“) werden nie gelöscht und zählen nicht zu den Mengen der Aufbewahrungsregeln', 'updraftplus-cleaner' ),
+        ]],
+        '2.12.1' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Staffel-Aufbewahrung: Die Gesamtzahl berücksichtigt den eingestellten UpdraftPlus-Sicherungsabstand (z. B. alle 4 Stunden) statt stündlicher Sicherungen', 'updraftplus-cleaner' ),
+        ]],
+        '2.12.0' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Staffel-Aufbewahrung: neue Stufe „Innerhalb von N Stunden alle behalten“ – z. B. bei stündlichen Sicherungen alle der letzten 24 Stunden und danach je Tag die neueste', 'updraftplus-cleaner' ),
+        ]],
         '2.11.0' => [ 'date' => '2026-12-12', 'changes' => [
             __( 'Warnhinweis bei der Staffel-Aufbewahrung, wenn UpdraftPlus selbst weniger Sicherungen behält, als die Staffel benötigt', 'updraftplus-cleaner' ),
         ]],
@@ -314,6 +323,7 @@ function udpc_defaults() {
         'min_age_days'         => 0, // Retention: Pre-Update-Sets erst ab diesem Alter löschen (0 = aus)
         'min_age_regular_days' => 0, // Retention: reguläre Sets erst ab diesem Alter löschen (0 = aus)
         'gfs_enabled'    => false, // Staffel-Aufbewahrung für reguläre Sets (ersetzt keep_regular/min_age_regular_days)
+        'gfs_hours'      => 0,     // Sicherungen der letzten N Stunden alle behalten (0 = aus)
         'gfs_daily'      => 7,     // je Tag der letzten N Tage die neueste Sicherung behalten
         'gfs_weekly'     => 4,     // je Woche der letzten N Wochen die neueste Sicherung behalten
         'gfs_monthly'    => 12,    // je Monat der letzten N Monate die neueste Sicherung behalten
@@ -399,7 +409,15 @@ function udpc_get_backup_dir() {
  *
  * @param bool $autobackup_only Wenn true, nur Sets mit 'autobackup' => true (Pre-Update-Sicherungen).
  */
-function udpc_get_history_sets( $autobackup_only = false ) {
+/**
+ * Ist das Set in UpdraftPlus gesperrt („Only allow this backup to be deleted manually“, Feld always_keep)?
+ * Gesperrte Sets werden nie gelöscht und zählen nicht zu den Mengen der Retention-Regeln.
+ */
+function udpc_is_locked( $backup ) {
+    return is_array( $backup ) && ! empty( $backup['always_keep'] );
+}
+
+function udpc_get_history_sets( $autobackup_only = false, $exclude_locked = false ) {
     $history = get_option( 'updraft_backup_history', [] );
     if ( ! is_array( $history ) || empty( $history ) ) return [];
     if ( $autobackup_only ) {
@@ -410,6 +428,9 @@ function udpc_get_history_sets( $autobackup_only = false ) {
             if ( isset( $b['label'] ) && $b['label'] === 'Automatische Sicherung vor Update' ) return true;
             return false;
         } );
+    }
+    if ( $exclude_locked ) {
+        $history = array_filter( $history, function( $b ) { return ! udpc_is_locked( $b ); } );
     }
     krsort( $history ); // neueste zuerst
     return $history;
@@ -460,9 +481,11 @@ function udpc_retention_decision( $rank, $timestamp, $keep, $min_age_days, $now 
  * @param int[] $timestamps Zeitstempel der Sets (beliebige Reihenfolge).
  * @param array $limits     [ 'daily' => N, 'weekly' => N, 'monthly' => N, 'yearly' => N ] (0 = Stufe aus).
  * @param DateTimeZone|null $tz Zeitzone für die Zeiträume (Standard: Zeitzone der Website).
- * @return array Zeitstempel => 'daily'|'weekly'|'monthly'|'yearly'|'newest'|'delete'
+ * @param int|null $now Aktueller Zeitstempel (nur für Tests).
+ * @return array Zeitstempel => 'recent'|'daily'|'weekly'|'monthly'|'yearly'|'newest'|'delete'
+ *               ('recent' = jünger als die eingestellte Stundenzahl, alle bleiben)
  */
-function udpc_gfs_plan( array $timestamps, array $limits, $tz = null ) {
+function udpc_gfs_plan( array $timestamps, array $limits, $tz = null, $now = null ) {
     if ( null === $tz ) {
         $tz = function_exists( 'wp_timezone' ) ? wp_timezone() : new DateTimeZone( 'UTC' );
     }
@@ -476,9 +499,12 @@ function udpc_gfs_plan( array $timestamps, array $limits, $tz = null ) {
         'yearly'  => 'Y',
     ];
 
-    $plan = [];
+    $now   = ( null === $now ) ? time() : (int) $now;
+    $hours = max( 0, (int) ( $limits['hours'] ?? 0 ) );
+    $plan  = [];
     foreach ( $timestamps as $ts ) {
-        $plan[ $ts ] = 'delete';
+        // Stufe 0: alle Sicherungen der letzten N Stunden bleiben (z. B. stündliche Sicherungen eines Tages)
+        $plan[ $ts ] = ( $hours > 0 && ( $now - $ts ) < $hours * HOUR_IN_SECONDS ) ? 'recent' : 'delete';
     }
 
     foreach ( $tiers as $tier => $format ) {
@@ -508,6 +534,7 @@ function udpc_gfs_plan( array $timestamps, array $limits, $tz = null ) {
  */
 function udpc_gfs_strings() {
     return [
+        'hours'   => __( 'Innerhalb von %s Stunden alle behalten', 'updraftplus-cleaner' ),
         'daily'   => __( 'Alle %s Tage eine pro Tag', 'updraftplus-cleaner' ),
         'weekly'  => __( 'Alle %s Wochen eine pro Woche', 'updraftplus-cleaner' ),
         'monthly' => __( 'Alle %s Monate eine pro Monat', 'updraftplus-cleaner' ),
@@ -515,6 +542,7 @@ function udpc_gfs_strings() {
         'zero'    => __( '0 (aus)', 'updraftplus-cleaner' ),
         'none'    => __( 'Alle Stufen stehen auf 0 – es bleibt nur die neueste Sicherung.', 'updraftplus-cleaner' ),
         'warn'    => __( 'Achtung: UpdraftPlus behält laut seinen Einstellungen nur %1$d Sicherungen (Dateien) bzw. %2$d (Datenbank) und löscht bei jeder Sicherung alles Ältere. Die Staffel braucht bis zu %3$d – erhöhe die Anzahl der aufzubewahrenden Sicherungen in den UpdraftPlus-Einstellungen mindestens auf diesen Wert, sonst kann die Staffel nicht greifen.', 'updraftplus-cleaner' ),
+        'total_h' => __( 'Es bleiben alle Sicherungen der letzten %2$d Stunden plus höchstens %1$d weitere (bei Überschneidungen der Zeiträume weniger). Alles andere wird gelöscht.', 'updraftplus-cleaner' ),
         'total'   => __( 'Es bleiben höchstens %d Sicherungen (bei Überschneidungen der Zeiträume weniger). Alles andere wird gelöscht.', 'updraftplus-cleaner' ),
     ];
 }
@@ -533,9 +561,28 @@ function udpc_updraft_retention() {
     return [ 'files' => $files, 'db' => $db ];
 }
 
+/**
+ * Kleinster Sicherungsabstand (in Stunden) aus den UpdraftPlus-Zeitplänen für Dateien und Datenbank.
+ * Manuelle oder unbekannte Zeitpläne zählen nicht; ohne Angabe wird 1 (ungünstigster Fall) verwendet.
+ */
+function udpc_updraft_interval_hours() {
+    $map = [
+        'everyhour' => 1, 'every2hours' => 2, 'every4hours' => 4, 'every8hours' => 8,
+        'twicedaily' => 12, 'every12hours' => 12, 'daily' => 24, 'weekly' => 168, 'fortnightly' => 336, 'monthly' => 720,
+    ];
+    $files = get_option( 'updraft_interval', 'manual' );
+    $db    = get_option( 'updraft_interval_database', $files );
+    $found = [];
+    foreach ( [ $files, $db ] as $iv ) {
+        if ( is_string( $iv ) && isset( $map[ $iv ] ) ) $found[] = $map[ $iv ];
+    }
+    return $found ? max( 1, min( $found ) ) : 1;
+}
+
 /** Auswahlmöglichkeiten je Stufe (der gespeicherte Wert ist immer dabei). */
 function udpc_gfs_choices( $tier, $current = null ) {
     $base = [
+        'hours'   => [ 0, 6, 12, 24, 36, 48, 72, 168 ],
         'daily'   => [ 0, 1, 2, 3, 5, 7, 10, 14, 21, 30 ],
         'weekly'  => [ 0, 1, 2, 3, 4, 5, 6, 8, 12 ],
         'monthly' => [ 0, 1, 2, 3, 6, 9, 12, 18, 24, 36 ],
@@ -566,13 +613,19 @@ function udpc_gfs_select( $tier, $current ) {
  *
  * @return array [ 'sum' => int, 'text' => string ]
  */
-function udpc_gfs_describe( $daily, $weekly, $monthly, $yearly ) {
-    $L   = udpc_gfs_strings();
-    $sum = max( 0, (int) $daily ) + max( 0, (int) $weekly ) + max( 0, (int) $monthly ) + max( 0, (int) $yearly );
-    return [
-        'sum'  => $sum,
-        'text' => $sum ? sprintf( $L['total'], $sum ) : $L['none'],
-    ];
+function udpc_gfs_describe( $daily, $weekly, $monthly, $yearly, $hours = 0, $interval = 1 ) {
+    $L     = udpc_gfs_strings();
+    $tiers = max( 0, (int) $daily ) + max( 0, (int) $weekly ) + max( 0, (int) $monthly ) + max( 0, (int) $yearly );
+    $hours = max( 0, (int) $hours );
+    // 'sum' = höchste benötigte Zahl an Sicherungen; in den Stunden passen höchstens ceil(Stunden / Sicherungsabstand) Sets
+    $per_h = (int) ceil( $hours / max( 1, (int) $interval ) );
+    $sum   = $tiers + $per_h;
+    if ( $hours > 0 ) {
+        $text = sprintf( $L['total_h'], $tiers, $hours );
+    } else {
+        $text = $tiers ? sprintf( $L['total'], $tiers ) : $L['none'];
+    }
+    return [ 'sum' => $sum, 'tiers' => $tiers, 'hours' => $hours, 'text' => $text ];
 }
 
 /**
@@ -581,7 +634,7 @@ function udpc_gfs_describe( $daily, $weekly, $monthly, $yearly ) {
  * @param int[]    $timestamps Zeitstempel aller regulären Sets.
  * @param array    $opts       Plugin-Einstellungen (udpc_get_opts()).
  * @param int|null $now        Aktueller Zeitstempel (nur für Tests).
- * @return array Zeitstempel => 'newest'|'young'|'daily'|'weekly'|'monthly'|'yearly'|'delete'
+ * @return array Zeitstempel => 'newest'|'young'|'recent'|'daily'|'weekly'|'monthly'|'yearly'|'delete'
  *               (bei Anzahl 0 ohne Staffel: alles 'newest', es wird nichts bereinigt)
  */
 function udpc_regular_decisions( array $timestamps, array $opts, $now = null ) {
@@ -590,11 +643,12 @@ function udpc_regular_decisions( array $timestamps, array $opts, $now = null ) {
 
     if ( ! empty( $opts['gfs_enabled'] ) ) {
         return udpc_gfs_plan( $timestamps, [
+            'hours'   => $opts['gfs_hours'] ?? 0,
             'daily'   => $opts['gfs_daily'] ?? 0,
             'weekly'  => $opts['gfs_weekly'] ?? 0,
             'monthly' => $opts['gfs_monthly'] ?? 0,
             'yearly'  => $opts['gfs_yearly'] ?? 0,
-        ] );
+        ], null, $now );
     }
 
     $out  = [];
@@ -861,7 +915,7 @@ function udpc_run_cleanup( $dry_run = null ) {
     ];
 
     // 1) Pre-Update-Sicherungen bereinigen
-    $history = udpc_get_history_sets( true );
+    $history = udpc_get_history_sets( true, true ); // gesperrte (always_keep) Sets bleiben unangetastet
 
     if ( ! empty( $history ) ) {
         $result['sets'] = count( $history );
@@ -921,7 +975,7 @@ function udpc_run_cleanup( $dry_run = null ) {
 
     // 2) Reguläre Sicherungen bereinigen (Staffel-Aufbewahrung oder keep_regular > 0)
     if ( $gfs || $keep_regular > 0 ) {
-        $regular = array_filter( udpc_get_history_sets( false ), function( $b ) {
+        $regular = array_filter( udpc_get_history_sets( false, true ), function( $b ) {
             if ( ! empty( $b['autobackup'] ) ) return false;
             if ( isset( $b['label'] ) && $b['label'] === 'Automatische Sicherung vor Update' ) return false;
             return true;
@@ -1101,6 +1155,7 @@ function udpc_handle_actions() {
             'min_age_days'         => min( 3650, max( 0, (int) ( $_POST['min_age_days'] ?? 0 ) ) ),
             'min_age_regular_days' => min( 3650, max( 0, (int) ( $_POST['min_age_regular_days'] ?? $old_opts['min_age_regular_days'] ) ) ),
             'gfs_enabled'   => ! empty( $_POST['gfs_enabled'] ),
+            'gfs_hours'     => min( 720, max( 0, (int) ( $_POST['gfs_hours'] ?? 0 ) ) ),
             'gfs_daily'     => min( 365, max( 0, (int) ( $_POST['gfs_daily'] ?? 0 ) ) ),
             'gfs_weekly'    => min( 520, max( 0, (int) ( $_POST['gfs_weekly'] ?? 0 ) ) ),
             'gfs_monthly'   => min( 240, max( 0, (int) ( $_POST['gfs_monthly'] ?? 0 ) ) ),
@@ -1281,7 +1336,7 @@ function udpc_settings_page() {
                         <?php
                         $gfs_on   = ! empty( $opts['gfs_enabled'] );
                         $gfs_str  = udpc_gfs_strings();
-                        $gfs_desc = udpc_gfs_describe( $opts['gfs_daily'], $opts['gfs_weekly'], $opts['gfs_monthly'], $opts['gfs_yearly'] );
+                        $gfs_desc = udpc_gfs_describe( $opts['gfs_daily'], $opts['gfs_weekly'], $opts['gfs_monthly'], $opts['gfs_yearly'], $opts['gfs_hours'], udpc_updraft_interval_hours() );
                         ?>
                         <tr>
                             <th><label for="keep_regular"><?php esc_html_e( 'Reguläre Sicherungen behalten', 'updraftplus-cleaner' ); ?></label></th>
@@ -1309,7 +1364,7 @@ function udpc_settings_page() {
                                        <?php checked( $opts['gfs_enabled'] ); ?>>
                                 <label for="gfs_enabled"><?php esc_html_e( 'Ältere reguläre Sicherungen ausdünnen (es bleibt jeweils die neueste Sicherung)', 'updraftplus-cleaner' ); ?></label>
                                 <div id="udpc-gfs-rows" style="margin:10px 0 4px;line-height:2.2;<?php echo $gfs_on ? '' : 'opacity:.55;'; ?>">
-                                    <?php foreach ( [ 'daily', 'weekly', 'monthly', 'yearly' ] as $tier ) : ?>
+                                    <?php foreach ( [ 'hours', 'daily', 'weekly', 'monthly', 'yearly' ] as $tier ) : ?>
                                         <div><?php echo sprintf( esc_html( $gfs_str[ $tier ] ), udpc_gfs_select( $tier, $opts[ 'gfs_' . $tier ] ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
                                     <?php endforeach; ?>
                                 </div>
@@ -1327,14 +1382,19 @@ function udpc_settings_page() {
                                     var S = <?php echo wp_json_encode( $gfs_str ); ?>;
                                     var R = <?php echo wp_json_encode( $ud_ret ); ?>;
                                     var tiers = [ 'gfs_daily', 'gfs_weekly', 'gfs_monthly', 'gfs_yearly' ];
+                                    var hoursId = 'gfs_hours';
+                                    var IV = <?php echo (int) udpc_updraft_interval_hours(); ?>;
                                     var $ = function ( id ) { return document.getElementById( id ); };
                                     function render() {
-                                        var sum = 0, i, v, on = $( 'gfs_enabled' ).checked;
+                                        var t = 0, i, v, h, sum, on = $( 'gfs_enabled' ).checked;
                                         for ( i = 0; i < tiers.length; i++ ) {
                                             v = parseInt( $( tiers[ i ] ).value, 10 );
-                                            sum += ( isNaN( v ) || v < 0 ) ? 0 : v;
+                                            t += ( isNaN( v ) || v < 0 ) ? 0 : v;
                                         }
-                                        $( 'udpc-gfs-total' ).textContent = sum ? S.total.replace( '%d', sum ) : S.none;
+                                        h = parseInt( $( hoursId ).value, 10 );
+                                        h = ( isNaN( h ) || h < 0 ) ? 0 : h;
+                                        sum = t + Math.ceil( h / IV );
+                                        $( 'udpc-gfs-total' ).textContent = h ? S.total_h.replace( '%1$d', t ).replace( '%2$d', h ) : ( t ? S.total.replace( '%d', t ) : S.none );
                                         $( 'udpc-gfs-rows' ).style.opacity = on ? '' : '.55';
                                         var warn = $( 'udpc-gfs-warn' );
                                         if ( R && on && sum > 0 && Math.min( R.files, R.db ) < sum ) {
@@ -1353,6 +1413,7 @@ function udpc_settings_page() {
                                         age.disabled = on;
                                     }
                                     for ( var i = 0; i < tiers.length; i++ ) $( tiers[ i ] ).addEventListener( 'change', render );
+                                    $( hoursId ).addEventListener( 'change', render );
                                     $( 'gfs_enabled' ).addEventListener( 'change', render );
                                     render();
                                 })();
@@ -1449,7 +1510,7 @@ function udpc_settings_page() {
                 $regular_sets = array_filter( $all_history, function ( $b ) {
                     return ! udpc_is_pre_update( $b );
                 } );
-                $reg_decisions = udpc_regular_decisions( array_keys( $regular_sets ), $opts );
+                $reg_decisions = udpc_regular_decisions( array_keys( array_filter( $regular_sets, function ( $b ) { return ! udpc_is_locked( $b ); } ) ), $opts );
                 ?>
                 <p style="font-size:12px;">
                     <?php esc_html_e( 'Alle Sicherungen:', 'updraftplus-cleaner' ); ?> <strong><?php echo count( $all_history ); ?></strong> &nbsp;|&nbsp;
@@ -1488,14 +1549,15 @@ function udpc_settings_page() {
                             $set_services = isset( $backup['service'] ) ? (array) $backup['service'] : [];
                             $set_services = array_filter( $set_services, fn( $s ) => $s && 'none' !== $s );
 
+                            $is_lock = udpc_is_locked( $backup );
                             if ( $is_pre ) {
-                                $pre_i++;
-                                $decision   = udpc_retention_decision( $pre_i, (int) $ts_key, (int) $opts['keep_sets'], (int) $opts['min_age_days'] );
+                                if ( ! $is_lock ) $pre_i++;
+                                $decision   = $is_lock ? 'locked' : udpc_retention_decision( $pre_i, (int) $ts_key, (int) $opts['keep_sets'], (int) $opts['min_age_days'] );
                                 $age_days   = (int) $opts['min_age_days'];
                                 $type_label = '<span style="color:#0073aa;font-weight:bold;">' . esc_html__( '⬆ Pre-Update', 'updraftplus-cleaner' ) . '</span>';
                             } else {
                                 $reg_i++;
-                                $decision   = $reg_decisions[ (int) $ts_key ] ?? 'newest';
+                                $decision   = $is_lock ? 'locked' : ( $reg_decisions[ (int) $ts_key ] ?? 'newest' );
                                 $age_days   = (int) $opts['min_age_regular_days'];
                                 $type_label = '<span style="color:#555;">' . esc_html__( '● Regulär', 'updraftplus-cleaner' ) . '</span>';
                             }
@@ -1515,8 +1577,14 @@ function udpc_settings_page() {
                                     <?php if ( $keep_this ) : ?>
                                         <span style="color:green;"><?php
                                             switch ( $decision ) {
+                                                case 'locked':
+                                                    esc_html_e( '🔒 Gesperrt – wird nie gelöscht', 'updraftplus-cleaner' );
+                                                    break;
                                                 case 'young':
                                                     echo esc_html( sprintf( __( '✅ Behalten (jünger als %d Tage)', 'updraftplus-cleaner' ), $age_days ) );
+                                                    break;
+                                                case 'recent':
+                                                    echo esc_html( sprintf( __( '✅ Behalten (innerhalb der letzten %d Stunden)', 'updraftplus-cleaner' ), (int) $opts['gfs_hours'] ) );
                                                     break;
                                                 case 'daily':
                                                     esc_html_e( '✅ Behalten (neueste des Tages)', 'updraftplus-cleaner' );

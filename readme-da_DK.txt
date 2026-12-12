@@ -4,7 +4,7 @@ Tags: updraftplus, sikkerhedskopi, oprydning, vedligeholdelse
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.11.0
+Stable tag: 2.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,15 @@ Uafhængigt plugin – ikke tilknyttet eller godkendt af UpdraftPlus eller Team 
 Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdateringsserver er nødvendig.
 
 == Changelog ==
+
+= 2.13.0 =
+* Fix: Sikkerhedskopier, der er låst i UpdraftPlus ("slet kun manuelt"), slettes aldrig og tæller ikke med i opbevaringsreglerne
+
+= 2.12.1 =
+* Trinvis opbevaring: Det samlede antal tager højde for det indstillede UpdraftPlus-sikkerhedskopiinterval (f.eks. hver 4. time) i stedet for at forudsætte timevise sikkerhedskopier
+
+= 2.12.0 =
+* Nyt: trinvis opbevaring med trinnet "Inden for N timer beholdes alle" – f.eks. ved timevise sikkerhedskopier beholdes alle fra de seneste 24 timer og derefter den nyeste pr. dag
 
 = 2.11.0 =
 * Nyt: advarsel ved trinvis opbevaring, når UpdraftPlus selv beholder færre sikkerhedskopier, end trinene kræver
@@ -90,6 +99,15 @@ Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdatering
 Den detaljerede historik for tidligere versioner findes i plugin-koden (konstanten UDPC_CHANGELOG) og i [GitHub-commit-historikken](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.0 =
+Låste UpdraftPlus-sikkerhedskopier er nu pålideligt beskyttet mod sletning.
+
+= 2.12.1 =
+Mere præcist samlet antal ved timetrinnet.
+
+= 2.12.0 =
+Nyt trin "behold alle inden for N timer" i den trinvise opbevaring (standard: fra).
 
 = 2.11.0 =
 Ny advarsel, når UpdraftPlus' opbevaringsindstilling forhindrer den trinvise opbevaring.

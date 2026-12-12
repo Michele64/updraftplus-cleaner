@@ -4,7 +4,7 @@ Tags: updraftplus, sauvegarde, nettoyage, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.11.0
+Stable tag: 2.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,15 @@ Extension indépendante – non affiliée à UpdraftPlus ou Team Updraft, ni app
 Les mises à jour sont récupérées automatiquement depuis le dépôt GitHub — aucun serveur de mise à jour séparé n'est nécessaire.
 
 == Changelog ==
+
+= 2.13.0 =
+* Correction : les sauvegardes verrouillées dans UpdraftPlus (« supprimer uniquement manuellement ») ne sont jamais supprimées et ne comptent pas dans les règles de conservation
+
+= 2.12.1 =
+* Conservation par paliers : le total tient compte de l'intervalle de sauvegarde réglé dans UpdraftPlus (p. ex. toutes les 4 heures) au lieu de supposer des sauvegardes horaires
+
+= 2.12.0 =
+* Nouveau : palier « Dans les N heures, tout conserver » dans la conservation par paliers – p. ex. avec des sauvegardes horaires, toutes celles des dernières 24 heures, puis la plus récente de chaque jour
 
 = 2.11.0 =
 * Nouveau : avertissement dans la conservation par paliers lorsque UpdraftPlus conserve lui-même moins de sauvegardes que les paliers n'en nécessitent
@@ -90,6 +99,15 @@ Les mises à jour sont récupérées automatiquement depuis le dépôt GitHub �
 L'historique détaillé des versions antérieures se trouve dans le code de l'extension (constante UDPC_CHANGELOG) et dans l'[historique des commits GitHub](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.0 =
+Les sauvegardes verrouillées d'UpdraftPlus sont désormais protégées de façon fiable contre la suppression.
+
+= 2.12.1 =
+Total plus précis pour le palier des heures.
+
+= 2.12.0 =
+Nouveau palier « tout conserver dans les N heures » dans la conservation par paliers (par défaut : désactivé).
 
 = 2.11.0 =
 Nouvel avertissement lorsque le réglage de rétention d'UpdraftPlus empêche la conservation par paliers.

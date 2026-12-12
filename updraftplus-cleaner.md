@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus – Anleitung und Entwicklerhinweise
 
-**Version:** 2.11.0
+**Version:** 2.13.0
 
 Schema `major.minor.patch`; die Versionsnummer steht im Plugin-Header, `UDPC_VERSION` wird daraus gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
 
@@ -142,6 +142,7 @@ Für **reguläre** Sicherungen (nicht für Pre-Update-Sets) gibt es optional ein
 
 | Stufe | Einstellung (Standard) | Es bleibt … |
 |---|---|---|
+| Stunden (davor) | 0 (aus) | **alle** Sicherungen der letzten N Stunden bleiben, z. B. 24 bei stündlichen Sicherungen; danach greifen die Stufen darunter |
 | Täglich | 7 Tage | die neueste Sicherung jedes der letzten 7 Tage mit Sicherungen |
 | Wöchentlich | 4 Wochen | die neueste Sicherung jeder der letzten 4 Kalenderwochen (ISO, Montag bis Sonntag) |
 | Monatlich | 12 Monate | die neueste Sicherung jedes der letzten 12 Monate |
@@ -150,6 +151,7 @@ Für **reguläre** Sicherungen (nicht für Pre-Update-Sets) gibt es optional ein
 Eine Sicherung bleibt, sobald sie in **mindestens einer** Stufe ausgewählt ist; alles andere wird gelöscht (lokal und remote, wenn aktiviert). Beispiel: Es gibt tägliche Sicherungen. Die letzten 7 Tage bleiben vollständig, aus den Wochen davor bleibt je eine pro Woche, aus den Monaten davor je eine pro Monat, und aus den Jahren davor je eine pro Jahr.
 
 - Zur Auswahl stehen gängige Werte (z. B. Jahre 0–25, Monate 0–36); ein bereits gespeicherter Wert bleibt immer wählbar. 0 schaltet eine Stufe aus.
+- **Stundenstufe:** Mit „Innerhalb von 24 Stunden alle behalten“ und „Alle 7 Tage eine pro Tag“ bleiben bei stündlichen Sicherungen alle der letzten 24 Stunden erhalten, ältere werden auf die neueste je Tag ausgedünnt. Die Gesamtzahl liest dafür den Zeitplan aus UpdraftPlus (Dateien und Datenbank, jeweils der kürzere Abstand: 2, 4, 8, 12 Stunden, täglich …) und rechnet mit Stunden ÷ Abstand Sicherungen, bei unbekanntem oder manuellem Zeitplan mit einer Sicherung pro Stunde (ungünstigster Fall). Hinweis: In UpdraftPlus ist „stündlich“ nur für die Datenbank wählbar, für Dateien erst ab alle 2 Stunden.
 - Die **neueste Sicherung bleibt immer erhalten**, auch wenn alle Stufen auf 0 stehen.
 - Die Zeiträume richten sich nach der Zeitzone der Website.
 - Die vier Stufen werden als Sätze mit **Auswahlfeldern** eingestellt („Alle 7 Tage eine pro Tag“, „Alle 4 Wochen eine pro Woche“, „Alle 12 Monate eine pro Monat“, „Darüber hinaus 3 Jahre behalten“). Darunter steht die **Gesamtzahl** („Es bleiben höchstens 26 Sicherungen …“); sie aktualisiert sich sofort. Bei aktiver Staffel zeigt „Reguläre Sicherungen behalten“ diese Gesamtzahl und ist – wie „Reguläre: Mindestalter“ – deaktiviert; deren gespeicherte Werte bleiben erhalten und gelten wieder, sobald die Staffel ausgeschaltet wird.
@@ -160,10 +162,19 @@ Eine Sicherung bleibt, sobald sie in **mindestens einer** Stufe ausgewählt ist;
 
 ---
 
+## Gesperrte Sicherungen (ab 2.13.0)
+
+In UpdraftPlus kann ein Set als „nur manuell löschen“ gesperrt werden (Feld `always_keep` in der Historie). Das Plugin löscht solche Sets **nie** – weder bei Pre-Update-Sets noch bei regulären Sicherungen, mit oder ohne Staffel. Sie zählen auch **nicht** zu den Mengen der Regeln („neueste N“, Staffel-Gesamtzahl): Die Anzahl gilt für die nicht gesperrten Sets. (UpdraftPlus selbst zählt gesperrte Sets nur mit, solange sein Limit noch nicht erreicht ist; deshalb kann bei vielen gesperrten Sets die UpdraftPlus-Retention dort früher greifen.) Die Übersichtstabelle zeigt sie als „🔒 Gesperrt – wird nie gelöscht“. Vor 2.13.0 wurde das Feld nicht beachtet.
+
+---
+
 ## Versionsverlauf (Kurzfassung)
 
 | Version | Wichtigste Änderung |
 |---------|---------------------|
+| 2.13.0 | Fix: in UpdraftPlus gesperrte Sicherungen („nur manuell löschen“, `always_keep`) werden nie gelöscht und zählen nicht mit; Tabelle zeigt „Gesperrt“ |
+| 2.12.1 | Gesamtzahl der Staffel rechnet mit dem UpdraftPlus-Sicherungsabstand (2, 4, 8, 12 Stunden …) statt mit stündlichen Sicherungen |
+| 2.12.0 | Staffel: neue Stufe „Innerhalb von N Stunden alle behalten“ (z. B. stündliche Sicherungen 24 Stunden lang vollständig, danach je Tag die neueste) |
 | 2.11.0 | Warnhinweis, wenn die Retention von UpdraftPlus (Dateien/Datenbank) kleiner ist als die Gesamtzahl der Staffel |
 | 2.10.0 | Staffel-Aufbewahrung als Sätze mit Auswahlfeldern („Alle 7 Tage eine pro Tag“ …); „Reguläre Sicherungen behalten“ zeigt bei aktiver Staffel die Gesamtzahl und ist zusammen mit dem Mindestalter deaktiviert |
 | 2.9.1 | Staffel-Aufbewahrung: „es bleibt jeweils die neueste Sicherung" einmal im Einleitungstext, kürzere Zeilen in der Auswahl |

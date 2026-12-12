@@ -4,7 +4,7 @@ Tags: updraftplus, backup, pulizia, manutenzione
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.11.0
+Stable tag: 2.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,15 @@ Plugin indipendente – non affiliato né approvato da UpdraftPlus o Team Updraf
 Gli aggiornamenti vengono recuperati automaticamente dal repository GitHub, non serve alcun server di aggiornamento separato.
 
 == Changelog ==
+
+= 2.13.0 =
+* Correzione: i backup bloccati in UpdraftPlus ("elimina solo manualmente") non vengono mai eliminati e non contano nelle regole di conservazione
+
+= 2.12.1 =
+* Conservazione a livelli: il totale tiene conto dell'intervallo di backup impostato in UpdraftPlus (ad es. ogni 4 ore) invece di presumere backup orari
+
+= 2.12.0 =
+* Novità: livello «Entro N ore mantieni tutti» nella conservazione a livelli – ad es. con backup orari si mantengono tutti quelli delle ultime 24 ore e poi il più recente di ogni giorno
 
 = 2.11.0 =
 * Novità: avviso nella conservazione a livelli quando UpdraftPlus stesso mantiene meno backup di quelli richiesti dai livelli
@@ -90,6 +99,15 @@ Gli aggiornamenti vengono recuperati automaticamente dal repository GitHub, non 
 La cronologia dettagliata delle versioni precedenti è nel codice del plugin (costante UDPC_CHANGELOG) e nella [cronologia dei commit su GitHub](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.0 =
+I backup bloccati di UpdraftPlus sono ora protetti in modo affidabile dall'eliminazione.
+
+= 2.12.1 =
+Totale più preciso per il livello delle ore.
+
+= 2.12.0 =
+Nuovo livello «mantieni tutti entro N ore» nella conservazione a livelli (predefinito: disattivato).
 
 = 2.11.0 =
 Nuovo avviso quando l'impostazione di conservazione di UpdraftPlus ostacola la conservazione a livelli.

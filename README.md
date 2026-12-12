@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus
 
-**Version:** 2.11.0
+**Version:** 2.13.0
 
 A WordPress plugin that automatically deletes outdated UpdraftPlus backups — locally **and** on remote storage (Google Drive, Dropbox, S3, FTP, OneDrive, …).
 

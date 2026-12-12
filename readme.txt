@@ -4,7 +4,7 @@ Tags: updraftplus, backup, bereinigung, wartung
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.11.0
+Stable tag: 2.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,15 @@ Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und n
 Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlicher Update-Server nötig.
 
 == Changelog ==
+
+= 2.13.0 =
+* Fix: In UpdraftPlus gesperrte Sicherungen („nur manuell löschen") werden nie gelöscht und zählen nicht zu den Mengen der Aufbewahrungsregeln
+
+= 2.12.1 =
+* Staffel-Aufbewahrung: Die Gesamtzahl berücksichtigt den eingestellten UpdraftPlus-Sicherungsabstand (z. B. alle 4 Stunden) statt stündlicher Sicherungen
+
+= 2.12.0 =
+* Neu: Staffel-Aufbewahrung mit Stufe „Innerhalb von N Stunden alle behalten" – z. B. bei stündlichen Sicherungen alle der letzten 24 Stunden und danach je Tag die neueste
 
 = 2.11.0 =
 * Neu: Warnhinweis bei der Staffel-Aufbewahrung, wenn UpdraftPlus selbst weniger Sicherungen behält, als die Staffel benötigt
@@ -90,6 +99,15 @@ Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlich
 Der ausführliche Verlauf früherer Versionen steht im Plugin-Code (Konstante UDPC_CHANGELOG) und im [GitHub-Commit-Verlauf](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.0 =
+Gesperrte UpdraftPlus-Sicherungen werden jetzt zuverlässig nicht gelöscht.
+
+= 2.12.1 =
+Genauere Gesamtzahl bei der Stundenstufe der Staffel.
+
+= 2.12.0 =
+Neue Stufe „Stunden alle behalten" in der Staffel-Aufbewahrung (Standard: aus).
 
 = 2.11.0 =
 Neuer Warnhinweis, wenn die UpdraftPlus-Retention die Staffel-Aufbewahrung ausbremst.
