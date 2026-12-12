@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus – Anleitung und Entwicklerhinweise
 
-**Version:** 2.8.0
+**Version:** 2.8.1
 
 Schema `major.minor.patch`; die Versionsnummer steht im Plugin-Header, `UDPC_VERSION` wird daraus gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
 
@@ -162,6 +162,7 @@ Eine Sicherung bleibt, sobald sie in **mindestens einer** Stufe ausgewählt ist;
 
 | Version | Wichtigste Änderung |
 |---------|---------------------|
+| 2.8.1 | Fix: Eingabefelder der Staffel-Aufbewahrung übersichtlich untereinander angeordnet |
 | 2.8.0 | Staffel-Aufbewahrung für reguläre Sicherungen (je Tag, Woche, Monat, Jahr die neueste; Anzahl je Stufe einstellbar), Übersicht zeigt den Grund |
 | 2.7.1 | Fix: falscher Menüpunkt (UpdraftPlus) im Admin-Menü hervorgehoben; Seiten-Adresse jetzt `options-general.php?page=udpc-cleaner` (alte Adresse leitet weiter) |
 | 2.7.0 | Retention-Regel „Mindestalter" (Tage) für Pre-Update- und reguläre Sicherungen, Statusanzeige „jünger als X Tage" |

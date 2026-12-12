@@ -4,7 +4,7 @@ Tags: updraftplus, backup, cleanup, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.8.0
+Stable tag: 2.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Independent plugin – not affiliated with or endorsed by UpdraftPlus or Team Up
 Updates are fetched automatically from the GitHub repository, no separate update server needed.
 
 == Changelog ==
+
+= 2.8.1 =
+* Fix: the input fields of the tiered retention are now neatly arranged one below the other
 
 = 2.8.0 =
 * New: tiered retention for regular backups – the newest backup of each day, week, month and year is kept, the number per tier is adjustable (default: off)
@@ -75,6 +78,9 @@ Updates are fetched automatically from the GitHub repository, no separate update
 The detailed history of earlier versions is in the plugin code (constant UDPC_CHANGELOG) and the [GitHub commit history](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.8.1 =
+Clearer layout of the tiered retention fields.
 
 = 2.8.0 =
 New optional tiered retention for regular backups. Off by default – existing settings do not change.

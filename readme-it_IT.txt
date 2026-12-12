@@ -4,7 +4,7 @@ Tags: updraftplus, backup, pulizia, manutenzione
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.8.0
+Stable tag: 2.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Plugin indipendente – non affiliato né approvato da UpdraftPlus o Team Updraf
 Gli aggiornamenti vengono recuperati automaticamente dal repository GitHub, non serve alcun server di aggiornamento separato.
 
 == Changelog ==
+
+= 2.8.1 =
+* Correzione: i campi della conservazione a livelli sono ora disposti in modo ordinato uno sotto l'altro
 
 = 2.8.0 =
 * Novità: conservazione a livelli per i backup regolari – viene mantenuto il backup più recente di ogni giorno, settimana, mese e anno; il numero per livello è regolabile (predefinito: disattivata)
@@ -75,6 +78,9 @@ Gli aggiornamenti vengono recuperati automaticamente dal repository GitHub, non 
 La cronologia dettagliata delle versioni precedenti è nel codice del plugin (costante UDPC_CHANGELOG) e nella [cronologia dei commit su GitHub](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.8.1 =
+Disposizione più chiara dei campi della conservazione a livelli.
 
 = 2.8.0 =
 Nuova conservazione a livelli opzionale per i backup regolari. Disattivata per impostazione predefinita: le impostazioni esistenti non cambiano.

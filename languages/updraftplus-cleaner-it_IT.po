@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cleaner for UpdraftPlus\n"
 "Report-Msgid-Bugs-To: https://github.com/Michele64/updraftplus-cleaner/issues\n"
-"PO-Revision-Date: 2026-12-12 19:12+0000\n"
+"PO-Revision-Date: 2026-12-12 19:19+0000\n"
 "Last-Translator: Michele Chesi\n"
 "Language-Team: Italian\n"
 "Language: it_IT\n"
@@ -11,11 +11,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: updraftplus-cleaner.php:232
+#: updraftplus-cleaner.php:235
 msgid "Neu: Automatische Updates über das GitHub-Repository"
 msgstr "Novità: aggiornamenti automatici tramite il repository GitHub"
 
-#: updraftplus-cleaner.php:233
+#: updraftplus-cleaner.php:236
 msgid ""
 "Neu: Oberfläche vollständig übersetzbar, Übersetzungen für Englisch, "
 "Dänisch, Italienisch und Französisch"
@@ -23,7 +23,7 @@ msgstr ""
 "Novità: interfaccia completamente traducibile, con traduzioni in inglese, "
 "danese, italiano e francese"
 
-#: updraftplus-cleaner.php:234
+#: updraftplus-cleaner.php:237
 msgid ""
 "Fix: Das Feld „Reguläre Sicherungen behalten\" fehlte im Formular – der Wert"
 " wurde bei jedem Speichern auf 0 zurückgesetzt"
@@ -31,95 +31,95 @@ msgstr ""
 "Correzione: nel modulo mancava il campo «Mantieni i backup regolari» – il "
 "valore veniva azzerato a ogni salvataggio"
 
-#: updraftplus-cleaner.php:235
+#: updraftplus-cleaner.php:238
 msgid "Fix: Zeitangaben werden in der Zeitzone der Website angezeigt"
 msgstr "Correzione: gli orari vengono ora mostrati nel fuso orario del sito"
 
-#: updraftplus-cleaner.php:236
+#: updraftplus-cleaner.php:239
 msgid ""
 "Sicherheit: „Doppelte Cron-Einträge bereinigen\" ist jetzt durch ein Nonce "
 "geschützt"
 msgstr ""
 "Sicurezza: «Pulisci le voci cron duplicate» è ora protetto da un nonce"
 
-#: updraftplus-cleaner.php:237
+#: updraftplus-cleaner.php:240
 msgid "Beim Löschen des Plugins werden alle gespeicherten Daten entfernt"
 msgstr "Alla cancellazione del plugin vengono rimossi tutti i dati salvati"
 
-#: updraftplus-cleaner.php:587
+#: updraftplus-cleaner.php:590
 msgid "UpdraftPlus nicht geladen – Remote-Löschung übersprungen."
 msgstr "UpdraftPlus non caricato – eliminazione remota saltata."
 
-#: updraftplus-cleaner.php:596
+#: updraftplus-cleaner.php:599
 msgid "Remote gelöscht via BackupHistory::delete_backup (ts=%d)"
 msgstr "Eliminato in remoto tramite BackupHistory::delete_backup (ts=%d)"
 
-#: updraftplus-cleaner.php:598
+#: updraftplus-cleaner.php:601
 msgid "BackupHistory::delete_backup gab false zurück (ts=%d)"
 msgstr "BackupHistory::delete_backup ha restituito false (ts=%d)"
 
-#: updraftplus-cleaner.php:619
+#: updraftplus-cleaner.php:622
 msgid "Storage-Objekt für „%s\" nicht verfügbar."
 msgstr "Oggetto di archiviazione per «%s» non disponibile."
 
-#: updraftplus-cleaner.php:633 updraftplus-cleaner.php:638
+#: updraftplus-cleaner.php:636 updraftplus-cleaner.php:641
 msgid "Remote [%1$s] gelöscht: %2$s"
 msgstr "Remoto [%1$s] eliminato: %2$s"
 
-#: updraftplus-cleaner.php:634 updraftplus-cleaner.php:639
+#: updraftplus-cleaner.php:637 updraftplus-cleaner.php:642
 msgid "Remote [%1$s] Fehler beim Löschen: %2$s"
 msgstr "Remoto [%1$s] errore durante l'eliminazione: %2$s"
 
-#: updraftplus-cleaner.php:641
+#: updraftplus-cleaner.php:644
 msgid "Remote [%s]: Keine delete()-Methode gefunden."
 msgstr "Remoto [%s]: nessun metodo delete() trovato."
 
-#: updraftplus-cleaner.php:741
+#: updraftplus-cleaner.php:744
 msgid "Bitte zuerst Einstellungen speichern."
 msgstr "Salva prima le impostazioni."
 
-#: updraftplus-cleaner.php:795
+#: updraftplus-cleaner.php:798
 msgid "[DRY-RUN] Lokal: %s"
 msgstr "[DRY-RUN] Locale: %s"
 
-#: updraftplus-cleaner.php:797
+#: updraftplus-cleaner.php:800
 msgid "[DRY-RUN] Remote: %s"
 msgstr "[DRY-RUN] Remoto: %s"
 
-#: updraftplus-cleaner.php:812 updraftplus-cleaner.php:866
+#: updraftplus-cleaner.php:815 updraftplus-cleaner.php:869
 msgid "Lokal: Konnte nicht löschen: %s"
 msgstr "Locale: impossibile eliminare: %s"
 
-#: updraftplus-cleaner.php:831
+#: updraftplus-cleaner.php:834
 msgid "Keine UpdraftPlus-Backup-History gefunden. Bereinigung abgebrochen."
 msgstr ""
 "Nessuna cronologia dei backup di UpdraftPlus trovata. Pulizia interrotta."
 
-#: updraftplus-cleaner.php:851
+#: updraftplus-cleaner.php:854
 msgid "[DRY-RUN] Regulär lokal: %s"
 msgstr "[DRY-RUN] Regolare locale: %s"
 
-#: updraftplus-cleaner.php:853
+#: updraftplus-cleaner.php:856
 msgid "[DRY-RUN] Regulär remote: %s"
 msgstr "[DRY-RUN] Regolare remoto: %s"
 
-#: updraftplus-cleaner.php:1062
+#: updraftplus-cleaner.php:1065
 msgid "Kein Zugriff."
 msgstr "Nessun accesso."
 
-#: updraftplus-cleaner.php:1077
+#: updraftplus-cleaner.php:1080
 msgid "Einstellungen gespeichert."
 msgstr "Impostazioni salvate."
 
-#: updraftplus-cleaner.php:1079
+#: updraftplus-cleaner.php:1082
 msgid "Automatische Bereinigung aktiv. Für sofortige Ausführung: %s klicken."
 msgstr "La pulizia automatica è attiva. Per eseguirla subito, fai clic su %s."
 
-#: updraftplus-cleaner.php:1079 updraftplus-cleaner.php:1293
+#: updraftplus-cleaner.php:1082 updraftplus-cleaner.php:1293
 msgid "▶️ Jetzt bereinigen"
 msgstr "▶️ Pulisci ora"
 
-#: updraftplus-cleaner.php:1087
+#: updraftplus-cleaner.php:1090
 msgid ""
 "%1$sNoch nicht konfiguriert.%2$s Bitte Einstellungen prüfen und einmal "
 "%3$sSpeichern%4$s klicken – erst dann wird die automatische Bereinigung "
@@ -128,7 +128,7 @@ msgstr ""
 "%1$sNon ancora configurato.%2$s Controlla le impostazioni e fai clic una "
 "volta su %3$sSalva%4$s – solo allora la pulizia automatica viene attivata."
 
-#: updraftplus-cleaner.php:1092
+#: updraftplus-cleaner.php:1095
 msgid ""
 "%1$sUpdraftPlus ist nicht aktiv.%2$s Remote-Löschung ist nicht verfügbar. "
 "Nur lokale Dateien können bereinigt werden."
@@ -136,82 +136,82 @@ msgstr ""
 "%1$sUpdraftPlus non è attivo.%2$s L'eliminazione remota non è disponibile. È"
 " possibile pulire solo i file locali."
 
-#: updraftplus-cleaner.php:1103
+#: updraftplus-cleaner.php:1106
 msgid ""
 "%1$s%2$d doppelte Cron-Einträge%3$s gefunden (Bug aus früherer Version)."
 msgstr ""
 "%1$s%2$d voci cron duplicate%3$s trovate (errore di una versione "
 "precedente)."
 
-#: updraftplus-cleaner.php:1104
+#: updraftplus-cleaner.php:1107
 msgid "Jetzt bereinigen"
 msgstr "Pulisci ora"
 
-#: updraftplus-cleaner.php:1124
+#: updraftplus-cleaner.php:1127
 msgid "🔍 Simulationslauf abgeschlossen"
 msgstr "🔍 Simulazione completata"
 
-#: updraftplus-cleaner.php:1126
+#: updraftplus-cleaner.php:1129
 msgid "✅ Bereinigung abgeschlossen"
 msgstr "✅ Pulizia completata"
 
-#: updraftplus-cleaner.php:1128
+#: updraftplus-cleaner.php:1131
 msgid "ℹ️ Bereinigung abgeschlossen"
 msgstr "ℹ️ Pulizia completata"
 
-#: updraftplus-cleaner.php:1132 updraftplus-cleaner.php:1325
+#: updraftplus-cleaner.php:1135 updraftplus-cleaner.php:1325
 msgid "Pre-Update:"
 msgstr "Pre-aggiornamento:"
 
-#: updraftplus-cleaner.php:1133 updraftplus-cleaner.php:1138
+#: updraftplus-cleaner.php:1136 updraftplus-cleaner.php:1141
 msgid "%d gefunden"
 msgstr "%d trovati"
 
-#: updraftplus-cleaner.php:1134
+#: updraftplus-cleaner.php:1137
 msgid "%d behalten"
 msgstr "%d mantenuti"
 
-#: updraftplus-cleaner.php:1135 updraftplus-cleaner.php:1139
+#: updraftplus-cleaner.php:1138 updraftplus-cleaner.php:1142
 msgid "%d gelöscht"
 msgstr "%d eliminati"
 
-#: updraftplus-cleaner.php:1137 updraftplus-cleaner.php:1326
+#: updraftplus-cleaner.php:1140 updraftplus-cleaner.php:1326
 msgid "Reguläre:"
 msgstr "Regolari:"
 
-#: updraftplus-cleaner.php:1141
+#: updraftplus-cleaner.php:1144
 msgid "Remote-Aktionen:"
 msgstr "Azioni remote:"
 
-#: updraftplus-cleaner.php:1142
+#: updraftplus-cleaner.php:1145
 msgid "Fehler:"
 msgstr "Errori:"
 
-#: updraftplus-cleaner.php:1144
+#: updraftplus-cleaner.php:1147
 msgid "%d Set(s) nur remote vorhanden – das ist normal."
 msgstr "%d set esistono solo in remoto – è normale."
 
-#: updraftplus-cleaner.php:1148
+#: updraftplus-cleaner.php:1151
 msgid "Lokal gelöscht (%d)"
 msgstr "Eliminati in locale (%d)"
 
-#: updraftplus-cleaner.php:1153
+#: updraftplus-cleaner.php:1156
 msgid "Remote-Log (%d)"
 msgstr "Log remoto (%d)"
 
-#: updraftplus-cleaner.php:1158
+#: updraftplus-cleaner.php:1161
 msgid "Fehler/Hinweise (%d):"
 msgstr "Errori/avvisi (%d):"
 
-#: updraftplus-cleaner.php:1169 updraftplus-cleaner.php:1476
+#: updraftplus-cleaner.php:1172 updraftplus-cleaner.php:1476
 msgid "Einstellungen"
 msgstr "Impostazioni"
 
-#: updraftplus-cleaner.php:1174
+#: updraftplus-cleaner.php:1177
 msgid "Pre-Update-Sets behalten"
 msgstr "Mantieni i set pre-aggiornamento"
 
-#: updraftplus-cleaner.php:1179
+#: updraftplus-cleaner.php:1182
 msgid ""
 "Empfohlen: %1$s1%2$s – Pre-Update-Sets belegen sonst die UpdraftPlus-"
 "Retention und verdrängen reguläre Sicherungen. Nur die neuesten %3$sN%4$s "
@@ -221,11 +221,11 @@ msgstr ""
 "retention di UpdraftPlus ed escludono i backup regolari. Vengono mantenuti "
 "solo gli %3$sN%4$s set più recenti, quelli più vecchi vengono eliminati."
 
-#: updraftplus-cleaner.php:1192
+#: updraftplus-cleaner.php:1195
 msgid "Reguläre Sicherungen behalten"
 msgstr "Mantieni i backup regolari"
 
-#: updraftplus-cleaner.php:1197
+#: updraftplus-cleaner.php:1200
 msgid ""
 "%1$s0%2$s = reguläre Sicherungen nicht bereinigen (UpdraftPlus verwaltet sie"
 " selbst über die eigene Retention-Einstellung). Bei einem Wert größer als 0 "
@@ -429,7 +429,7 @@ msgstr "Modalità"
 msgid "Zuletzt geändert"
 msgstr "Ultime modifiche"
 
-#: updraftplus-cleaner.php:1073
+#: updraftplus-cleaner.php:1076
 msgid ""
 "Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und "
 "nicht von ihnen unterstützt."
@@ -437,7 +437,7 @@ msgstr ""
 "Plugin indipendente – non affiliato né approvato da UpdraftPlus o Team "
 "Updraft."
 
-#: updraftplus-cleaner.php:229
+#: updraftplus-cleaner.php:232
 msgid ""
 "Umbenannt in „Cleaner for UpdraftPlus\"; Hinweis, dass das Plugin unabhängig"
 " und nicht mit UpdraftPlus verbunden ist"
@@ -445,7 +445,7 @@ msgstr ""
 "Rinominato in \"Cleaner for UpdraftPlus\"; aggiunta una nota che il plugin è"
 " indipendente e non affiliato a UpdraftPlus"
 
-#: updraftplus-cleaner.php:225
+#: updraftplus-cleaner.php:228
 msgid ""
 "Neu: Retention-Regel „Mindestalter\" – ein Set wird nur gelöscht, wenn es "
 "nicht zu den neuesten N gehört und älter als X Tage ist (getrennt für Pre-"
@@ -455,7 +455,7 @@ msgstr ""
 "non è tra i più recenti N ed è più vecchio di X giorni (separata per backup "
 "pre-aggiornamento e regolari, predefinito 0 = disattivata)"
 
-#: updraftplus-cleaner.php:226
+#: updraftplus-cleaner.php:229
 msgid ""
 "Die Übersicht zeigt, ob ein Set wegen der Anzahl oder wegen des "
 "Mindestalters behalten wird"
@@ -463,7 +463,7 @@ msgstr ""
 "La panoramica mostra se un set viene mantenuto per il numero o per l'età "
 "minima"
 
-#: updraftplus-cleaner.php:1188
+#: updraftplus-cleaner.php:1191
 msgid ""
 "%1$s0%2$s = kein Mindestalter. Ein Pre-Update-Set wird nur gelöscht, wenn es"
 " nicht zu den neuesten %3$sN%4$s Sets gehört und älter als diese Anzahl Tage"
@@ -473,7 +473,7 @@ msgstr ""
 "solo se non è tra i %3$sN%4$s set più recenti ed è più vecchio di questo "
 "numero di giorni. I set più recenti vengono sempre mantenuti."
 
-#: updraftplus-cleaner.php:1206
+#: updraftplus-cleaner.php:1209
 msgid ""
 "%1$s0%2$s = kein Mindestalter. Gilt nur, wenn die Anzahl der zu behaltenden "
 "regulären Sicherungen größer als 0 ist: Ein reguläres Set wird dann nur "
@@ -496,15 +496,15 @@ msgstr ""
 msgid "✅ Behalten (jünger als %d Tage)"
 msgstr "✅ Mantieni (più recente di %d giorni)"
 
-#: updraftplus-cleaner.php:1183
+#: updraftplus-cleaner.php:1186
 msgid "Pre-Update: Mindestalter (Tage)"
 msgstr "Pre-aggiornamento: età minima (giorni)"
 
-#: updraftplus-cleaner.php:1201
+#: updraftplus-cleaner.php:1204
 msgid "Reguläre: Mindestalter (Tage)"
 msgstr "Regolari: età minima (giorni)"
 
-#: updraftplus-cleaner.php:222
+#: updraftplus-cleaner.php:225
 msgid ""
 "Fix: Bei geöffneter Einstellungsseite wurde im Admin-Menü der falsche Punkt "
 "(UpdraftPlus) hervorgehoben – die Seiten-Adresse lautet jetzt options-"
@@ -515,7 +515,7 @@ msgstr ""
 "options-general.php?page=udpc-cleaner, il vecchio indirizzo viene "
 "reindirizzato"
 
-#: updraftplus-cleaner.php:218
+#: updraftplus-cleaner.php:221
 msgid ""
 "Neu: Staffel-Aufbewahrung für reguläre Sicherungen – je Tag, Woche, Monat "
 "und Jahr bleibt die neueste Sicherung erhalten, die Anzahl je Stufe ist "
@@ -525,7 +525,7 @@ msgstr ""
 "backup più recente di ogni giorno, settimana, mese e anno; il numero per "
 "livello è regolabile (predefinito: disattivata)"
 
-#: updraftplus-cleaner.php:219
+#: updraftplus-cleaner.php:222
 msgid ""
 "Die Übersicht zeigt, aus welchem Grund eine Sicherung behalten wird (neueste"
 " des Tages, der Woche, des Monats oder des Jahres)"
@@ -533,11 +533,11 @@ msgstr ""
 "La panoramica mostra perché un backup viene mantenuto (il più recente del "
 "giorno, della settimana, del mese o dell'anno)"
 
-#: updraftplus-cleaner.php:1210
+#: updraftplus-cleaner.php:1213
 msgid "Reguläre: Staffel-Aufbewahrung"
 msgstr "Regolari: conservazione a livelli"
 
-#: updraftplus-cleaner.php:1214
+#: updraftplus-cleaner.php:1217
 msgid ""
 "Ältere reguläre Sicherungen ausdünnen (je Tag, Woche, Monat und Jahr eine "
 "behalten)"
@@ -545,15 +545,15 @@ msgstr ""
 "Dirada i backup regolari più vecchi (mantieni uno per giorno, settimana, "
 "mese e anno)"
 
-#: updraftplus-cleaner.php:1216
+#: updraftplus-cleaner.php:1219
 msgid "Täglich (Tage)"
 msgstr "Giornalieri (giorni)"
 
-#: updraftplus-cleaner.php:1219
+#: updraftplus-cleaner.php:1221
 msgid "Wöchentlich (Wochen)"
 msgstr "Settimanali (settimane)"
 
-#: updraftplus-cleaner.php:1222
+#: updraftplus-cleaner.php:1223
 msgid "Monatlich (Monate)"
 msgstr "Mensili (mesi)"
 
@@ -605,3 +605,11 @@ msgstr "✅ Mantieni (più recente del mese)"
 #: updraftplus-cleaner.php:1400
 msgid "✅ Behalten (neueste des Jahres)"
 msgstr "✅ Mantieni (più recente dell'anno)"
+
+#: updraftplus-cleaner.php:218
+msgid ""
+"Fix: Die Eingabefelder der Staffel-Aufbewahrung stehen jetzt übersichtlich "
+"untereinander"
+msgstr ""
+"Correzione: i campi della conservazione a livelli sono ora disposti in modo "
+"ordinato uno sotto l'altro"

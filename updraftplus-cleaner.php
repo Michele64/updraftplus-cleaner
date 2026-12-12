@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Cleaner for UpdraftPlus
  * Description:       Löscht automatisch veraltete UpdraftPlus-Sicherungen lokal UND auf Remote-Speichern (Google Drive, S3, Dropbox, …). Unabhängiges Plugin, nicht mit UpdraftPlus verbunden.
- * Version:           2.8.0
+ * Version:           2.8.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -214,6 +214,9 @@ add_action( 'init', function () {
  */
 function udpc_get_changelog() {
     $current = [
+        '2.8.1' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Fix: Die Eingabefelder der Staffel-Aufbewahrung stehen jetzt übersichtlich untereinander', 'updraftplus-cleaner' ),
+        ]],
         '2.8.0' => [ 'date' => '2026-12-12', 'changes' => [
             __( 'Neu: Staffel-Aufbewahrung für reguläre Sicherungen – je Tag, Woche, Monat und Jahr bleibt die neueste Sicherung erhalten, die Anzahl je Stufe ist einstellbar (Standard: aus)', 'updraftplus-cleaner' ),
             __( 'Die Übersicht zeigt, aus welchem Grund eine Sicherung behalten wird (neueste des Tages, der Woche, des Monats oder des Jahres)', 'updraftplus-cleaner' ),
@@ -1212,19 +1215,16 @@ function udpc_settings_page() {
                                 <input type="checkbox" id="gfs_enabled" name="gfs_enabled"
                                        <?php checked( $opts['gfs_enabled'] ); ?>>
                                 <label for="gfs_enabled"><?php esc_html_e( 'Ältere reguläre Sicherungen ausdünnen (je Tag, Woche, Monat und Jahr eine behalten)', 'updraftplus-cleaner' ); ?></label>
-                                <p style="margin:8px 0 0;">
+                                <div style="display:grid;grid-template-columns:max-content 80px;gap:6px 14px;align-items:center;margin:10px 0 4px;">
                                     <label for="gfs_daily"><?php esc_html_e( 'Täglich (Tage)', 'updraftplus-cleaner' ); ?></label>
                                     <input type="number" id="gfs_daily" name="gfs_daily" value="<?php echo (int) $opts['gfs_daily']; ?>" min="0" max="365" class="small-text">
-                                    &nbsp;
                                     <label for="gfs_weekly"><?php esc_html_e( 'Wöchentlich (Wochen)', 'updraftplus-cleaner' ); ?></label>
                                     <input type="number" id="gfs_weekly" name="gfs_weekly" value="<?php echo (int) $opts['gfs_weekly']; ?>" min="0" max="520" class="small-text">
-                                    <br>
                                     <label for="gfs_monthly"><?php esc_html_e( 'Monatlich (Monate)', 'updraftplus-cleaner' ); ?></label>
                                     <input type="number" id="gfs_monthly" name="gfs_monthly" value="<?php echo (int) $opts['gfs_monthly']; ?>" min="0" max="240" class="small-text">
-                                    &nbsp;
                                     <label for="gfs_yearly"><?php esc_html_e( 'Jährlich (Jahre)', 'updraftplus-cleaner' ); ?></label>
                                     <input type="number" id="gfs_yearly" name="gfs_yearly" value="<?php echo (int) $opts['gfs_yearly']; ?>" min="0" max="100" class="small-text">
-                                </p>
+                                </div>
                                 <p class="description"><?php echo udpc_kses( sprintf( __( 'Für jeden der letzten Tage bleibt die neueste Sicherung des Tages, für jede der letzten Wochen die neueste der Woche, für jeden der letzten Monate die neueste des Monats und für jedes der letzten Jahre die neueste des Jahres. Alles andere wird gelöscht. %1$s0%2$s schaltet eine Stufe aus, die neueste Sicherung bleibt immer erhalten. Bei aktiver Staffel gelten „Reguläre Sicherungen behalten“ und „Reguläre: Mindestalter“ nicht.', 'updraftplus-cleaner' ), '<strong>', '</strong>' ) ); ?></p>
                             </td>
                         </tr>
