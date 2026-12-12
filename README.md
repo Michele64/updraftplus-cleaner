@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus
 
-**Version:** 2.7.1
+**Version:** 2.8.0
 
 A WordPress plugin that automatically deletes outdated UpdraftPlus backups — locally **and** on remote storage (Google Drive, Dropbox, S3, FTP, OneDrive, …).
 
@@ -15,6 +15,7 @@ UpdraftPlus does not delete its automatic "backup before update" sets by itself.
 - Cleans up **pre-update backups** (keeps the newest N, default 1)
 - Optionally cleans up **regular backups** too (keeps the newest N, default off)
 - Optional **minimum age** retention rule (days), separate for both types: a set is only deleted if it is outside the newest N **and** older than X days (default 0 = off)
+- Optional **tiered retention** for regular backups (grandfather-father-son): keeps the newest backup of each of the last N days, weeks, months and years and deletes the rest (default off)
 - Deletes **locally and on remote storage** via the UpdraftPlus API, and removes the history entry
 - Runs automatically via WP-Cron (hourly / twice daily / daily / weekly) or on demand
 - **Simulation mode** (dry run) for safe testing
@@ -50,7 +51,7 @@ define( 'UDPC_GITHUB_TOKEN', 'github_pat_...' );
 
 ## Versioning
 
-[Semantic Versioning](https://semver.org/) (`major.minor.patch`). The version in the plugin header must match the Git release tag (header `2.6.0` → tag `v2.6.0`). `./release.sh` reads the version from this file, checks that it is identical everywhere (`updraftplus-cleaner.md`, plugin header, all readmes), then commits, pushes and creates the release; it does not modify any file. More in [updraftplus-cleaner.md](updraftplus-cleaner.md).
+[Semantic Versioning](https://semver.org/) (`major.minor.patch`). The version in the plugin header must match the Git release tag (header `2.6.0` → tag `v2.6.0`). Use `./bump-version.sh <x.y.z>` to set it everywhere. More in [updraftplus-cleaner.md](updraftplus-cleaner.md).
 
 ## License
 

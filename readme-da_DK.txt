@@ -4,7 +4,7 @@ Tags: updraftplus, sikkerhedskopi, oprydning, vedligeholdelse
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.7.1
+Stable tag: 2.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,7 @@ UpdraftPlus sletter ikke selv sine automatiske mellemliggende sikkerhedskopier (
 * **Sikkerhedskopier før opdatering** – alle undtagen de nyeste N
 * **Almindelige sikkerhedskopier** – valgfrit, alle undtagen de nyeste N
 * **Mindstealder** – valgfrit: sæt slettes kun, hvis de desuden er ældre end X dage
+* **Trinvis opbevaring** – valgfrit for almindelige sikkerhedskopier: den nyeste pr. dag, uge, måned og år beholdes, antal pr. trin kan indstilles
 * **Lokalt og eksternt** (Google Drive, Dropbox, S3, FTP, OneDrive, …)
 
 Med simuleringstilstand til sikker afprøvning. Af sikkerhedshensyn gør pluginet først noget, når indstillingerne er gemt én gang. Indstillingerne findes under **Indstillinger → Cleaner for UpdraftPlus**.
@@ -33,6 +34,10 @@ Uafhængigt plugin – ikke tilknyttet eller godkendt af UpdraftPlus eller Team 
 Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdateringsserver er nødvendig.
 
 == Changelog ==
+
+= 2.8.0 =
+* Nyt: trinvis opbevaring af almindelige sikkerhedskopier – den nyeste sikkerhedskopi pr. dag, uge, måned og år beholdes, antallet pr. trin kan indstilles (standard: fra)
+* Oversigten viser, hvorfor en sikkerhedskopi beholdes (nyeste i dagen, ugen, måneden eller året)
 
 = 2.7.1 =
 * Fix: Når indstillingssiden var åben, blev det forkerte menupunkt (UpdraftPlus) fremhævet i admin-menuen – sidens adresse er nu options-general.php?page=udpc-cleaner, den gamle adresse omdirigerer
@@ -70,6 +75,9 @@ Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdatering
 Den detaljerede historik for tidligere versioner findes i plugin-koden (konstanten UDPC_CHANGELOG) og i [GitHub-commit-historikken](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.8.0 =
+Ny valgfri trinvis opbevaring af almindelige sikkerhedskopier. Som standard slået fra – eksisterende indstillinger ændres ikke.
 
 = 2.7.1 =
 Rettet forkert menufremhævning. Indstillingssidens adresse er ændret; den gamle adresse omdirigerer.

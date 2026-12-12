@@ -4,7 +4,7 @@ Tags: updraftplus, backup, pulizia, manutenzione
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.7.1
+Stable tag: 2.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,7 @@ UpdraftPlus non elimina da solo i propri backup intermedi automatici ("Backup au
 * **Backup pre-aggiornamento** – tutti tranne i più recenti N
 * **Backup regolari** – facoltativo, tutti tranne i più recenti N
 * **Età minima** – facoltativo: i set vengono eliminati solo se sono anche più vecchi di X giorni
+* **Conservazione a livelli** – opzionale per i backup regolari: viene mantenuto il più recente di ogni giorno, settimana, mese e anno; numero per livello regolabile
 * **In locale e in remoto** (Google Drive, Dropbox, S3, FTP, OneDrive, …)
 
 Con modalità simulazione per provare senza rischi. Per sicurezza il plugin non fa nulla finché le impostazioni non sono state salvate almeno una volta. Le impostazioni si trovano in **Impostazioni → Cleaner for UpdraftPlus**.
@@ -33,6 +34,10 @@ Plugin indipendente – non affiliato né approvato da UpdraftPlus o Team Updraf
 Gli aggiornamenti vengono recuperati automaticamente dal repository GitHub, non serve alcun server di aggiornamento separato.
 
 == Changelog ==
+
+= 2.8.0 =
+* Novità: conservazione a livelli per i backup regolari – viene mantenuto il backup più recente di ogni giorno, settimana, mese e anno; il numero per livello è regolabile (predefinito: disattivata)
+* La panoramica mostra perché un backup viene mantenuto (il più recente del giorno, della settimana, del mese o dell'anno)
 
 = 2.7.1 =
 * Correzione: con la pagina delle impostazioni aperta veniva evidenziata la voce di menu sbagliata (UpdraftPlus) – l'indirizzo della pagina ora è options-general.php?page=udpc-cleaner, il vecchio indirizzo viene reindirizzato
@@ -70,6 +75,9 @@ Gli aggiornamenti vengono recuperati automaticamente dal repository GitHub, non 
 La cronologia dettagliata delle versioni precedenti è nel codice del plugin (costante UDPC_CHANGELOG) e nella [cronologia dei commit su GitHub](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.8.0 =
+Nuova conservazione a livelli opzionale per i backup regolari. Disattivata per impostazione predefinita: le impostazioni esistenti non cambiano.
 
 = 2.7.1 =
 Corregge l'evidenziazione errata del menu. L'indirizzo della pagina delle impostazioni è cambiato; il vecchio indirizzo viene reindirizzato.

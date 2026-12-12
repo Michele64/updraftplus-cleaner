@@ -1,8 +1,8 @@
 # Cleaner for UpdraftPlus – Anleitung und Entwicklerhinweise
 
-**Version:** 2.7.1
+**Version:** 2.8.0
 
-Schema `major.minor.patch`; die Versionsnummer wird beim Entwickeln in alle Dateien geschrieben (Plugin-Header, `readme.txt`, `readme-{locale}.txt`, `README.md`, diese Datei), `UDPC_VERSION` wird aus dem Plugin-Header gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
+Schema `major.minor.patch`; die Versionsnummer steht im Plugin-Header, `UDPC_VERSION` wird daraus gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
 
 > Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und nicht von ihnen unterstützt. Der frühere Name war „UpdraftPlus Cleaner"; Ordner, Slug und interne Namen sind unverändert geblieben.
 
@@ -17,6 +17,7 @@ Das Plugin bereinigt automatisch:
 - **Pre-Update-Sicherungen** – alle außer den neuesten N
 - **Reguläre Sicherungen** – optional, alle außer den neuesten N
 - **Mindestalter** – optional, je Typ getrennt: Sets werden nur gelöscht, wenn sie zusätzlich älter als X Tage sind (siehe „Retention-Regel")
+- **Staffel-Aufbewahrung** – optional für reguläre Sicherungen: je Tag, Woche, Monat und Jahr bleibt die neueste erhalten (siehe „Staffel-Aufbewahrung")
 - **Lokal und remote** (Dropbox, Google Drive, S3, FTP, OneDrive, …)
 
 ---
@@ -55,6 +56,7 @@ Nach der Aktivierung erscheint die Warnung **„Noch nicht konfiguriert"** – d
 | Pre-Update: Mindestalter (Tage) | 0 | 0 = aus. Größer 0 = ein Pre-Update-Set wird erst gelöscht, wenn es älter als diese Anzahl Tage ist (zusätzlich zur Anzahl-Regel). |
 | Reguläre Sicherungen behalten | 0 | 0 = reguläre Sicherungen nicht bereinigen (UpdraftPlus verwaltet sie selbst). Größer 0 = nur die neuesten N behalten. |
 | Reguläre: Mindestalter (Tage) | 0 | 0 = aus. Wirkt nur, wenn „Reguläre Sicherungen behalten" größer als 0 ist. |
+| Reguläre: Staffel-Aufbewahrung | aus | Ausdünnen älterer regulärer Sicherungen (siehe „Staffel-Aufbewahrung"). Vier Zahlen: Tage (7), Wochen (4), Monate (12), Jahre (3); 0 = Stufe aus. Bei aktiver Staffel gelten „Reguläre Sicherungen behalten" und „Reguläre: Mindestalter" nicht. |
 | Remote-Backups löschen | an | Auch auf Remote-Speichern löschen; aus = nur lokale Dateien. |
 | Automatisch bereinigen | an | WP-Cron-Job aktivieren. |
 | Häufigkeit | täglich | stündlich, zweimal täglich, täglich, wöchentlich. |
@@ -115,7 +117,7 @@ Unterstützt: Google Drive, Dropbox, Amazon S3, S3-kompatibel, FTP, SFTP, OneDri
 - `languages/` – `.pot`, `.po`, `.mo` für en_US, en_GB, da_DK, it_IT, fr_FR
 - `readme.txt`, `readme-{locale}.txt` – Quelle für das „Details anzeigen"-Popup (lokalisiert)
 - `vendor/plugin-update-checker/` – Updates über GitHub
-- `release.sh` – Version aus `README.md` lesen, mit `<projekt>.md`, Plugin-Header und readmes abgleichen, committen, pushen, Release erstellen (ändert selbst keine Dateien)
+- `bump-version.sh` – Version setzen, optional committen, pushen, Release erstellen
 - `.gitignore`, `.gitattributes` – `export-ignore` hält Doku, Skript und `.po`/`.pot` aus dem Release-ZIP
 
 ### Neue Version veröffentlichen
@@ -124,8 +126,7 @@ Unterstützt: Google Drive, Dropbox, Amazon S3, S3-kompatibel, FTP, SFTP, OneDri
 2. Changelog-Eintrag `= x.y.z =` in `readme.txt` und allen `readme-{locale}.txt` ergänzen, Upgrade Notice falls nötig
 3. Neue Version oben in `udpc_get_changelog()` eintragen (übersetzbar mit `__()`); ältere Einträge bleiben in `UDPC_CHANGELOG`
 4. Neue oder geänderte Texte in `.pot`, `.po` und `.mo` (en, da, it, fr) nachziehen
-5. Neue Version überall eintragen (Plugin-Header, `Stable tag` in `readme.txt` und `readme-{locale}.txt`, `**Version:**`-Zeile in `README.md` und `updraftplus-cleaner.md`)
-6. `./release.sh --yes --release` – prüft, dass die Version überall gleich ist, committet, pusht und erstellt das GitHub-Release `vx.y.z` mit dem Changelog-Text (setzt `gh auth login` voraus; `./release.sh --check` prüft nur)
+5. `./bump-version.sh x.y.z --yes --release` – setzt die Version (Header, readmes), committet, pusht und erstellt das GitHub-Release `vx.y.z` mit dem Changelog-Text (setzt `gh auth login` voraus)
 
 ### Hinweise
 
@@ -135,10 +136,33 @@ Unterstützt: Google Drive, Dropbox, Amazon S3, S3-kompatibel, FTP, SFTP, OneDri
 
 ---
 
+## Staffel-Aufbewahrung (ab 2.8.0)
+
+Für **reguläre** Sicherungen (nicht für Pre-Update-Sets) gibt es optional eine Staffel nach dem Prinzip Großvater-Vater-Sohn. Pro Stufe bleibt in jedem der letzten N Zeiträume, in denen es Sicherungen gibt, die jeweils **neueste** erhalten:
+
+| Stufe | Einstellung (Standard) | Es bleibt … |
+|---|---|---|
+| Täglich | 7 Tage | die neueste Sicherung jedes der letzten 7 Tage mit Sicherungen |
+| Wöchentlich | 4 Wochen | die neueste Sicherung jeder der letzten 4 Kalenderwochen (ISO, Montag bis Sonntag) |
+| Monatlich | 12 Monate | die neueste Sicherung jedes der letzten 12 Monate |
+| Jährlich | 3 Jahre | die neueste Sicherung jedes der letzten 3 Jahre |
+
+Eine Sicherung bleibt, sobald sie in **mindestens einer** Stufe ausgewählt ist; alles andere wird gelöscht (lokal und remote, wenn aktiviert). Beispiel: Es gibt tägliche Sicherungen. Die letzten 7 Tage bleiben vollständig, aus den Wochen davor bleibt je eine pro Woche, aus den Monaten davor je eine pro Monat, und aus den Jahren davor je eine pro Jahr.
+
+- Die Zahl der Jahre ist frei wählbar (0–100); ebenso Tage (0–365), Wochen (0–520) und Monate (0–240). 0 schaltet eine Stufe aus.
+- Die **neueste Sicherung bleibt immer erhalten**, auch wenn alle Stufen auf 0 stehen.
+- Die Zeiträume richten sich nach der Zeitzone der Website.
+- Ist die Staffel aktiv, gelten „Reguläre Sicherungen behalten" und „Reguläre: Mindestalter" nicht. Pre-Update-Sets sind nicht betroffen und folgen weiter „Pre-Update-Sets behalten" samt Mindestalter.
+- Standard ist **aus** – bestehende Seiten ändern sich beim Update nicht. Zum Ausprobieren zuerst den Simulationsmodus einschalten: Die Tabelle zeigt je Sicherung, ob und warum sie bleibt („neueste des Tages / der Woche / des Monats / des Jahres").
+- Technik: `udpc_gfs_plan()` berechnet die Auswahl, `udpc_regular_decisions()` wählt zwischen Staffel und Anzahl/Mindestalter; Bereinigung, Simulation und Tabelle nutzen dieselbe Funktion.
+
+---
+
 ## Versionsverlauf (Kurzfassung)
 
 | Version | Wichtigste Änderung |
 |---------|---------------------|
+| 2.8.0 | Staffel-Aufbewahrung für reguläre Sicherungen (je Tag, Woche, Monat, Jahr die neueste; Anzahl je Stufe einstellbar), Übersicht zeigt den Grund |
 | 2.7.1 | Fix: falscher Menüpunkt (UpdraftPlus) im Admin-Menü hervorgehoben; Seiten-Adresse jetzt `options-general.php?page=udpc-cleaner` (alte Adresse leitet weiter) |
 | 2.7.0 | Retention-Regel „Mindestalter" (Tage) für Pre-Update- und reguläre Sicherungen, Statusanzeige „jünger als X Tage" |
 | 2.6.1 | Umbenannt in „Cleaner for UpdraftPlus", Hinweis auf Unabhängigkeit |

@@ -1,6 +1,6 @@
 # Diese Dateien bleiben im Repository, kommen aber nicht in das
 # automatisch erzeugte Release-ZIP (und damit nicht auf die Kundenseiten).
-release.sh                   export-ignore
+bump-version.sh              export-ignore
 README.md                    export-ignore
 updraftplus-cleaner.md       export-ignore
 .gitattributes               export-ignore

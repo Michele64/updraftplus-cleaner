@@ -4,7 +4,7 @@ Tags: updraftplus, backup, cleanup, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.7.1
+Stable tag: 2.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,7 @@ UpdraftPlus does not delete its automatic intermediate backups ("Automatic backu
 * **Pre-update backups** – all except the newest N
 * **Regular backups** – optional, all except the newest N
 * **Minimum age** – optional: sets are only deleted if they are also older than X days
+* **Tiered retention** – optional for regular backups: the newest backup of each day, week, month and year is kept, number per tier adjustable
 * **Locally and remotely** (Google Drive, Dropbox, S3, FTP, OneDrive, …)
 
 Includes a simulation mode for safe testing. For safety, the plugin does nothing until the settings have been saved once. You will find the settings under **Settings → Cleaner for UpdraftPlus**.
@@ -33,6 +34,10 @@ Independent plugin – not affiliated with or endorsed by UpdraftPlus or Team Up
 Updates are fetched automatically from the GitHub repository, no separate update server needed.
 
 == Changelog ==
+
+= 2.8.0 =
+* New: tiered retention for regular backups – the newest backup of each day, week, month and year is kept, the number per tier is adjustable (default: off)
+* The overview shows why a backup is kept (newest of the day, week, month or year)
 
 = 2.7.1 =
 * Fix: with the settings page open, the wrong admin menu item (UpdraftPlus) was highlighted – the page address is now options-general.php?page=udpc-cleaner, the old address redirects
@@ -70,6 +75,9 @@ Updates are fetched automatically from the GitHub repository, no separate update
 The detailed history of earlier versions is in the plugin code (constant UDPC_CHANGELOG) and the [GitHub commit history](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.8.0 =
+New optional tiered retention for regular backups. Off by default – existing settings do not change.
 
 = 2.7.1 =
 Fixes the wrong menu highlighting. The settings page address has changed; the old address redirects.

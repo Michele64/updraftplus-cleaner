@@ -4,7 +4,7 @@ Tags: updraftplus, backup, bereinigung, wartung
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.7.1
+Stable tag: 2.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,6 +17,7 @@ UpdraftPlus löscht automatische Zwischensicherungen („Automatische Sicherung 
 * **Pre-Update-Sicherungen** – alle außer den neuesten N
 * **Reguläre Sicherungen** – optional, alle außer den neuesten N
 * **Mindestalter** – optional: Sets werden nur gelöscht, wenn sie zusätzlich älter als X Tage sind
+* **Staffel-Aufbewahrung** – optional für reguläre Sicherungen: je Tag, Woche, Monat und Jahr bleibt die neueste erhalten, Anzahl je Stufe einstellbar
 * **Lokal und remote** (Google Drive, Dropbox, S3, FTP, OneDrive, …)
 
 Mit Simulationsmodus zum gefahrlosen Ausprobieren. Aus Sicherheitsgründen tut das Plugin erst etwas, nachdem die Einstellungen einmal gespeichert wurden. Die Einstellungen finden sich unter **Einstellungen → Cleaner for UpdraftPlus**.
@@ -33,6 +34,10 @@ Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und n
 Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlicher Update-Server nötig.
 
 == Changelog ==
+
+= 2.8.0 =
+* Neu: Staffel-Aufbewahrung für reguläre Sicherungen – je Tag, Woche, Monat und Jahr bleibt die neueste Sicherung erhalten, die Anzahl je Stufe ist einstellbar (Standard: aus)
+* Die Übersicht zeigt, aus welchem Grund eine Sicherung behalten wird (neueste des Tages, der Woche, des Monats oder des Jahres)
 
 = 2.7.1 =
 * Fix: Bei geöffneter Einstellungsseite wurde im Admin-Menü der falsche Punkt (UpdraftPlus) hervorgehoben – die Seiten-Adresse lautet jetzt options-general.php?page=udpc-cleaner, die alte Adresse leitet weiter
@@ -70,6 +75,9 @@ Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlich
 Der ausführliche Verlauf früherer Versionen steht im Plugin-Code (Konstante UDPC_CHANGELOG) und im [GitHub-Commit-Verlauf](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.8.0 =
+Neue optionale Staffel-Aufbewahrung für reguläre Sicherungen. Standardmäßig ausgeschaltet – bestehende Einstellungen ändern sich nicht.
 
 = 2.7.1 =
 Behebt die falsche Menü-Hervorhebung. Die Adresse der Einstellungsseite hat sich geändert, die alte Adresse leitet weiter.

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Cleaner for UpdraftPlus
  * Description:       Löscht automatisch veraltete UpdraftPlus-Sicherungen lokal UND auf Remote-Speichern (Google Drive, S3, Dropbox, …). Unabhängiges Plugin, nicht mit UpdraftPlus verbunden.
- * Version:           2.7.1
+ * Version:           2.8.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -56,7 +56,7 @@ if ( file_exists( __DIR__ . '/vendor/plugin-update-checker/plugin-update-checker
     );
 }
 
-// Die Versionsnummer steht nur im Plugin-Header (eine Stelle im Code; release.sh prüft sie gegen die Dokumentation).
+// Die Versionsnummer steht nur im Plugin-Header (eine Stelle, von bump-version.sh gepflegt).
 $udpc_header = get_file_data( __FILE__, [ 'Version' => 'Version' ] );
 define( 'UDPC_VERSION',   $udpc_header['Version'] );
 unset( $udpc_header );
@@ -214,6 +214,10 @@ add_action( 'init', function () {
  */
 function udpc_get_changelog() {
     $current = [
+        '2.8.0' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Neu: Staffel-Aufbewahrung für reguläre Sicherungen – je Tag, Woche, Monat und Jahr bleibt die neueste Sicherung erhalten, die Anzahl je Stufe ist einstellbar (Standard: aus)', 'updraftplus-cleaner' ),
+            __( 'Die Übersicht zeigt, aus welchem Grund eine Sicherung behalten wird (neueste des Tages, der Woche, des Monats oder des Jahres)', 'updraftplus-cleaner' ),
+        ]],
         '2.7.1' => [ 'date' => '2026-12-12', 'changes' => [
             __( 'Fix: Bei geöffneter Einstellungsseite wurde im Admin-Menü der falsche Punkt (UpdraftPlus) hervorgehoben – die Seiten-Adresse lautet jetzt options-general.php?page=udpc-cleaner, die alte Adresse leitet weiter', 'updraftplus-cleaner' ),
         ]],
@@ -294,6 +298,11 @@ function udpc_defaults() {
         'keep_regular'   => 0,   // 0 = reguläre Sicherungen nicht bereinigen
         'min_age_days'         => 0, // Retention: Pre-Update-Sets erst ab diesem Alter löschen (0 = aus)
         'min_age_regular_days' => 0, // Retention: reguläre Sets erst ab diesem Alter löschen (0 = aus)
+        'gfs_enabled'    => false, // Staffel-Aufbewahrung für reguläre Sets (ersetzt keep_regular/min_age_regular_days)
+        'gfs_daily'      => 7,     // je Tag der letzten N Tage die neueste Sicherung behalten
+        'gfs_weekly'     => 4,     // je Woche der letzten N Wochen die neueste Sicherung behalten
+        'gfs_monthly'    => 12,    // je Monat der letzten N Monate die neueste Sicherung behalten
+        'gfs_yearly'     => 3,     // je Jahr der letzten N Jahre die neueste Sicherung behalten
         'auto_clean'     => true,
         'schedule'       => 'daily',
         'dry_run'        => false,
@@ -423,6 +432,93 @@ function udpc_retention_decision( $rank, $timestamp, $keep, $min_age_days, $now 
         }
     }
     return 'delete';
+}
+
+/**
+ * Staffel-Aufbewahrung (Großvater-Vater-Sohn) für eine Liste von Zeitstempeln.
+ *
+ * Pro Stufe bleibt in jedem der letzten N Zeiträume, in dem es Sicherungen gibt,
+ * die jeweils NEUESTE Sicherung erhalten: je Tag, je Woche, je Monat, je Jahr.
+ * Eine Sicherung bleibt, sobald sie in mindestens einer Stufe ausgewählt ist.
+ * Die neueste Sicherung bleibt immer erhalten.
+ *
+ * @param int[] $timestamps Zeitstempel der Sets (beliebige Reihenfolge).
+ * @param array $limits     [ 'daily' => N, 'weekly' => N, 'monthly' => N, 'yearly' => N ] (0 = Stufe aus).
+ * @param DateTimeZone|null $tz Zeitzone für die Zeiträume (Standard: Zeitzone der Website).
+ * @return array Zeitstempel => 'daily'|'weekly'|'monthly'|'yearly'|'newest'|'delete'
+ */
+function udpc_gfs_plan( array $timestamps, array $limits, $tz = null ) {
+    if ( null === $tz ) {
+        $tz = function_exists( 'wp_timezone' ) ? wp_timezone() : new DateTimeZone( 'UTC' );
+    }
+    $timestamps = array_values( array_unique( array_map( 'intval', $timestamps ) ) );
+    rsort( $timestamps ); // neueste zuerst
+
+    $tiers = [
+        'daily'   => 'Y-m-d',
+        'weekly'  => 'o-W',  // ISO-Woche (Montag bis Sonntag) mit ISO-Jahr
+        'monthly' => 'Y-m',
+        'yearly'  => 'Y',
+    ];
+
+    $plan = [];
+    foreach ( $timestamps as $ts ) {
+        $plan[ $ts ] = 'delete';
+    }
+
+    foreach ( $tiers as $tier => $format ) {
+        $max  = max( 0, (int) ( $limits[ $tier ] ?? 0 ) );
+        $seen = [];
+        if ( 0 === $max ) continue;
+        foreach ( $timestamps as $ts ) {
+            $bucket = ( new DateTime( '@' . $ts ) )->setTimezone( $tz )->format( $format );
+            if ( isset( $seen[ $bucket ] ) ) continue;      // in diesem Zeitraum gibt es eine neuere Sicherung
+            if ( count( $seen ) >= $max ) break;           // N Zeiträume sind schon belegt
+            $seen[ $bucket ] = true;
+            if ( 'delete' === $plan[ $ts ] ) {
+                $plan[ $ts ] = $tier;                      // erste (feinste) passende Stufe als Grund
+            }
+        }
+    }
+
+    if ( $timestamps && 'delete' === $plan[ $timestamps[0] ] ) {
+        $plan[ $timestamps[0] ] = 'newest';
+    }
+    return $plan;
+}
+
+/**
+ * Entscheidung für alle regulären Sets: Staffel-Aufbewahrung ODER Anzahl/Mindestalter.
+ *
+ * @param int[]    $timestamps Zeitstempel aller regulären Sets.
+ * @param array    $opts       Plugin-Einstellungen (udpc_get_opts()).
+ * @param int|null $now        Aktueller Zeitstempel (nur für Tests).
+ * @return array Zeitstempel => 'newest'|'young'|'daily'|'weekly'|'monthly'|'yearly'|'delete'
+ *               (bei Anzahl 0 ohne Staffel: alles 'newest', es wird nichts bereinigt)
+ */
+function udpc_regular_decisions( array $timestamps, array $opts, $now = null ) {
+    $timestamps = array_values( array_unique( array_map( 'intval', $timestamps ) ) );
+    rsort( $timestamps );
+
+    if ( ! empty( $opts['gfs_enabled'] ) ) {
+        return udpc_gfs_plan( $timestamps, [
+            'daily'   => $opts['gfs_daily'] ?? 0,
+            'weekly'  => $opts['gfs_weekly'] ?? 0,
+            'monthly' => $opts['gfs_monthly'] ?? 0,
+            'yearly'  => $opts['gfs_yearly'] ?? 0,
+        ] );
+    }
+
+    $out  = [];
+    $keep = (int) ( $opts['keep_regular'] ?? 0 );
+    $rank = 0;
+    foreach ( $timestamps as $ts ) {
+        $rank++;
+        $out[ $ts ] = ( 0 === $keep )
+            ? 'newest'
+            : udpc_retention_decision( $rank, $ts, $keep, (int) ( $opts['min_age_regular_days'] ?? 0 ), $now );
+    }
+    return $out;
 }
 
 /* =========================================================
@@ -650,6 +746,7 @@ function udpc_run_cleanup( $dry_run = null ) {
     $keep_regular  = (int) $opts['keep_regular']; // 0 = nicht bereinigen
     $min_age       = max( 0, (int) $opts['min_age_days'] );         // 0 = Altersregel aus
     $min_age_reg   = max( 0, (int) $opts['min_age_regular_days'] ); // 0 = Altersregel aus
+    $gfs           = ! empty( $opts['gfs_enabled'] );               // Staffel-Aufbewahrung für reguläre Sets
     $now           = time();
     $delete_remote = (bool) $opts['delete_remote'];
     $dir           = udpc_get_backup_dir();
@@ -662,7 +759,8 @@ function udpc_run_cleanup( $dry_run = null ) {
         'keep_regular'        => $keep_regular,
         'min_age_days'        => $min_age,
         'min_age_regular_days'=> $min_age_reg,
-        'dir'                 => $dir,
+        'gfs_enabled'         => $gfs,
+        'dir'               => $dir,
         'sets'                => 0,
         'sets_deleted'        => 0,
         'sets_regular'        => 0,
@@ -733,20 +831,19 @@ function udpc_run_cleanup( $dry_run = null ) {
         $result['errors'][] = __( 'Keine UpdraftPlus-Backup-History gefunden. Bereinigung abgebrochen.', 'updraftplus-cleaner' );
     }
 
-    // 2) Reguläre Sicherungen bereinigen (wenn keep_regular > 0)
-    if ( $keep_regular > 0 ) {
+    // 2) Reguläre Sicherungen bereinigen (Staffel-Aufbewahrung oder keep_regular > 0)
+    if ( $gfs || $keep_regular > 0 ) {
         $regular = array_filter( udpc_get_history_sets( false ), function( $b ) {
             if ( ! empty( $b['autobackup'] ) ) return false;
             if ( isset( $b['label'] ) && $b['label'] === 'Automatische Sicherung vor Update' ) return false;
             return true;
         } );
         $result['sets_regular'] = count( $regular );
-        $j = 0;
+        $reg_decisions = udpc_regular_decisions( array_keys( $regular ), $opts, $now );
         foreach ( $regular as $ts_key => $backup ) {
-            $j++;
             $nonce = isset( $backup['nonce'] ) ? $backup['nonce'] : '';
             $label = date( 'Y-m-d H:i', (int) $ts_key ) . ( $nonce ? " [{$nonce}]" : '' );
-            if ( 'delete' !== udpc_retention_decision( $j, (int) $ts_key, $keep_regular, $min_age_reg, $now ) ) {
+            if ( 'delete' !== ( $reg_decisions[ (int) $ts_key ] ?? 'newest' ) ) {
                 continue;
             }
             $result['sets_regular_deleted']++;
@@ -913,6 +1010,11 @@ function udpc_handle_actions() {
             'keep_regular'  => max( 0, (int) ( $_POST['keep_regular'] ?? 0 ) ),
             'min_age_days'         => min( 3650, max( 0, (int) ( $_POST['min_age_days'] ?? 0 ) ) ),
             'min_age_regular_days' => min( 3650, max( 0, (int) ( $_POST['min_age_regular_days'] ?? 0 ) ) ),
+            'gfs_enabled'   => ! empty( $_POST['gfs_enabled'] ),
+            'gfs_daily'     => min( 365, max( 0, (int) ( $_POST['gfs_daily'] ?? 0 ) ) ),
+            'gfs_weekly'    => min( 520, max( 0, (int) ( $_POST['gfs_weekly'] ?? 0 ) ) ),
+            'gfs_monthly'   => min( 240, max( 0, (int) ( $_POST['gfs_monthly'] ?? 0 ) ) ),
+            'gfs_yearly'    => min( 100, max( 0, (int) ( $_POST['gfs_yearly'] ?? 0 ) ) ),
             'auto_clean'    => ! empty( $_POST['auto_clean'] ),
             'schedule'      => in_array( $schedule, [ 'hourly', 'twicedaily', 'daily', 'weekly' ], true ) ? $schedule : 'daily',
             'dry_run'       => ! empty( $_POST['dry_run'] ),
@@ -1105,6 +1207,28 @@ function udpc_settings_page() {
                             </td>
                         </tr>
                         <tr>
+                            <th><label for="gfs_enabled"><?php esc_html_e( 'Reguläre: Staffel-Aufbewahrung', 'updraftplus-cleaner' ); ?></label></th>
+                            <td>
+                                <input type="checkbox" id="gfs_enabled" name="gfs_enabled"
+                                       <?php checked( $opts['gfs_enabled'] ); ?>>
+                                <label for="gfs_enabled"><?php esc_html_e( 'Ältere reguläre Sicherungen ausdünnen (je Tag, Woche, Monat und Jahr eine behalten)', 'updraftplus-cleaner' ); ?></label>
+                                <p style="margin:8px 0 0;">
+                                    <label for="gfs_daily"><?php esc_html_e( 'Täglich (Tage)', 'updraftplus-cleaner' ); ?></label>
+                                    <input type="number" id="gfs_daily" name="gfs_daily" value="<?php echo (int) $opts['gfs_daily']; ?>" min="0" max="365" class="small-text">
+                                    &nbsp;
+                                    <label for="gfs_weekly"><?php esc_html_e( 'Wöchentlich (Wochen)', 'updraftplus-cleaner' ); ?></label>
+                                    <input type="number" id="gfs_weekly" name="gfs_weekly" value="<?php echo (int) $opts['gfs_weekly']; ?>" min="0" max="520" class="small-text">
+                                    <br>
+                                    <label for="gfs_monthly"><?php esc_html_e( 'Monatlich (Monate)', 'updraftplus-cleaner' ); ?></label>
+                                    <input type="number" id="gfs_monthly" name="gfs_monthly" value="<?php echo (int) $opts['gfs_monthly']; ?>" min="0" max="240" class="small-text">
+                                    &nbsp;
+                                    <label for="gfs_yearly"><?php esc_html_e( 'Jährlich (Jahre)', 'updraftplus-cleaner' ); ?></label>
+                                    <input type="number" id="gfs_yearly" name="gfs_yearly" value="<?php echo (int) $opts['gfs_yearly']; ?>" min="0" max="100" class="small-text">
+                                </p>
+                                <p class="description"><?php echo udpc_kses( sprintf( __( 'Für jeden der letzten Tage bleibt die neueste Sicherung des Tages, für jede der letzten Wochen die neueste der Woche, für jeden der letzten Monate die neueste des Monats und für jedes der letzten Jahre die neueste des Jahres. Alles andere wird gelöscht. %1$s0%2$s schaltet eine Stufe aus, die neueste Sicherung bleibt immer erhalten. Bei aktiver Staffel gelten „Reguläre Sicherungen behalten“ und „Reguläre: Mindestalter“ nicht.', 'updraftplus-cleaner' ), '<strong>', '</strong>' ) ); ?></p>
+                            </td>
+                        </tr>
+                        <tr>
                             <th><label for="delete_remote"><?php esc_html_e( 'Remote-Backups löschen', 'updraftplus-cleaner' ); ?></label></th>
                             <td>
                                 <input type="checkbox" id="delete_remote" name="delete_remote"
@@ -1194,17 +1318,21 @@ function udpc_settings_page() {
                 $regular_sets = array_filter( $all_history, function ( $b ) {
                     return ! udpc_is_pre_update( $b );
                 } );
+                $reg_decisions = udpc_regular_decisions( array_keys( $regular_sets ), $opts );
                 ?>
                 <p style="font-size:12px;">
                     <?php esc_html_e( 'Alle Sicherungen:', 'updraftplus-cleaner' ); ?> <strong><?php echo count( $all_history ); ?></strong> &nbsp;|&nbsp;
                     <?php esc_html_e( 'Pre-Update:', 'updraftplus-cleaner' ); ?> <strong><?php echo count( $history ); ?></strong> &nbsp;|&nbsp;
                     <?php esc_html_e( 'Reguläre:', 'updraftplus-cleaner' ); ?> <strong><?php echo count( $regular_sets ); ?></strong>
-                    <?php if ( $opts['keep_regular'] > 0 ) : ?>
+                    <?php if ( ! empty( $opts['gfs_enabled'] ) ) : ?>
+                    <br><span style="color:#27ae60;">✅ <?php echo esc_html( sprintf( __( 'Pre-Update: neueste %d behalten.', 'updraftplus-cleaner' ), (int) $opts['keep_sets'] ) ); ?></span>
+                    <br><span style="color:#27ae60;">🗓️ <?php echo esc_html( sprintf( __( 'Reguläre (Staffel): letzte %1$d Tage, %2$d Wochen, %3$d Monate und %4$d Jahre je eine Sicherung behalten (0 = Stufe aus).', 'updraftplus-cleaner' ), (int) $opts['gfs_daily'], (int) $opts['gfs_weekly'], (int) $opts['gfs_monthly'], (int) $opts['gfs_yearly'] ) ); ?></span>
+                    <?php elseif ( $opts['keep_regular'] > 0 ) : ?>
                     <br><span style="color:#27ae60;">✅ <?php echo esc_html( sprintf( __( 'Pre-Update: neueste %1$d behalten. Reguläre: neueste %2$d behalten.', 'updraftplus-cleaner' ), (int) $opts['keep_sets'], (int) $opts['keep_regular'] ) ); ?></span>
                     <?php else : ?>
                     <br><span style="color:#27ae60;">✅ <?php echo esc_html( sprintf( __( 'Pre-Update: neueste %d behalten. Reguläre Sicherungen werden nicht bereinigt.', 'updraftplus-cleaner' ), (int) $opts['keep_sets'] ) ); ?></span>
                     <?php endif; ?>
-                    <?php if ( (int) $opts['min_age_days'] > 0 || (int) $opts['min_age_regular_days'] > 0 ) : ?>
+                    <?php if ( (int) $opts['min_age_days'] > 0 || ( empty( $opts['gfs_enabled'] ) && (int) $opts['min_age_regular_days'] > 0 ) ) : ?>
                     <br><span style="color:#27ae60;">⏳ <?php echo esc_html( sprintf( __( 'Mindestalter vor dem Löschen: Pre-Update %1$d Tage, Reguläre %2$d Tage (0 = kein Mindestalter).', 'updraftplus-cleaner' ), (int) $opts['min_age_days'], (int) $opts['min_age_regular_days'] ) ); ?></span>
                     <?php endif; ?>
                 </p>
@@ -1236,9 +1364,7 @@ function udpc_settings_page() {
                                 $type_label = '<span style="color:#0073aa;font-weight:bold;">' . esc_html__( '⬆ Pre-Update', 'updraftplus-cleaner' ) . '</span>';
                             } else {
                                 $reg_i++;
-                                $decision   = ( (int) $opts['keep_regular'] === 0 )
-                                    ? 'newest'
-                                    : udpc_retention_decision( $reg_i, (int) $ts_key, (int) $opts['keep_regular'], (int) $opts['min_age_regular_days'] );
+                                $decision   = $reg_decisions[ (int) $ts_key ] ?? 'newest';
                                 $age_days   = (int) $opts['min_age_regular_days'];
                                 $type_label = '<span style="color:#555;">' . esc_html__( '● Regulär', 'updraftplus-cleaner' ) . '</span>';
                             }
@@ -1257,9 +1383,25 @@ function udpc_settings_page() {
                                 <td>
                                     <?php if ( $keep_this ) : ?>
                                         <span style="color:green;"><?php
-                                            echo ( 'young' === $decision )
-                                                ? esc_html( sprintf( __( '✅ Behalten (jünger als %d Tage)', 'updraftplus-cleaner' ), $age_days ) )
-                                                : esc_html__( '✅ Behalten', 'updraftplus-cleaner' );
+                                            switch ( $decision ) {
+                                                case 'young':
+                                                    echo esc_html( sprintf( __( '✅ Behalten (jünger als %d Tage)', 'updraftplus-cleaner' ), $age_days ) );
+                                                    break;
+                                                case 'daily':
+                                                    esc_html_e( '✅ Behalten (neueste des Tages)', 'updraftplus-cleaner' );
+                                                    break;
+                                                case 'weekly':
+                                                    esc_html_e( '✅ Behalten (neueste der Woche)', 'updraftplus-cleaner' );
+                                                    break;
+                                                case 'monthly':
+                                                    esc_html_e( '✅ Behalten (neueste des Monats)', 'updraftplus-cleaner' );
+                                                    break;
+                                                case 'yearly':
+                                                    esc_html_e( '✅ Behalten (neueste des Jahres)', 'updraftplus-cleaner' );
+                                                    break;
+                                                default:
+                                                    esc_html_e( '✅ Behalten', 'updraftplus-cleaner' );
+                                            }
                                         ?></span>
                                     <?php else : ?>
                                         <span style="color:red;"><?php
