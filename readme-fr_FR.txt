@@ -4,7 +4,7 @@ Tags: updraftplus, sauvegarde, nettoyage, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.3
+Stable tag: 2.13.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Extension indépendante – non affiliée à UpdraftPlus ou Team Updraft, ni app
 Les mises à jour sont récupérées automatiquement depuis le dépôt GitHub — aucun serveur de mise à jour séparé n'est nécessaire.
 
 == Changelog ==
+
+= 2.13.4 =
+* Page des réglages : le formulaire dispose de plus de place, les lignes de la conservation par paliers ne passent plus à la ligne ; sur les écrans étroits, le formulaire et l'aperçu sont superposés
 
 = 2.13.3 =
 * Conservation par paliers : les champs de sélection affichent désormais « arrêt » au lieu de « 0 »
@@ -108,6 +111,9 @@ Les mises à jour sont récupérées automatiquement depuis le dépôt GitHub �
 L'historique détaillé des versions antérieures se trouve dans le code de l'extension (constante UDPC_CHANGELOG) et dans l'[historique des commits GitHub](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.4 =
+Mise en page de la page des réglages plus claire.
 
 = 2.13.3 =
 Les champs de la conservation par paliers affichent « arrêt » au lieu de « 0 ».

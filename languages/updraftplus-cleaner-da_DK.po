@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cleaner for UpdraftPlus\n"
 "Report-Msgid-Bugs-To: https://github.com/Michele64/updraftplus-cleaner/issues\n"
-"PO-Revision-Date: 2026-12-12 22:05+0000\n"
+"PO-Revision-Date: 2026-12-12 22:09+0000\n"
 "Last-Translator: Michele Chesi\n"
 "Language-Team: Danish\n"
 "Language: da_DK\n"
@@ -11,11 +11,11 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: updraftplus-cleaner.php:265
+#: updraftplus-cleaner.php:268
 msgid "Neu: Automatische Updates über das GitHub-Repository"
 msgstr "Nyt: automatiske opdateringer via GitHub-repositoriet"
 
-#: updraftplus-cleaner.php:266
+#: updraftplus-cleaner.php:269
 msgid ""
 "Neu: Oberfläche vollständig übersetzbar, Übersetzungen für Englisch, "
 "Dänisch, Italienisch und Französisch"
@@ -23,7 +23,7 @@ msgstr ""
 "Nyt: fuldt oversætteligt interface med oversættelser til engelsk, dansk, "
 "italiensk og fransk"
 
-#: updraftplus-cleaner.php:267
+#: updraftplus-cleaner.php:270
 msgid ""
 "Fix: Das Feld „Reguläre Sicherungen behalten\" fehlte im Formular – der Wert"
 " wurde bei jedem Speichern auf 0 zurückgesetzt"
@@ -31,95 +31,95 @@ msgstr ""
 "Fix: feltet “Behold almindelige sikkerhedskopier” manglede i formularen – "
 "værdien blev nulstillet til 0 ved hver lagring"
 
-#: updraftplus-cleaner.php:268
+#: updraftplus-cleaner.php:271
 msgid "Fix: Zeitangaben werden in der Zeitzone der Website angezeigt"
 msgstr "Fix: tidspunkter vises nu i webstedets tidszone"
 
-#: updraftplus-cleaner.php:269
+#: updraftplus-cleaner.php:272
 msgid ""
 "Sicherheit: „Doppelte Cron-Einträge bereinigen\" ist jetzt durch ein Nonce "
 "geschützt"
 msgstr ""
 "Sikkerhed: “Ryd op i dobbelte cron-poster” er nu beskyttet af en nonce"
 
-#: updraftplus-cleaner.php:270
+#: updraftplus-cleaner.php:273
 msgid "Beim Löschen des Plugins werden alle gespeicherten Daten entfernt"
 msgstr "Alle gemte data fjernes, når pluginet slettes"
 
-#: updraftplus-cleaner.php:736
+#: updraftplus-cleaner.php:739
 msgid "UpdraftPlus nicht geladen – Remote-Löschung übersprungen."
 msgstr "UpdraftPlus er ikke indlæst – fjernsletning springet over."
 
-#: updraftplus-cleaner.php:745
+#: updraftplus-cleaner.php:748
 msgid "Remote gelöscht via BackupHistory::delete_backup (ts=%d)"
 msgstr "Fjernslettet via BackupHistory::delete_backup (ts=%d)"
 
-#: updraftplus-cleaner.php:747
+#: updraftplus-cleaner.php:750
 msgid "BackupHistory::delete_backup gab false zurück (ts=%d)"
 msgstr "BackupHistory::delete_backup returnerede false (ts=%d)"
 
-#: updraftplus-cleaner.php:768
+#: updraftplus-cleaner.php:771
 msgid "Storage-Objekt für „%s\" nicht verfügbar."
 msgstr "Lagringsobjekt for “%s” er ikke tilgængeligt."
 
-#: updraftplus-cleaner.php:782 updraftplus-cleaner.php:787
+#: updraftplus-cleaner.php:785 updraftplus-cleaner.php:790
 msgid "Remote [%1$s] gelöscht: %2$s"
 msgstr "Fjern [%1$s] slettet: %2$s"
 
-#: updraftplus-cleaner.php:783 updraftplus-cleaner.php:788
+#: updraftplus-cleaner.php:786 updraftplus-cleaner.php:791
 msgid "Remote [%1$s] Fehler beim Löschen: %2$s"
 msgstr "Fjern [%1$s] fejl ved sletning: %2$s"
 
-#: updraftplus-cleaner.php:790
+#: updraftplus-cleaner.php:793
 msgid "Remote [%s]: Keine delete()-Methode gefunden."
 msgstr "Fjern [%s]: ingen delete()-metode fundet."
 
-#: updraftplus-cleaner.php:890
+#: updraftplus-cleaner.php:893
 msgid "Bitte zuerst Einstellungen speichern."
 msgstr "Gem først indstillingerne."
 
-#: updraftplus-cleaner.php:944
+#: updraftplus-cleaner.php:947
 msgid "[DRY-RUN] Lokal: %s"
 msgstr "[DRY-RUN] Lokalt: %s"
 
-#: updraftplus-cleaner.php:946
+#: updraftplus-cleaner.php:949
 msgid "[DRY-RUN] Remote: %s"
 msgstr "[DRY-RUN] Fjern: %s"
 
-#: updraftplus-cleaner.php:961 updraftplus-cleaner.php:1015
+#: updraftplus-cleaner.php:964 updraftplus-cleaner.php:1018
 msgid "Lokal: Konnte nicht löschen: %s"
 msgstr "Lokalt: kunne ikke slette: %s"
 
-#: updraftplus-cleaner.php:980
+#: updraftplus-cleaner.php:983
 msgid "Keine UpdraftPlus-Backup-History gefunden. Bereinigung abgebrochen."
 msgstr "Ingen UpdraftPlus-sikkerhedskopihistorik fundet. Oprydning afbrudt."
 
-#: updraftplus-cleaner.php:1000
+#: updraftplus-cleaner.php:1003
 msgid "[DRY-RUN] Regulär lokal: %s"
 msgstr "[DRY-RUN] Almindelig lokalt: %s"
 
-#: updraftplus-cleaner.php:1002
+#: updraftplus-cleaner.php:1005
 msgid "[DRY-RUN] Regulär remote: %s"
 msgstr "[DRY-RUN] Almindelig fjern: %s"
 
-#: updraftplus-cleaner.php:1214
+#: updraftplus-cleaner.php:1217
 msgid "Kein Zugriff."
 msgstr "Ingen adgang."
 
-#: updraftplus-cleaner.php:1229
+#: updraftplus-cleaner.php:1232
 msgid "Einstellungen gespeichert."
 msgstr "Indstillinger gemt."
 
-#: updraftplus-cleaner.php:1231
+#: updraftplus-cleaner.php:1234
 msgid "Automatische Bereinigung aktiv. Für sofortige Ausführung: %s klicken."
 msgstr ""
 "Automatisk oprydning er aktiv. Klik på %s for at køre den med det samme."
 
-#: updraftplus-cleaner.php:1231 updraftplus-cleaner.php:1492
+#: updraftplus-cleaner.php:1234 updraftplus-cleaner.php:1502
 msgid "▶️ Jetzt bereinigen"
 msgstr "▶️ Ryd op nu"
 
-#: updraftplus-cleaner.php:1239
+#: updraftplus-cleaner.php:1242
 msgid ""
 "%1$sNoch nicht konfiguriert.%2$s Bitte Einstellungen prüfen und einmal "
 "%3$sSpeichern%4$s klicken – erst dann wird die automatische Bereinigung "
@@ -128,7 +128,7 @@ msgstr ""
 "%1$sIkke konfigureret endnu.%2$s Gennemgå indstillingerne, og klik én gang "
 "på %3$sGem%4$s – først da aktiveres den automatiske oprydning."
 
-#: updraftplus-cleaner.php:1244
+#: updraftplus-cleaner.php:1247
 msgid ""
 "%1$sUpdraftPlus ist nicht aktiv.%2$s Remote-Löschung ist nicht verfügbar. "
 "Nur lokale Dateien können bereinigt werden."
@@ -136,81 +136,81 @@ msgstr ""
 "%1$sUpdraftPlus er ikke aktivt.%2$s Fjernsletning er ikke tilgængelig. Kun "
 "lokale filer kan ryddes op."
 
-#: updraftplus-cleaner.php:1255
+#: updraftplus-cleaner.php:1258
 msgid ""
 "%1$s%2$d doppelte Cron-Einträge%3$s gefunden (Bug aus früherer Version)."
 msgstr ""
 "%1$s%2$d dobbelte cron-poster%3$s fundet (fejl fra en tidligere version)."
 
-#: updraftplus-cleaner.php:1256
+#: updraftplus-cleaner.php:1259
 msgid "Jetzt bereinigen"
 msgstr "Ryd op nu"
 
-#: updraftplus-cleaner.php:1276
+#: updraftplus-cleaner.php:1279
 msgid "🔍 Simulationslauf abgeschlossen"
 msgstr "🔍 Simuleret kørsel afsluttet"
 
-#: updraftplus-cleaner.php:1278
+#: updraftplus-cleaner.php:1281
 msgid "✅ Bereinigung abgeschlossen"
 msgstr "✅ Oprydning afsluttet"
 
-#: updraftplus-cleaner.php:1280
+#: updraftplus-cleaner.php:1283
 msgid "ℹ️ Bereinigung abgeschlossen"
 msgstr "ℹ️ Oprydning afsluttet"
 
-#: updraftplus-cleaner.php:1284 updraftplus-cleaner.php:1524
+#: updraftplus-cleaner.php:1287 updraftplus-cleaner.php:1534
 msgid "Pre-Update:"
 msgstr "Før opdatering:"
 
-#: updraftplus-cleaner.php:1285 updraftplus-cleaner.php:1290
+#: updraftplus-cleaner.php:1288 updraftplus-cleaner.php:1293
 msgid "%d gefunden"
 msgstr "%d fundet"
 
-#: updraftplus-cleaner.php:1286
+#: updraftplus-cleaner.php:1289
 msgid "%d behalten"
 msgstr "%d beholdt"
 
-#: updraftplus-cleaner.php:1287 updraftplus-cleaner.php:1291
+#: updraftplus-cleaner.php:1290 updraftplus-cleaner.php:1294
 msgid "%d gelöscht"
 msgstr "%d slettet"
 
-#: updraftplus-cleaner.php:1289 updraftplus-cleaner.php:1525
+#: updraftplus-cleaner.php:1292 updraftplus-cleaner.php:1535
 msgid "Reguläre:"
 msgstr "Almindelige:"
 
-#: updraftplus-cleaner.php:1293
+#: updraftplus-cleaner.php:1296
 msgid "Remote-Aktionen:"
 msgstr "Fjernhandlinger:"
 
-#: updraftplus-cleaner.php:1294
+#: updraftplus-cleaner.php:1297
 msgid "Fehler:"
 msgstr "Fejl:"
 
-#: updraftplus-cleaner.php:1296
+#: updraftplus-cleaner.php:1299
 msgid "%d Set(s) nur remote vorhanden – das ist normal."
 msgstr "%d sæt findes kun eksternt – det er normalt."
 
-#: updraftplus-cleaner.php:1300
+#: updraftplus-cleaner.php:1303
 msgid "Lokal gelöscht (%d)"
 msgstr "Slettet lokalt (%d)"
 
-#: updraftplus-cleaner.php:1305
+#: updraftplus-cleaner.php:1308
 msgid "Remote-Log (%d)"
 msgstr "Fjernlog (%d)"
 
-#: updraftplus-cleaner.php:1310
+#: updraftplus-cleaner.php:1313
 msgid "Fehler/Hinweise (%d):"
 msgstr "Fejl/bemærkninger (%d):"
 
-#: updraftplus-cleaner.php:1321 updraftplus-cleaner.php:1682
+#: updraftplus-cleaner.php:1331 updraftplus-cleaner.php:1692
 msgid "Einstellungen"
 msgstr "Indstillinger"
 
-#: updraftplus-cleaner.php:1326
+#: updraftplus-cleaner.php:1336
 msgid "Pre-Update-Sets behalten"
 msgstr "Behold sæt fra før opdatering"
 
-#: updraftplus-cleaner.php:1331
+#: updraftplus-cleaner.php:1341
 msgid ""
 "Empfohlen: %1$s1%2$s – Pre-Update-Sets belegen sonst die UpdraftPlus-"
 "Retention und verdrängen reguläre Sicherungen. Nur die neuesten %3$sN%4$s "
@@ -220,11 +220,11 @@ msgstr ""
 "opbevaring og fortrænger almindelige sikkerhedskopier. Kun de nyeste "
 "%3$sN%4$s sæt beholdes, alle ældre slettes."
 
-#: updraftplus-cleaner.php:1349
+#: updraftplus-cleaner.php:1359
 msgid "Reguläre Sicherungen behalten"
 msgstr "Behold almindelige sikkerhedskopier"
 
-#: updraftplus-cleaner.php:1355
+#: updraftplus-cleaner.php:1365
 msgid ""
 "%1$s0%2$s = reguläre Sicherungen nicht bereinigen (UpdraftPlus verwaltet sie"
 " selbst über die eigene Retention-Einstellung). Bei einem Wert größer als 0 "
@@ -234,71 +234,71 @@ msgstr ""
 "dem selv via sin egen opbevaringsindstilling). Ved en værdi over 0 beholdes "
 "kun de nyeste sæt, og ældre slettes."
 
-#: updraftplus-cleaner.php:1431
+#: updraftplus-cleaner.php:1441
 msgid "Remote-Backups löschen"
 msgstr "Slet eksterne sikkerhedskopier"
 
-#: updraftplus-cleaner.php:1435
+#: updraftplus-cleaner.php:1445
 msgid "Veraltete Backups auch auf Remote-Speichern löschen"
 msgstr "Slet også forældede sikkerhedskopier på eksterne lagre"
 
-#: updraftplus-cleaner.php:1437
+#: updraftplus-cleaner.php:1447
 msgid "Konfigurierte Dienste:"
 msgstr "Konfigurerede tjenester:"
 
-#: updraftplus-cleaner.php:1441
+#: updraftplus-cleaner.php:1451
 msgid "Kein Remote-Speicher in UpdraftPlus konfiguriert."
 msgstr "Intet eksternt lager er konfigureret i UpdraftPlus."
 
-#: updraftplus-cleaner.php:1446
+#: updraftplus-cleaner.php:1456
 msgid "Automatisch bereinigen"
 msgstr "Ryd automatisk op"
 
-#: updraftplus-cleaner.php:1450
+#: updraftplus-cleaner.php:1460
 msgid "WP-Cron-Job aktivieren"
 msgstr "Aktivér WP-Cron-job"
 
-#: updraftplus-cleaner.php:1454
+#: updraftplus-cleaner.php:1464
 msgid "Häufigkeit"
 msgstr "Hyppighed"
 
-#: updraftplus-cleaner.php:1459
+#: updraftplus-cleaner.php:1469
 msgid "Stündlich"
 msgstr "Hver time"
 
-#: updraftplus-cleaner.php:1460
+#: updraftplus-cleaner.php:1470
 msgid "Zweimal täglich"
 msgstr "To gange dagligt"
 
-#: updraftplus-cleaner.php:1461
+#: updraftplus-cleaner.php:1471
 msgid "Täglich"
 msgstr "Dagligt"
 
-#: updraftplus-cleaner.php:1462
+#: updraftplus-cleaner.php:1472
 msgid "Wöchentlich"
 msgstr "Ugentligt"
 
-#: updraftplus-cleaner.php:1472
+#: updraftplus-cleaner.php:1482
 msgid "Simulationsmodus"
 msgstr "Simuleringstilstand"
 
-#: updraftplus-cleaner.php:1476
+#: updraftplus-cleaner.php:1486
 msgid "Nur simulieren – nichts wirklich löschen"
 msgstr "Kun simulér – slet ikke noget rigtigt"
 
-#: updraftplus-cleaner.php:1481
+#: updraftplus-cleaner.php:1491
 msgid "💾 Speichern"
 msgstr "💾 Gem"
 
-#: updraftplus-cleaner.php:1488
+#: updraftplus-cleaner.php:1498
 msgid "Simulationsmodus aktiv – es wird nichts gelöscht."
 msgstr "Simuleringstilstand er aktiv – der slettes ikke noget."
 
-#: updraftplus-cleaner.php:1501
+#: updraftplus-cleaner.php:1511
 msgid "Nächste automatische Bereinigung: %s"
 msgstr "Næste automatiske oprydning: %s"
 
-#: updraftplus-cleaner.php:1505
+#: updraftplus-cleaner.php:1515
 msgid ""
 "Automatisch aktiv – Bereinigung läuft beim nächsten WordPress-Seitenaufruf "
 "nach dem geplanten Intervall."
@@ -306,7 +306,7 @@ msgstr ""
 "Automatisk aktiv – oprydningen kører ved næste sidevisning i WordPress efter"
 " det planlagte interval."
 
-#: updraftplus-cleaner.php:1506
+#: updraftplus-cleaner.php:1516
 msgid ""
 "WP-Cron ist auf diesem Hosting möglicherweise durch einen Server-Cronjob "
 "ersetzt – das ist normal."
@@ -314,24 +314,24 @@ msgstr ""
 "WP-Cron kan på dette hosting være erstattet af et server-cronjob – det er "
 "normalt."
 
-#: updraftplus-cleaner.php:1514
+#: updraftplus-cleaner.php:1524
 msgid "Pre-Update-Sicherungen"
 msgstr "Sikkerhedskopier før opdatering"
 
-#: updraftplus-cleaner.php:1515
+#: updraftplus-cleaner.php:1525
 msgid "Verzeichnis:"
 msgstr "Mappe:"
 
-#: updraftplus-cleaner.php:1523
+#: updraftplus-cleaner.php:1533
 msgid "Alle Sicherungen:"
 msgstr "Alle sikkerhedskopier:"
 
-#: updraftplus-cleaner.php:1530
+#: updraftplus-cleaner.php:1540
 msgid "Pre-Update: neueste %1$d behalten. Reguläre: neueste %2$d behalten."
 msgstr ""
 "Før opdatering: behold de nyeste %1$d. Almindelige: behold de nyeste %2$d."
 
-#: updraftplus-cleaner.php:1532
+#: updraftplus-cleaner.php:1542
 msgid ""
 "Pre-Update: neueste %d behalten. Reguläre Sicherungen werden nicht "
 "bereinigt."
@@ -339,95 +339,95 @@ msgstr ""
 "Før opdatering: behold de nyeste %d. Almindelige sikkerhedskopier ryddes "
 "ikke op."
 
-#: updraftplus-cleaner.php:1540
+#: updraftplus-cleaner.php:1550
 msgid "Keine Sicherungen gefunden."
 msgstr "Ingen sikkerhedskopier fundet."
 
-#: updraftplus-cleaner.php:1547
+#: updraftplus-cleaner.php:1557
 msgid "Datum"
 msgstr "Dato"
 
-#: updraftplus-cleaner.php:1548
+#: updraftplus-cleaner.php:1558
 msgid "Typ"
 msgstr "Type"
 
-#: updraftplus-cleaner.php:1549
+#: updraftplus-cleaner.php:1559
 msgid "Dienste"
 msgstr "Tjenester"
 
-#: updraftplus-cleaner.php:1550
+#: updraftplus-cleaner.php:1560
 msgid "Status"
 msgstr "Status"
 
-#: updraftplus-cleaner.php:1564
+#: updraftplus-cleaner.php:1574
 msgid "⬆ Pre-Update"
 msgstr "⬆ Før opdatering"
 
-#: updraftplus-cleaner.php:1569
+#: updraftplus-cleaner.php:1579
 msgid "● Regulär"
 msgstr "● Almindelig"
 
-#: updraftplus-cleaner.php:1580
+#: updraftplus-cleaner.php:1590
 msgid "nur lokal"
 msgstr "kun lokalt"
 
-#: updraftplus-cleaner.php:1609
+#: updraftplus-cleaner.php:1619
 msgid "✅ Behalten"
 msgstr "✅ Behold"
 
-#: updraftplus-cleaner.php:1615
+#: updraftplus-cleaner.php:1625
 msgid "🗑️ Löschen (lokal+remote)"
 msgstr "🗑️ Slet (lokalt+eksternt)"
 
-#: updraftplus-cleaner.php:1616
+#: updraftplus-cleaner.php:1626
 msgid "🗑️ Löschen (lokal)"
 msgstr "🗑️ Slet (lokalt)"
 
-#: updraftplus-cleaner.php:1627
+#: updraftplus-cleaner.php:1637
 msgid "Letzte Läufe"
 msgstr "Seneste kørsler"
 
-#: updraftplus-cleaner.php:1631
+#: updraftplus-cleaner.php:1641
 msgid "Zeitpunkt"
 msgstr "Tidspunkt"
 
-#: updraftplus-cleaner.php:1632
+#: updraftplus-cleaner.php:1642
 msgid "Pre-Upd."
 msgstr "Før opd."
 
-#: updraftplus-cleaner.php:1633
+#: updraftplus-cleaner.php:1643
 msgid "Beh."
 msgstr "Beh."
 
-#: updraftplus-cleaner.php:1634
+#: updraftplus-cleaner.php:1644
 msgid "Gel."
 msgstr "Slet."
 
-#: updraftplus-cleaner.php:1635
+#: updraftplus-cleaner.php:1645
 msgid "Reg."
 msgstr "Alm."
 
-#: updraftplus-cleaner.php:1636
+#: updraftplus-cleaner.php:1646
 msgid "Reg.gel."
 msgstr "Alm. slet."
 
-#: updraftplus-cleaner.php:1637
+#: updraftplus-cleaner.php:1647
 msgid "Rem."
 msgstr "Ekst."
 
-#: updraftplus-cleaner.php:1638
+#: updraftplus-cleaner.php:1648
 msgid "Err."
 msgstr "Fejl"
 
-#: updraftplus-cleaner.php:1639
+#: updraftplus-cleaner.php:1649
 msgid "Modus"
 msgstr "Tilstand"
 
-#: updraftplus-cleaner.php:1662
+#: updraftplus-cleaner.php:1672
 msgid "Zuletzt geändert"
 msgstr "Senest ændret"
 
-#: updraftplus-cleaner.php:1225
+#: updraftplus-cleaner.php:1228
 msgid ""
 "Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und "
 "nicht von ihnen unterstützt."
@@ -435,7 +435,7 @@ msgstr ""
 "Uafhængigt plugin – ikke tilknyttet eller godkendt af UpdraftPlus eller Team"
 " Updraft."
 
-#: updraftplus-cleaner.php:262
+#: updraftplus-cleaner.php:265
 msgid ""
 "Umbenannt in „Cleaner for UpdraftPlus\"; Hinweis, dass das Plugin unabhängig"
 " und nicht mit UpdraftPlus verbunden ist"
@@ -443,7 +443,7 @@ msgstr ""
 "Omdøbt til \"Cleaner for UpdraftPlus\"; tilføjet en note om, at pluginet er "
 "uafhængigt og ikke tilknyttet UpdraftPlus"
 
-#: updraftplus-cleaner.php:258
+#: updraftplus-cleaner.php:261
 msgid ""
 "Neu: Retention-Regel „Mindestalter\" – ein Set wird nur gelöscht, wenn es "
 "nicht zu den neuesten N gehört und älter als X Tage ist (getrennt für Pre-"
@@ -453,7 +453,7 @@ msgstr ""
 " blandt de nyeste N og er ældre end X dage (adskilt for sikkerhedskopier fra"
 " før opdatering og almindelige, standard 0 = fra)"
 
-#: updraftplus-cleaner.php:259
+#: updraftplus-cleaner.php:262
 msgid ""
 "Die Übersicht zeigt, ob ein Set wegen der Anzahl oder wegen des "
 "Mindestalters behalten wird"
@@ -461,7 +461,7 @@ msgstr ""
 "Oversigten viser, om et sæt beholdes på grund af antallet eller på grund af "
 "mindstealderen"
 
-#: updraftplus-cleaner.php:1340
+#: updraftplus-cleaner.php:1350
 msgid ""
 "%1$s0%2$s = kein Mindestalter. Ein Pre-Update-Set wird nur gelöscht, wenn es"
 " nicht zu den neuesten %3$sN%4$s Sets gehört und älter als diese Anzahl Tage"
@@ -471,7 +471,7 @@ msgstr ""
 "det ikke er blandt de nyeste %3$sN%4$s sæt og er ældre end dette antal dage."
 " Nyere sæt beholdes altid."
 
-#: updraftplus-cleaner.php:1364
+#: updraftplus-cleaner.php:1374
 msgid ""
 "%1$s0%2$s = kein Mindestalter. Gilt nur, wenn die Anzahl der zu behaltenden "
 "regulären Sicherungen größer als 0 ist: Ein reguläres Set wird dann nur "
@@ -483,7 +483,7 @@ msgstr ""
 "slettes så kun, hvis det ikke er blandt de nyeste sæt og er ældre end dette "
 "antal dage."
 
-#: updraftplus-cleaner.php:1535
+#: updraftplus-cleaner.php:1545
 msgid ""
 "Mindestalter vor dem Löschen: Pre-Update %1$d Tage, Reguläre %2$d Tage (0 = "
 "kein Mindestalter)."
@@ -491,19 +491,19 @@ msgstr ""
 "Mindstealder før sletning: før opdatering %1$d dage, almindelige %2$d dage "
 "(0 = intet mindstealder)."
 
-#: updraftplus-cleaner.php:1591
+#: updraftplus-cleaner.php:1601
 msgid "✅ Behalten (jünger als %d Tage)"
 msgstr "✅ Behold (yngre end %d dage)"
 
-#: updraftplus-cleaner.php:1335
+#: updraftplus-cleaner.php:1345
 msgid "Pre-Update: Mindestalter (Tage)"
 msgstr "Før opdatering: mindstealder (dage)"
 
-#: updraftplus-cleaner.php:1359
+#: updraftplus-cleaner.php:1369
 msgid "Reguläre: Mindestalter (Tage)"
 msgstr "Almindelige: mindstealder (dage)"
 
-#: updraftplus-cleaner.php:255
+#: updraftplus-cleaner.php:258
 msgid ""
 "Fix: Bei geöffneter Einstellungsseite wurde im Admin-Menü der falsche Punkt "
 "(UpdraftPlus) hervorgehoben – die Seiten-Adresse lautet jetzt options-"
@@ -513,7 +513,7 @@ msgstr ""
 "(UpdraftPlus) fremhævet i admin-menuen – sidens adresse er nu options-"
 "general.php?page=udpc-cleaner, den gamle adresse omdirigerer"
 
-#: updraftplus-cleaner.php:251
+#: updraftplus-cleaner.php:254
 msgid ""
 "Neu: Staffel-Aufbewahrung für reguläre Sicherungen – je Tag, Woche, Monat "
 "und Jahr bleibt die neueste Sicherung erhalten, die Anzahl je Stufe ist "
@@ -523,7 +523,7 @@ msgstr ""
 "sikkerhedskopi pr. dag, uge, måned og år beholdes, antallet pr. trin kan "
 "indstilles (standard: fra)"
 
-#: updraftplus-cleaner.php:252
+#: updraftplus-cleaner.php:255
 msgid ""
 "Die Übersicht zeigt, aus welchem Grund eine Sicherung behalten wird (neueste"
 " des Tages, der Woche, des Monats oder des Jahres)"
@@ -531,15 +531,15 @@ msgstr ""
 "Oversigten viser, hvorfor en sikkerhedskopi beholdes (nyeste i dagen, ugen, "
 "måneden eller året)"
 
-#: updraftplus-cleaner.php:1368
+#: updraftplus-cleaner.php:1378
 msgid "Reguläre: Staffel-Aufbewahrung"
 msgstr "Almindelige: trinvis opbevaring"
 
-#: updraftplus-cleaner.php:1527
+#: updraftplus-cleaner.php:1537
 msgid "Pre-Update: neueste %d behalten."
 msgstr "Før opdatering: behold de nyeste %d."
 
-#: updraftplus-cleaner.php:1528
+#: updraftplus-cleaner.php:1538
 msgid ""
 "Reguläre (Staffel): letzte %1$d Tage, %2$d Wochen, %3$d Monate und %4$d "
 "Jahre je eine Sicherung behalten (0 = Stufe aus)."
@@ -547,23 +547,23 @@ msgstr ""
 "Almindelige (trinvis): behold én sikkerhedskopi for hver af de sidste %1$d "
 "dage, %2$d uger, %3$d måneder og %4$d år (0 = trin slået fra)."
 
-#: updraftplus-cleaner.php:1597
+#: updraftplus-cleaner.php:1607
 msgid "✅ Behalten (neueste des Tages)"
 msgstr "✅ Behold (dagens nyeste)"
 
-#: updraftplus-cleaner.php:1600
+#: updraftplus-cleaner.php:1610
 msgid "✅ Behalten (neueste der Woche)"
 msgstr "✅ Behold (ugens nyeste)"
 
-#: updraftplus-cleaner.php:1603
+#: updraftplus-cleaner.php:1613
 msgid "✅ Behalten (neueste des Monats)"
 msgstr "✅ Behold (månedens nyeste)"
 
-#: updraftplus-cleaner.php:1606
+#: updraftplus-cleaner.php:1616
 msgid "✅ Behalten (neueste des Jahres)"
 msgstr "✅ Behold (årets nyeste)"
 
-#: updraftplus-cleaner.php:248
+#: updraftplus-cleaner.php:251
 msgid ""
 "Fix: Die Eingabefelder der Staffel-Aufbewahrung stehen jetzt übersichtlich "
 "untereinander"
@@ -571,7 +571,7 @@ msgstr ""
 "Fix: Indtastningsfelterne til trinvis opbevaring står nu overskueligt under "
 "hinanden"
 
-#: updraftplus-cleaner.php:245
+#: updraftplus-cleaner.php:248
 msgid ""
 "Die Beschreibung der Staffel-Aufbewahrung zeigt die aktuelle Auswahl und "
 "passt sich beim Ändern der Zahlen sofort an"
@@ -579,11 +579,11 @@ msgstr ""
 "Beskrivelsen af den trinvise opbevaring viser det aktuelle valg og opdateres"
 " straks, når tallene ændres"
 
-#: updraftplus-cleaner.php:551
+#: updraftplus-cleaner.php:554
 msgid "Alle Stufen stehen auf 0 – es bleibt nur die neueste Sicherung."
 msgstr "Alle trin er sat til 0 – kun den nyeste sikkerhedskopi beholdes."
 
-#: updraftplus-cleaner.php:554
+#: updraftplus-cleaner.php:557
 msgid ""
 "Es bleiben höchstens %d Sicherungen (bei Überschneidungen der Zeiträume "
 "weniger). Alles andere wird gelöscht."
@@ -591,7 +591,7 @@ msgstr ""
 "Der beholdes højst %d sikkerhedskopier (færre, hvis perioderne overlapper). "
 "Alt andet slettes."
 
-#: updraftplus-cleaner.php:242
+#: updraftplus-cleaner.php:245
 msgid ""
 "Staffel-Aufbewahrung: Der Hinweis „es bleibt jeweils die neueste Sicherung“ "
 "steht jetzt einmal im Einleitungstext, die Zeilen der Auswahl sind kürzer"
@@ -599,7 +599,7 @@ msgstr ""
 "Trinvis opbevaring: Oplysningen “den nyeste sikkerhedskopi beholdes hver "
 "gang” står nu én gang i indledningsteksten, og linjerne i valget er kortere"
 
-#: updraftplus-cleaner.php:1372
+#: updraftplus-cleaner.php:1382
 msgid ""
 "Ältere reguläre Sicherungen ausdünnen (es bleibt jeweils die neueste "
 "Sicherung)"
@@ -607,7 +607,7 @@ msgstr ""
 "Udtynd ældre almindelige sikkerhedskopier (den nyeste sikkerhedskopi "
 "beholdes altid)"
 
-#: updraftplus-cleaner.php:239
+#: updraftplus-cleaner.php:242
 msgid ""
 "Staffel-Aufbewahrung übersichtlicher: Zeilen „Alle 7 Tage eine pro Tag“ usw."
 " mit Auswahlfeldern; „Reguläre Sicherungen behalten“ zeigt bei aktiver "
@@ -618,23 +618,23 @@ msgstr ""
 "sikkerhedskopier” det samlede antal og er deaktiveret (ligesom "
 "mindstealderen)"
 
-#: updraftplus-cleaner.php:547
+#: updraftplus-cleaner.php:550
 msgid "Alle %s Tage eine pro Tag"
 msgstr "I %s dage: én pr. dag"
 
-#: updraftplus-cleaner.php:548
+#: updraftplus-cleaner.php:551
 msgid "Alle %s Wochen eine pro Woche"
 msgstr "I %s uger: én pr. uge"
 
-#: updraftplus-cleaner.php:549
+#: updraftplus-cleaner.php:552
 msgid "Alle %s Monate eine pro Monat"
 msgstr "I %s måneder: én pr. måned"
 
-#: updraftplus-cleaner.php:550
+#: updraftplus-cleaner.php:553
 msgid "Darüber hinaus %s Jahre behalten (eine pro Jahr)"
 msgstr "Derudover beholdes %s år (ét pr. år)"
 
-#: updraftplus-cleaner.php:1386
+#: updraftplus-cleaner.php:1396
 msgid ""
 "%1$s0%2$s schaltet eine Stufe aus. Bei aktiver Staffel zeigt „Reguläre "
 "Sicherungen behalten“ die Gesamtzahl und ist, wie „Reguläre: Mindestalter“, "
@@ -644,7 +644,7 @@ msgstr ""
 "almindelige sikkerhedskopier” det samlede antal og er deaktiveret, ligesom "
 "“Almindelige: mindstealder”."
 
-#: updraftplus-cleaner.php:236
+#: updraftplus-cleaner.php:239
 msgid ""
 "Warnhinweis bei der Staffel-Aufbewahrung, wenn UpdraftPlus selbst weniger "
 "Sicherungen behält, als die Staffel benötigt"
@@ -652,7 +652,7 @@ msgstr ""
 "Advarsel ved trinvis opbevaring, når UpdraftPlus selv beholder færre "
 "sikkerhedskopier, end trinene kræver"
 
-#: updraftplus-cleaner.php:552
+#: updraftplus-cleaner.php:555
 msgid ""
 "Achtung: UpdraftPlus behält laut seinen Einstellungen nur %1$d Sicherungen "
 "(Dateien) bzw. %2$d (Datenbank) und löscht bei jeder Sicherung alles Ältere."
@@ -666,7 +666,7 @@ msgstr ""
 "sikkerhedskopier, der skal beholdes, i UpdraftPlus-indstillingerne til "
 "mindst denne værdi, ellers kan den trinvise opbevaring ikke virke."
 
-#: updraftplus-cleaner.php:233
+#: updraftplus-cleaner.php:236
 msgid ""
 "Staffel-Aufbewahrung: neue Stufe „Innerhalb von N Stunden alle behalten“ – "
 "z. B. bei stündlichen Sicherungen alle der letzten 24 Stunden und danach je "
@@ -676,15 +676,15 @@ msgstr ""
 "timevise sikkerhedskopier beholdes alle fra de seneste 24 timer og derefter "
 "den nyeste pr. dag"
 
-#: updraftplus-cleaner.php:546
+#: updraftplus-cleaner.php:549
 msgid "Innerhalb von %s Stunden alle behalten"
 msgstr "Inden for %s timer beholdes alle"
 
-#: updraftplus-cleaner.php:1594
+#: updraftplus-cleaner.php:1604
 msgid "✅ Behalten (innerhalb der letzten %d Stunden)"
 msgstr "✅ Behold (inden for de seneste %d timer)"
 
-#: updraftplus-cleaner.php:230
+#: updraftplus-cleaner.php:233
 msgid ""
 "Staffel-Aufbewahrung: Die Gesamtzahl berücksichtigt den eingestellten "
 "UpdraftPlus-Sicherungsabstand (z. B. alle 4 Stunden) statt stündlicher "
@@ -694,7 +694,7 @@ msgstr ""
 "UpdraftPlus-sikkerhedskopiinterval (f.eks. hver 4. time) i stedet for at "
 "forudsætte timevise sikkerhedskopier"
 
-#: updraftplus-cleaner.php:227
+#: updraftplus-cleaner.php:230
 msgid ""
 "Fix: In UpdraftPlus gesperrte Sicherungen („nur manuell löschen“) werden nie"
 " gelöscht und zählen nicht zu den Mengen der Aufbewahrungsregeln"
@@ -702,11 +702,11 @@ msgstr ""
 "Fix: Sikkerhedskopier, der er låst i UpdraftPlus (“slet kun manuelt”), "
 "slettes aldrig og tæller ikke med i opbevaringsreglerne"
 
-#: updraftplus-cleaner.php:1588
+#: updraftplus-cleaner.php:1598
 msgid "🔒 Gesperrt – wird nie gelöscht"
 msgstr "🔒 Låst – slettes aldrig"
 
-#: updraftplus-cleaner.php:224
+#: updraftplus-cleaner.php:227
 msgid ""
 "Fix: Bei der Stundenstufe der Staffel zeigt der Text jetzt die Gesamtzahl "
 "und passt sich beim Ändern der Stunden an"
@@ -714,7 +714,7 @@ msgstr ""
 "Fix: Ved timetrinnet i den trinvise opbevaring viser teksten nu det samlede "
 "antal og opdateres, når timerne ændres"
 
-#: updraftplus-cleaner.php:553
+#: updraftplus-cleaner.php:556
 msgid ""
 "Es bleiben höchstens %1$d Sicherungen: alle der letzten %2$d Stunden (bis zu"
 " %3$d bei deinem UpdraftPlus-Zeitplan) plus höchstens %4$d aus den übrigen "
@@ -725,17 +725,27 @@ msgstr ""
 " til %3$d med din UpdraftPlus-tidsplan) plus højst %4$d fra de øvrige trin. "
 "Færre, hvis perioderne overlapper; alt andet slettes."
 
-#: updraftplus-cleaner.php:221
+#: updraftplus-cleaner.php:224
 msgid ""
 "Staffel-Aufbewahrung: Die Auswahlfelder sind schmaler und zeigen bei 0 nur "
 "noch „0“"
 msgstr "Trinvis opbevaring: Valgfelterne er smallere og viser kun “0” ved nul"
 
-#: updraftplus-cleaner.php:218
+#: updraftplus-cleaner.php:221
 msgid ""
 "Staffel-Aufbewahrung: In den Auswahlfeldern steht statt „0“ jetzt „aus“"
 msgstr "Trinvis opbevaring: Valgfelterne viser nu “fra” i stedet for “0”"
 
-#: updraftplus-cleaner.php:613
+#: updraftplus-cleaner.php:616
 msgid "aus"
 msgstr "fra"
+
+#: updraftplus-cleaner.php:218
+msgid ""
+"Einstellungsseite: Das Formular hat jetzt mehr Platz, die Zeilen der "
+"Staffel-Aufbewahrung brechen nicht mehr um; auf schmalen Bildschirmen stehen"
+" Formular und Übersicht untereinander"
+msgstr ""
+"Indstillingssiden: Formularen har nu mere plads, linjerne i den trinvise "
+"opbevaring brydes ikke længere; på smalle skærme står formular og oversigt "
+"under hinanden"

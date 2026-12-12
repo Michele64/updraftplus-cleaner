@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus – Anleitung und Entwicklerhinweise
 
-**Version:** 2.13.3
+**Version:** 2.13.4
 
 Schema `major.minor.patch`; die Versionsnummer steht im Plugin-Header, `UDPC_VERSION` wird daraus gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
 
@@ -172,6 +172,7 @@ In UpdraftPlus kann ein Set als „nur manuell löschen“ gesperrt werden (Feld
 
 | Version | Wichtigste Änderung |
 |---------|---------------------|
+| 2.13.4 | Layout: Formular breiter (Spalten 3:2), Staffel-Zeilen brechen nicht um, unter 1100 px stehen Formular und Übersicht untereinander |
 | 2.13.3 | Staffel: Auswahlfelder zeigen „aus“ statt „0“ |
 | 2.13.2 | Staffel: schmalere Auswahlfelder, bei 0 steht nur „0“ |
 | 2.13.1 | Fix: Gesamtzahl-Text der Staffel nennt bei der Stundenstufe die Summe und aktualisiert sich beim Ändern der Stunden |

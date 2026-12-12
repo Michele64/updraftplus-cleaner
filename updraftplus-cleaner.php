@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Cleaner for UpdraftPlus
  * Description:       Löscht automatisch veraltete UpdraftPlus-Sicherungen lokal UND auf Remote-Speichern (Google Drive, S3, Dropbox, …). Unabhängiges Plugin, nicht mit UpdraftPlus verbunden.
- * Version:           2.13.3
+ * Version:           2.13.4
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -214,6 +214,9 @@ add_action( 'init', function () {
  */
 function udpc_get_changelog() {
     $current = [
+        '2.13.4' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Einstellungsseite: Das Formular hat jetzt mehr Platz, die Zeilen der Staffel-Aufbewahrung brechen nicht mehr um; auf schmalen Bildschirmen stehen Formular und Übersicht untereinander', 'updraftplus-cleaner' ),
+        ]],
         '2.13.3' => [ 'date' => '2026-12-12', 'changes' => [
             __( 'Staffel-Aufbewahrung: In den Auswahlfeldern steht statt „0“ jetzt „aus“', 'updraftplus-cleaner' ),
         ]],
@@ -1314,7 +1317,14 @@ function udpc_settings_page() {
             <?php endif; ?>
         <?php endif; ?>
 
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1100px;margin-top:16px;">
+        <style>
+            .udpc-cols { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:24px; max-width:1400px; margin-top:16px; }
+            .udpc-cols .form-table th { width:170px; }
+            .udpc-gfs-row { white-space:nowrap; }
+            .udpc-gfs-row select { vertical-align:baseline; }
+            @media (max-width:1100px) { .udpc-cols { grid-template-columns:minmax(0,1fr); } }
+        </style>
+        <div class="udpc-cols">
 
             <!-- EINSTELLUNGEN -->
             <div>
@@ -1372,7 +1382,7 @@ function udpc_settings_page() {
                                 <label for="gfs_enabled"><?php esc_html_e( 'Ältere reguläre Sicherungen ausdünnen (es bleibt jeweils die neueste Sicherung)', 'updraftplus-cleaner' ); ?></label>
                                 <div id="udpc-gfs-rows" style="margin:10px 0 4px;line-height:2.2;<?php echo $gfs_on ? '' : 'opacity:.55;'; ?>">
                                     <?php foreach ( [ 'hours', 'daily', 'weekly', 'monthly', 'yearly' ] as $tier ) : ?>
-                                        <div><?php echo sprintf( esc_html( $gfs_str[ $tier ] ), udpc_gfs_select( $tier, $opts[ 'gfs_' . $tier ] ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+                                        <div class="udpc-gfs-row"><?php echo sprintf( esc_html( $gfs_str[ $tier ] ), udpc_gfs_select( $tier, $opts[ 'gfs_' . $tier ] ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
                                     <?php endforeach; ?>
                                 </div>
                                 <p class="description" id="udpc-gfs-total"><?php echo esc_html( $gfs_desc['text'] ); ?></p>

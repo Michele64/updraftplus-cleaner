@@ -4,7 +4,7 @@ Tags: updraftplus, backup, pulizia, manutenzione
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.3
+Stable tag: 2.13.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Plugin indipendente – non affiliato né approvato da UpdraftPlus o Team Updraf
 Gli aggiornamenti vengono recuperati automaticamente dal repository GitHub, non serve alcun server di aggiornamento separato.
 
 == Changelog ==
+
+= 2.13.4 =
+* Pagina delle impostazioni: il modulo ha ora più spazio, le righe della conservazione a livelli non vanno più a capo; sugli schermi stretti modulo e panoramica sono impilati
 
 = 2.13.3 =
 * Conservazione a livelli: i campi di selezione mostrano ora "spento" invece di "0"
@@ -108,6 +111,9 @@ Gli aggiornamenti vengono recuperati automaticamente dal repository GitHub, non 
 La cronologia dettagliata delle versioni precedenti è nel codice del plugin (costante UDPC_CHANGELOG) e nella [cronologia dei commit su GitHub](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.4 =
+Layout della pagina delle impostazioni più chiaro.
 
 = 2.13.3 =
 I campi della conservazione a livelli mostrano "spento" invece di "0".
