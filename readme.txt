@@ -4,7 +4,7 @@ Tags: updraftplus, backup, bereinigung, wartung
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.0
+Stable tag: 2.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und n
 Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlicher Update-Server nötig.
 
 == Changelog ==
+
+= 2.13.1 =
+* Fix: Bei der Stundenstufe der Staffel zeigt der Text jetzt die Gesamtzahl und passt sich beim Ändern der Stunden an
 
 = 2.13.0 =
 * Fix: In UpdraftPlus gesperrte Sicherungen („nur manuell löschen") werden nie gelöscht und zählen nicht zu den Mengen der Aufbewahrungsregeln
@@ -99,6 +102,9 @@ Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlich
 Der ausführliche Verlauf früherer Versionen steht im Plugin-Code (Konstante UDPC_CHANGELOG) und im [GitHub-Commit-Verlauf](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.1 =
+Die Gesamtzahl der Staffel reagiert jetzt auch auf die Stundenstufe.
 
 = 2.13.0 =
 Gesperrte UpdraftPlus-Sicherungen werden jetzt zuverlässig nicht gelöscht.

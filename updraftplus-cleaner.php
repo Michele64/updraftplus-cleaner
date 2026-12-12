@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Cleaner for UpdraftPlus
  * Description:       Löscht automatisch veraltete UpdraftPlus-Sicherungen lokal UND auf Remote-Speichern (Google Drive, S3, Dropbox, …). Unabhängiges Plugin, nicht mit UpdraftPlus verbunden.
- * Version:           2.13.0
+ * Version:           2.13.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -214,6 +214,9 @@ add_action( 'init', function () {
  */
 function udpc_get_changelog() {
     $current = [
+        '2.13.1' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Fix: Bei der Stundenstufe der Staffel zeigt der Text jetzt die Gesamtzahl und passt sich beim Ändern der Stunden an', 'updraftplus-cleaner' ),
+        ]],
         '2.13.0' => [ 'date' => '2026-12-12', 'changes' => [
             __( 'Fix: In UpdraftPlus gesperrte Sicherungen („nur manuell löschen“) werden nie gelöscht und zählen nicht zu den Mengen der Aufbewahrungsregeln', 'updraftplus-cleaner' ),
         ]],
@@ -542,7 +545,7 @@ function udpc_gfs_strings() {
         'zero'    => __( '0 (aus)', 'updraftplus-cleaner' ),
         'none'    => __( 'Alle Stufen stehen auf 0 – es bleibt nur die neueste Sicherung.', 'updraftplus-cleaner' ),
         'warn'    => __( 'Achtung: UpdraftPlus behält laut seinen Einstellungen nur %1$d Sicherungen (Dateien) bzw. %2$d (Datenbank) und löscht bei jeder Sicherung alles Ältere. Die Staffel braucht bis zu %3$d – erhöhe die Anzahl der aufzubewahrenden Sicherungen in den UpdraftPlus-Einstellungen mindestens auf diesen Wert, sonst kann die Staffel nicht greifen.', 'updraftplus-cleaner' ),
-        'total_h' => __( 'Es bleiben alle Sicherungen der letzten %2$d Stunden plus höchstens %1$d weitere (bei Überschneidungen der Zeiträume weniger). Alles andere wird gelöscht.', 'updraftplus-cleaner' ),
+        'total_h' => __( 'Es bleiben höchstens %1$d Sicherungen: alle der letzten %2$d Stunden (bis zu %3$d bei deinem UpdraftPlus-Zeitplan) plus höchstens %4$d aus den übrigen Stufen. Bei Überschneidungen der Zeiträume weniger, alles andere wird gelöscht.', 'updraftplus-cleaner' ),
         'total'   => __( 'Es bleiben höchstens %d Sicherungen (bei Überschneidungen der Zeiträume weniger). Alles andere wird gelöscht.', 'updraftplus-cleaner' ),
     ];
 }
@@ -621,7 +624,7 @@ function udpc_gfs_describe( $daily, $weekly, $monthly, $yearly, $hours = 0, $int
     $per_h = (int) ceil( $hours / max( 1, (int) $interval ) );
     $sum   = $tiers + $per_h;
     if ( $hours > 0 ) {
-        $text = sprintf( $L['total_h'], $tiers, $hours );
+        $text = sprintf( $L['total_h'], $sum, $hours, $per_h, $tiers );
     } else {
         $text = $tiers ? sprintf( $L['total'], $tiers ) : $L['none'];
     }
@@ -1394,7 +1397,7 @@ function udpc_settings_page() {
                                         h = parseInt( $( hoursId ).value, 10 );
                                         h = ( isNaN( h ) || h < 0 ) ? 0 : h;
                                         sum = t + Math.ceil( h / IV );
-                                        $( 'udpc-gfs-total' ).textContent = h ? S.total_h.replace( '%1$d', t ).replace( '%2$d', h ) : ( t ? S.total.replace( '%d', t ) : S.none );
+                                        $( 'udpc-gfs-total' ).textContent = h ? S.total_h.replace( '%1$d', sum ).replace( '%2$d', h ).replace( '%3$d', Math.ceil( h / IV ) ).replace( '%4$d', t ) : ( t ? S.total.replace( '%d', t ) : S.none );
                                         $( 'udpc-gfs-rows' ).style.opacity = on ? '' : '.55';
                                         var warn = $( 'udpc-gfs-warn' );
                                         if ( R && on && sum > 0 && Math.min( R.files, R.db ) < sum ) {

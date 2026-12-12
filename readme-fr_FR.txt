@@ -4,7 +4,7 @@ Tags: updraftplus, sauvegarde, nettoyage, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.0
+Stable tag: 2.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Extension indépendante – non affiliée à UpdraftPlus ou Team Updraft, ni app
 Les mises à jour sont récupérées automatiquement depuis le dépôt GitHub — aucun serveur de mise à jour séparé n'est nécessaire.
 
 == Changelog ==
+
+= 2.13.1 =
+* Correction : avec le palier des heures de la conservation par paliers, le texte affiche désormais le total et se met à jour lorsque les heures sont modifiées
 
 = 2.13.0 =
 * Correction : les sauvegardes verrouillées dans UpdraftPlus (« supprimer uniquement manuellement ») ne sont jamais supprimées et ne comptent pas dans les règles de conservation
@@ -99,6 +102,9 @@ Les mises à jour sont récupérées automatiquement depuis le dépôt GitHub �
 L'historique détaillé des versions antérieures se trouve dans le code de l'extension (constante UDPC_CHANGELOG) et dans l'[historique des commits GitHub](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.1 =
+Le total de la conservation par paliers réagit désormais aussi au palier des heures.
 
 = 2.13.0 =
 Les sauvegardes verrouillées d'UpdraftPlus sont désormais protégées de façon fiable contre la suppression.

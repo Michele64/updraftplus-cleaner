@@ -4,7 +4,7 @@ Tags: updraftplus, sikkerhedskopi, oprydning, vedligeholdelse
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.0
+Stable tag: 2.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Uafhængigt plugin – ikke tilknyttet eller godkendt af UpdraftPlus eller Team 
 Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdateringsserver er nødvendig.
 
 == Changelog ==
+
+= 2.13.1 =
+* Fix: Ved timetrinnet i den trinvise opbevaring viser teksten nu det samlede antal og opdateres, når timerne ændres
 
 = 2.13.0 =
 * Fix: Sikkerhedskopier, der er låst i UpdraftPlus ("slet kun manuelt"), slettes aldrig og tæller ikke med i opbevaringsreglerne
@@ -99,6 +102,9 @@ Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdatering
 Den detaljerede historik for tidligere versioner findes i plugin-koden (konstanten UDPC_CHANGELOG) og i [GitHub-commit-historikken](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.1 =
+Det samlede antal i den trinvise opbevaring reagerer nu også på timetrinnet.
 
 = 2.13.0 =
 Låste UpdraftPlus-sikkerhedskopier er nu pålideligt beskyttet mod sletning.

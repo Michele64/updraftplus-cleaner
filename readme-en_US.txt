@@ -4,7 +4,7 @@ Tags: updraftplus, backup, cleanup, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.0
+Stable tag: 2.13.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Independent plugin – not affiliated with or endorsed by UpdraftPlus or Team Up
 Updates are fetched automatically from the GitHub repository, no separate update server needed.
 
 == Changelog ==
+
+= 2.13.1 =
+* Fix: with the hours tier of the tiered retention the text now shows the total and updates when the hours are changed
 
 = 2.13.0 =
 * Fix: backups locked in UpdraftPlus ("only delete manually") are never deleted and do not count towards the retention rules
@@ -99,6 +102,9 @@ Updates are fetched automatically from the GitHub repository, no separate update
 The detailed history of earlier versions is in the plugin code (constant UDPC_CHANGELOG) and the [GitHub commit history](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.1 =
+The tiered retention total now also reacts to the hours tier.
 
 = 2.13.0 =
 Locked UpdraftPlus backups are now reliably protected from deletion.

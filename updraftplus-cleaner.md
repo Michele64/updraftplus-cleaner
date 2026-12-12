@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus – Anleitung und Entwicklerhinweise
 
-**Version:** 2.13.0
+**Version:** 2.13.1
 
 Schema `major.minor.patch`; die Versionsnummer steht im Plugin-Header, `UDPC_VERSION` wird daraus gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
 
@@ -172,6 +172,7 @@ In UpdraftPlus kann ein Set als „nur manuell löschen“ gesperrt werden (Feld
 
 | Version | Wichtigste Änderung |
 |---------|---------------------|
+| 2.13.1 | Fix: Gesamtzahl-Text der Staffel nennt bei der Stundenstufe die Summe und aktualisiert sich beim Ändern der Stunden |
 | 2.13.0 | Fix: in UpdraftPlus gesperrte Sicherungen („nur manuell löschen“, `always_keep`) werden nie gelöscht und zählen nicht mit; Tabelle zeigt „Gesperrt“ |
 | 2.12.1 | Gesamtzahl der Staffel rechnet mit dem UpdraftPlus-Sicherungsabstand (2, 4, 8, 12 Stunden …) statt mit stündlichen Sicherungen |
 | 2.12.0 | Staffel: neue Stufe „Innerhalb von N Stunden alle behalten“ (z. B. stündliche Sicherungen 24 Stunden lang vollständig, danach je Tag die neueste) |
