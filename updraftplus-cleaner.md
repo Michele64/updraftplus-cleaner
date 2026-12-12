@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus – Anleitung und Entwicklerhinweise
 
-**Version:** 2.8.1
+**Version:** 2.9.1
 
 Schema `major.minor.patch`; die Versionsnummer steht im Plugin-Header, `UDPC_VERSION` wird daraus gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
 
@@ -152,6 +152,7 @@ Eine Sicherung bleibt, sobald sie in **mindestens einer** Stufe ausgewählt ist;
 - Die Zahl der Jahre ist frei wählbar (0–100); ebenso Tage (0–365), Wochen (0–520) und Monate (0–240). 0 schaltet eine Stufe aus.
 - Die **neueste Sicherung bleibt immer erhalten**, auch wenn alle Stufen auf 0 stehen.
 - Die Zeiträume richten sich nach der Zeitzone der Website.
+- Unter den Feldern steht eine **dynamische Beschreibung** der aktuellen Auswahl (z. B. „Letzte 7 Tage: eine Sicherung pro Tag.“ und „Es bleiben höchstens 26 Sicherungen …“). Sie aktualisiert sich beim Tippen sofort und wird gedimmt, solange die Staffel ausgeschaltet ist.
 - Ist die Staffel aktiv, gelten „Reguläre Sicherungen behalten" und „Reguläre: Mindestalter" nicht. Pre-Update-Sets sind nicht betroffen und folgen weiter „Pre-Update-Sets behalten" samt Mindestalter.
 - Standard ist **aus** – bestehende Seiten ändern sich beim Update nicht. Zum Ausprobieren zuerst den Simulationsmodus einschalten: Die Tabelle zeigt je Sicherung, ob und warum sie bleibt („neueste des Tages / der Woche / des Monats / des Jahres").
 - Technik: `udpc_gfs_plan()` berechnet die Auswahl, `udpc_regular_decisions()` wählt zwischen Staffel und Anzahl/Mindestalter; Bereinigung, Simulation und Tabelle nutzen dieselbe Funktion.
@@ -162,6 +163,8 @@ Eine Sicherung bleibt, sobald sie in **mindestens einer** Stufe ausgewählt ist;
 
 | Version | Wichtigste Änderung |
 |---------|---------------------|
+| 2.9.1 | Staffel-Aufbewahrung: „es bleibt jeweils die neueste Sicherung" einmal im Einleitungstext, kürzere Zeilen in der Auswahl |
+| 2.9.0 | Beschreibung der Staffel-Aufbewahrung zeigt die aktuelle Auswahl und aktualisiert sich beim Ändern der Zahlen sofort (JavaScript) |
 | 2.8.1 | Fix: Eingabefelder der Staffel-Aufbewahrung übersichtlich untereinander angeordnet |
 | 2.8.0 | Staffel-Aufbewahrung für reguläre Sicherungen (je Tag, Woche, Monat, Jahr die neueste; Anzahl je Stufe einstellbar), Übersicht zeigt den Grund |
 | 2.7.1 | Fix: falscher Menüpunkt (UpdraftPlus) im Admin-Menü hervorgehoben; Seiten-Adresse jetzt `options-general.php?page=udpc-cleaner` (alte Adresse leitet weiter) |
