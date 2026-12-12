@@ -1,0 +1,1219 @@
+<?php
+/**
+ * Plugin Name:       Cleaner for UpdraftPlus
+ * Description:       Löscht automatisch veraltete UpdraftPlus-Sicherungen lokal UND auf Remote-Speichern (Google Drive, S3, Dropbox, …). Unabhängiges Plugin, nicht mit UpdraftPlus verbunden.
+ * Version:           2.6.1
+ * Requires at least: 6.0
+ * Requires PHP:      7.4
+ * Author:            Michele Chesi
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
+ * Text Domain:       updraftplus-cleaner
+ * Domain Path:       /languages
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+// Automatische Updates über das öffentliche GitHub-Repo.
+if ( file_exists( __DIR__ . '/vendor/plugin-update-checker/plugin-update-checker.php' ) ) {
+    require_once __DIR__ . '/vendor/plugin-update-checker/plugin-update-checker.php';
+
+    $udpc_update_checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
+        'https://github.com/Michele64/updraftplus-cleaner/',
+        __FILE__,
+        'updraftplus-cleaner'
+    );
+
+    // Optionales GitHub-Token gegen 403-Fehler (Rate-Limit bei Shared-Hosting-IPs).
+    // Je Seite in der wp-config.php setzen: define( 'UDPC_GITHUB_TOKEN', 'github_pat_...' );
+    if ( defined( 'UDPC_GITHUB_TOKEN' ) && UDPC_GITHUB_TOKEN ) {
+        $udpc_update_checker->setAuthentication( UDPC_GITHUB_TOKEN );
+    }
+
+    // Das „Details anzeigen"-Popup nutzt die readme.txt (Deutsch). Liegt für die
+    // aktuelle Sprache eine readme-{locale}.txt daneben, ersetzt sie die Abschnitte.
+    $udpc_update_checker->addResultFilter(
+        function ( $info ) {
+            $locale = function_exists( 'get_user_locale' ) ? get_user_locale() : get_locale();
+            $file   = __DIR__ . '/readme-' . $locale . '.txt';
+
+            if ( ! file_exists( $file ) || ! class_exists( 'PucReadmeParser' ) ) {
+                return $info;
+            }
+
+            $parser = new PucReadmeParser();
+            $parsed = $parser->parse_readme_contents( file_get_contents( $file ) );
+
+            if ( ! empty( $parsed['sections'] ) ) {
+                $info->sections = array_merge( (array) $info->sections, $parsed['sections'] );
+            }
+            if ( isset( $parsed['upgrade_notice'][ $info->version ] ) ) {
+                $info->upgrade_notice = $parsed['upgrade_notice'][ $info->version ];
+            }
+
+            return $info;
+        }
+    );
+}
+
+// Die Versionsnummer steht nur im Plugin-Header (eine Stelle, von bump-version.sh gepflegt).
+$udpc_header = get_file_data( __FILE__, [ 'Version' => 'Version' ] );
+define( 'UDPC_VERSION',   $udpc_header['Version'] );
+unset( $udpc_header );
+define( 'UDPC_SLUG',      'updraftplus-cleaner' );
+define( 'UDPC_OPTION',    'udpc_settings' );
+define( 'UDPC_CRON_HOOK', 'udpc_scheduled_cleanup' );
+
+define( 'UDPC_CHANGELOG', serialize( [
+    '2.5.1' => [ 'date' => '2026-05-20', 'changes' => [
+        'Übersicht zeigt alle Sicherungen in einer Tabelle – Pre-Update markiert, reguläre separat ausgewiesen',
+        'Status zeigt für jeden Typ ob behalten oder gelöscht wird',
+    ]],
+    '2.5.0' => [ 'date' => '2026-05-20', 'changes' => [
+        'Neu: Reguläre Sicherungen optional bereinigen (keep_regular, Standard 0 = deaktiviert)',
+        'Einstellungsfeld und Übersicht zeigen beide Typen separat',
+        'Log-Tabelle mit separaten Spalten für reguläre Sets',
+    ]],
+    '2.4.4' => [ 'date' => '2026-05-20', 'changes' => [
+        'Standardwert keep_sets von 3 auf 1 geändert – Pre-Update-Sets verdrängen sonst reguläre Sicherungen',
+        'Beschreibung erklärt warum 1 empfohlen ist',
+    ]],
+    '2.4.3' => [ 'date' => '2026-05-20', 'changes' => [
+        'Nach Plugin-Aktivierung automatische Weiterleitung zur Einstellungsseite',
+    ]],
+    '2.4.2' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix: "Keine lokalen Dateien" ist kein Fehler mehr – Sets die nur remote existieren werden als Info angezeigt',
+        'Fehler-Zähler zeigt jetzt nur echte Fehler (z.B. unlink fehlgeschlagen)',
+    ]],
+    '2.4.1' => [ 'date' => '2026-05-20', 'changes' => [
+        'Nach dem Speichern: Hinweis dass automatische Bereinigung aktiv ist und manueller Start möglich',
+    ]],
+    '2.4.0' => [ 'date' => '2026-05-20', 'changes' => [
+        'Sicherheit: Bereinigung läuft erst nach erstem Speichern der Einstellungen',
+        'Warnung im Admin solange Plugin noch nicht konfiguriert wurde',
+    ]],
+    '2.3.8' => [ 'date' => '2026-05-20', 'changes' => [
+        'Cron-Anzeige angepasst: kein falscher Termin mehr wenn WP-Cron durch Server-Cronjob ersetzt ist',
+        'Debug-Tools entfernt',
+    ]],
+    '2.3.7' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix: wp_schedule_event direkt im Handler aufgerufen statt über udpc_save_opts',
+        'Cron-Termin wird auf jetzt+5min gesetzt nach dem Speichern',
+    ]],
+    '2.3.6' => [ 'date' => '2026-05-20', 'changes' => [
+        'Debug: Cron-Einträge direkt aus WP-Array anzeigen',
+    ]],
+    '2.3.5' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix: Cron-Bereinigung nutzt jetzt alle drei Methoden inkl. direkter Array-Manipulation (_set_cron_array)',
+    ]],
+    '2.3.4' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix (kritisch): udpc_clear_cron nutzt jetzt wp_unschedule_hook() – vorher wurden alte Cron-Einträge nicht wirklich entfernt',
+    ]],
+    '2.3.3' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix: Parse-Fehler durch doppeltes <?php Tag behoben',
+    ]],
+    '2.3.2' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix: Cron-Termin wird beim Speichern und bei Neuplanung immer in der Zukunft gesetzt (+60s)',
+        'Warnung wenn Cron-Termin in der Vergangenheit liegt, mit Link zur Neuplanung',
+    ]],
+    '2.3.1' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix: Cron-Termin wird nur angezeigt wenn Auto-Bereinigung aktiv UND Termin in der Zukunft liegt',
+    ]],
+    '2.3.0' => [ 'date' => '2026-05-20', 'changes' => [
+        'Debug-Tool entfernt – Plugin ist produktionsreif',
+    ]],
+    '2.2.5' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix (kritisch): Dateinamen mit NONCE-TYPE (Bindestrich) wurden nicht gefunden, nur NONCE_TYPE (Unterstrich)',
+        'Dateisuche unterstützt jetzt beide Schemata plus allgemeinen Nonce-Fallback',
+        'Log-Dateien (.txt) werden beim Löschen explizit ausgeschlossen',
+    ]],
+    '2.2.4' => [ 'date' => '2026-05-20', 'changes' => [
+        'Debug: zeigt tatsächliche Dateinamen wenn glob fehlschlägt',
+    ]],
+    '2.2.3' => [ 'date' => '2026-05-20', 'changes' => [
+        'Debug: Fehlermeldung wenn keine lokalen Dateien für ein Set gefunden werden (zeigt Pfad + Nonce)',
+        'Fehler werden jetzt direkt sichtbar angezeigt statt in einem zugeklappten Details-Block',
+    ]],
+    '2.2.2' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix (kritisch): Fallback-Pfad ohne DB-History löschte ALLE Backup-Sets ohne Typ-Filter – deaktiviert',
+        'Ohne UpdraftPlus-DB-History wird jetzt nichts gelöscht sondern ein Fehler gemeldet',
+    ]],
+    '2.2.1' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix (kritisch): Lokale Dateien wurden nicht gelöscht – glob-Pattern erkannte .gz.crypt und andere Endungen nicht',
+        'Dateisuche nutzt jetzt Nonce-basiertes glob ohne Endungsfilter',
+    ]],
+    '2.2.0' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix (kritisch): Ältere Pre-Update-Sicherungen ohne autobackup-Flag wurden nicht erkannt',
+        'Filter prüft jetzt autobackup=true ODER label="Automatische Sicherung vor Update"',
+    ]],
+    '2.1.9' => [ 'date' => '2026-05-20', 'changes' => [
+        'Debug-Tool: zeigt rohe Backup-History-Felder um autobackup-Flag zu prüfen',
+    ]],
+    '2.1.8' => [ 'date' => '2026-05-20', 'changes' => [
+        'Anzeige: Vollständige/manuelle Sicherungen werden explizit separat gezählt und als unberührt markiert',
+        'Ergebnismeldung zeigt klar nur Pre-Update-Sets, mit Hinweis auf ignorierte vollständige Sicherungen',
+    ]],
+    '2.1.7' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix: udpc_clear_cron() entfernt ALLE doppelten Cron-Einträge (Ursache der vielen Log-Einträge)',
+        'Warnung im Admin wenn doppelte Cron-Einträge vorhanden, mit Link zur Bereinigung',
+        'Aktivierung bereinigt vorhandene Cron-Duplikate automatisch',
+    ]],
+    '2.1.6' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix: Log wurde nicht angezeigt – direktes update_option statt udpc_save_opts beim Log-Speichern',
+        'Fix: udpc_save_opts plant Cron nur noch neu wenn explizit gewünscht (reschedule_cron=true)',
+    ]],
+    '2.1.5' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix: Ergebnisanzeige nutzt Log-Eintrag als Fallback falls Transient abgelaufen',
+        'Transient-Lebensdauer von 60s auf 300s erhöht',
+        'Ergebnismeldung zeigt ℹ️ statt ✅ wenn nichts gelöscht wurde',
+    ]],
+    '2.1.4' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix: Gelöscht-Zähler war 0 durch fehlenden sets_deleted im Fallback-Pfad und Cache-Problem',
+        'Fix: sets_deleted ohne ?? 0 Fallback – Wert ist jetzt immer korrekt',
+    ]],
+    '2.1.3' => [ 'date' => '2026-05-20', 'changes' => [
+        'Fix: "Gelöscht" zeigt korrekt die Anzahl der Sets, nicht der Dateien',
+    ]],
+    '2.1.2' => [ 'date' => '2026-05-20', 'changes' => [
+        'Backend zeigt nur den neuesten Changelog-Eintrag an',
+    ]],
+    '2.1.1' => [ 'date' => '2026-05-20', 'changes' => [
+        'Button-Text „▶️ Jetzt bereinigen" direkt im Button statt als separate Überschrift',
+    ]],
+    '2.1.0' => [ 'date' => '2026-05-20', 'changes' => [
+        'Nur Pre-Update-Sicherungen (autobackup=true) werden bereinigt – reguläre Backups werden nie angetastet',
+        'Versionierung und Changelog im Admin-Interface',
+        'Plugin URI entfernt, Author auf Michele Chesi geändert',
+    ]],
+    '2.0.0' => [ 'date' => '2026-05-20', 'changes' => [
+        'Remote-Löschung über UpdraftPlus-API (Google Drive, S3, Dropbox, FTP, OneDrive, …)',
+        'Unterstützung für UpdraftPlus_BackupHistory::delete_backup() (ab UD 1.22+)',
+        'Fallback auf direkte Storage-Objekte für ältere Versionen',
+        'Konfigurierte Remote-Dienste werden im Admin angezeigt',
+        'Log-Tabelle mit separaten Spalten für lokale und Remote-Aktionen',
+    ]],
+    '1.0.0' => [ 'date' => '2026-05-20', 'changes' => [
+        'Erste Version: lokale Bereinigung veralteter Backup-Sets',
+        'WP-Cron-Integration mit konfigurierbarem Intervall',
+        'Dry-Run-Modus (Simulation)',
+        'Admin-Interface unter Einstellungen → UpdraftPlus Cleaner',
+        'Log der letzten 20 Bereinigungsläufe',
+    ]],
+] ) );
+
+add_action( 'init', function () {
+    load_plugin_textdomain( 'updraftplus-cleaner', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
+} );
+
+/**
+ * Changelog für die Anzeige im Backend. Neue Versionen kommen hier oben
+ * (übersetzbar) dazu; ältere Einträge stehen unverändert in UDPC_CHANGELOG.
+ */
+function udpc_get_changelog() {
+    $current = [
+        '2.6.1' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Umbenannt in „Cleaner for UpdraftPlus"; Hinweis, dass das Plugin unabhängig und nicht mit UpdraftPlus verbunden ist', 'updraftplus-cleaner' ),
+        ]],
+        '2.6.0' => [ 'date' => '2026-12-11', 'changes' => [
+            __( 'Neu: Automatische Updates über das GitHub-Repository', 'updraftplus-cleaner' ),
+            __( 'Neu: Oberfläche vollständig übersetzbar, Übersetzungen für Englisch, Dänisch, Italienisch und Französisch', 'updraftplus-cleaner' ),
+            __( 'Fix: Das Feld „Reguläre Sicherungen behalten" fehlte im Formular – der Wert wurde bei jedem Speichern auf 0 zurückgesetzt', 'updraftplus-cleaner' ),
+            __( 'Fix: Zeitangaben werden in der Zeitzone der Website angezeigt', 'updraftplus-cleaner' ),
+            __( 'Sicherheit: „Doppelte Cron-Einträge bereinigen" ist jetzt durch ein Nonce geschützt', 'updraftplus-cleaner' ),
+            __( 'Beim Löschen des Plugins werden alle gespeicherten Daten entfernt', 'updraftplus-cleaner' ),
+        ]],
+    ];
+    return $current + unserialize( UDPC_CHANGELOG );
+}
+
+/* =========================================================
+   Activation / Deactivation
+   ========================================================= */
+
+register_activation_hook( __FILE__, 'udpc_activate' );
+register_deactivation_hook( __FILE__, 'udpc_deactivate' );
+
+function udpc_activate() {
+    if ( ! get_option( UDPC_OPTION ) ) {
+        update_option( UDPC_OPTION, udpc_defaults() );
+    }
+    udpc_clear_cron();
+    udpc_schedule();
+    // Weiterleitung zur Einstellungsseite nach Aktivierung
+    add_option( 'udpc_redirect_after_activation', true );
+}
+
+add_action( 'admin_init', function() {
+    if ( get_option( 'udpc_redirect_after_activation' ) ) {
+        delete_option( 'udpc_redirect_after_activation' );
+        wp_redirect( admin_url( 'options-general.php?page=' . UDPC_SLUG ) );
+        exit;
+    }
+} );
+
+function udpc_deactivate() {
+    udpc_clear_cron();
+}
+
+/**
+ * Entfernt ALLE geplanten Instanzen des Cron-Hooks (auch doppelte).
+ */
+function udpc_clear_cron() {
+    // Methode 1: wp_unschedule_hook (WP 4.9+) – entfernt alle Instanzen
+    if ( function_exists( 'wp_unschedule_hook' ) ) {
+        wp_unschedule_hook( UDPC_CRON_HOOK );
+    }
+    // Methode 2: wp_clear_scheduled_hook – entfernt alle Instanzen mit leeren Args
+    wp_clear_scheduled_hook( UDPC_CRON_HOOK );
+    // Methode 3: direkt im Cron-Array löschen (nuklear-Option)
+    $crons = _get_cron_array();
+    if ( is_array( $crons ) ) {
+        foreach ( $crons as $ts => $hooks ) {
+            if ( isset( $hooks[ UDPC_CRON_HOOK ] ) ) {
+                unset( $crons[ $ts ][ UDPC_CRON_HOOK ] );
+                if ( empty( $crons[ $ts ] ) ) unset( $crons[ $ts ] );
+            }
+        }
+        _set_cron_array( $crons );
+    }
+}
+
+function udpc_defaults() {
+    return [
+        'keep_sets'      => 1,
+        'keep_regular'   => 0,   // 0 = reguläre Sicherungen nicht bereinigen
+        'auto_clean'     => true,
+        'schedule'       => 'daily',
+        'dry_run'        => false,
+        'delete_remote'  => true,   // Remote-Backups ebenfalls löschen
+        'log_entries'    => [],
+        'configured'     => false, // true nach erstem Speichern
+    ];
+}
+
+/* =========================================================
+   Cron
+   ========================================================= */
+
+add_action( UDPC_CRON_HOOK, 'udpc_run_cleanup' );
+
+function udpc_schedule() {
+    $opts = udpc_get_opts();
+    if ( empty( $opts['auto_clean'] ) ) return;
+    if ( ! wp_next_scheduled( UDPC_CRON_HOOK ) ) {
+        wp_schedule_event( time(), $opts['schedule'], UDPC_CRON_HOOK );
+    }
+}
+
+/* =========================================================
+   Einstellungen
+   ========================================================= */
+
+function udpc_get_opts() {
+    return wp_parse_args( get_option( UDPC_OPTION, [] ), udpc_defaults() );
+}
+
+function udpc_save_opts( array $new, $reschedule_cron = false ) {
+    $merged = array_merge( udpc_get_opts(), $new );
+    update_option( UDPC_OPTION, $merged );
+    if ( $reschedule_cron ) {
+        udpc_clear_cron();
+        if ( ! empty( $merged['auto_clean'] ) ) {
+            // +60s Puffer damit der Termin sicher in der Zukunft liegt
+            wp_schedule_event( time() + 60, $merged['schedule'], UDPC_CRON_HOOK );
+        }
+    }
+}
+
+/* =========================================================
+   UpdraftPlus-Objekt holen
+   ========================================================= */
+
+function udpc_get_updraftplus() {
+    if ( ! class_exists( 'UpdraftPlus' ) ) return null;
+    global $updraftplus;
+    return ( isset( $updraftplus ) && $updraftplus instanceof UpdraftPlus ) ? $updraftplus : null;
+}
+
+/* =========================================================
+   Backup-Verzeichnis
+   ========================================================= */
+
+function udpc_get_backup_dir() {
+    $ud = udpc_get_updraftplus();
+    if ( $ud && method_exists( $ud, 'backups_dir_location' ) ) {
+        return trailingslashit( $ud->backups_dir_location() );
+    }
+    $ud_opt = get_option( 'updraft_dir', '' );
+    if ( $ud_opt ) {
+        $dir = str_replace( [ '{ABSPATH}', 'ABSPATH' ], ABSPATH, $ud_opt );
+        $dir = preg_replace( '/\{.*?\}/', '', $dir );
+        if ( is_dir( $dir ) ) return trailingslashit( $dir );
+    }
+    return trailingslashit( WP_CONTENT_DIR . '/updraft' );
+}
+
+/* =========================================================
+   Backup-History aus UpdraftPlus-DB
+   ========================================================= */
+
+/**
+ * Liefert Backup-Sets aus der UpdraftPlus-Datenbank, sortiert nach Timestamp absteigend.
+ * Format: [ timestamp => backup_array, ... ]
+ *
+ * @param bool $autobackup_only Wenn true, nur Sets mit 'autobackup' => true (Pre-Update-Sicherungen).
+ */
+function udpc_get_history_sets( $autobackup_only = false ) {
+    $history = get_option( 'updraft_backup_history', [] );
+    if ( ! is_array( $history ) || empty( $history ) ) return [];
+    if ( $autobackup_only ) {
+        $history = array_filter( $history, function( $b ) {
+            // Neuere UpdraftPlus-Versionen setzen autobackup=true
+            if ( ! empty( $b['autobackup'] ) ) return true;
+            // Ältere Versionen haben nur das label-Feld
+            if ( isset( $b['label'] ) && $b['label'] === 'Automatische Sicherung vor Update' ) return true;
+            return false;
+        } );
+    }
+    krsort( $history ); // neueste zuerst
+    return $history;
+}
+
+/* =========================================================
+   Backup-Sets aus dem Dateisystem parsen (Fallback)
+   ========================================================= */
+
+function udpc_parse_backup_sets_from_files( $dir ) {
+    if ( ! is_dir( $dir ) ) return [];
+    $files = glob( $dir . 'backup_*' );
+    if ( ! $files ) return [];
+
+    $sets = [];
+    foreach ( $files as $filepath ) {
+        $filename = basename( $filepath );
+        if ( ! preg_match(
+            '/^backup_(\d{4}-\d{2}-\d{2}-\d{4})_(.+?)_([a-f0-9]{12,})_([\w-]+?)(?:-\d+)?\.\w+/',
+            $filename, $m
+        ) ) continue;
+
+        $date_str = $m[1];
+        $hash     = $m[3];
+        $set_key  = $date_str . '_' . $hash;
+        $ts       = udpc_parse_date( $date_str );
+
+        if ( ! isset( $sets[ $set_key ] ) ) {
+            $sets[ $set_key ] = [
+                'timestamp' => $ts,
+                'date_str'  => $date_str,
+                'hash'      => $hash,
+                'files'     => [],
+                'db_entry'  => null,
+            ];
+        }
+        $sets[ $set_key ]['files'][] = $filepath;
+    }
+
+    uasort( $sets, fn( $a, $b ) => $b['timestamp'] - $a['timestamp'] );
+    return $sets;
+}
+
+function udpc_parse_date( $date_str ) {
+    if ( preg_match( '/^(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})$/', $date_str, $m ) ) {
+        return mktime( (int)$m[4], (int)$m[5], 0, (int)$m[2], (int)$m[3], (int)$m[1] );
+    }
+    return 0;
+}
+
+/* =========================================================
+   Remote-Löschung über UpdraftPlus-API
+   ========================================================= */
+
+/**
+ * Löscht ein Backup-Set auf allen konfigurierten Remote-Speichern.
+ *
+ * UpdraftPlus speichert pro Set in der History:
+ *   $backup['nonce']   = Hash/Nonce des Sets
+ *   $backup['service'] = 'googledrive' | 'dropbox' | 's3' | 'ftp' | ...
+ *   $backup['db']      = [ 'size' => ..., 'url' => ... ]   (Typ → Dateiinfo)
+ *
+ * Die Klasse UpdraftPlus_BackupHistory::delete_backup() oder
+ * die interne Methode delete_files() übernimmt das eigentliche Löschen.
+ */
+function udpc_delete_remote_set( $backup_timestamp, $backup_data, &$log ) {
+    $ud = udpc_get_updraftplus();
+    if ( ! $ud ) {
+        $log[] = __( 'UpdraftPlus nicht geladen – Remote-Löschung übersprungen.', 'updraftplus-cleaner' );
+        return;
+    }
+
+    // Methode 1: UpdraftPlus_BackupHistory::delete_backup() (ab UpdraftPlus 1.22+)
+    if ( class_exists( 'UpdraftPlus_BackupHistory' ) &&
+         method_exists( 'UpdraftPlus_BackupHistory', 'delete_backup' ) ) {
+        $result = UpdraftPlus_BackupHistory::delete_backup( $backup_timestamp, true, true, true );
+        if ( $result ) {
+            $log[] = sprintf( __( 'Remote gelöscht via BackupHistory::delete_backup (ts=%d)', 'updraftplus-cleaner' ), $backup_timestamp );
+        } else {
+            $log[] = sprintf( __( 'BackupHistory::delete_backup gab false zurück (ts=%d)', 'updraftplus-cleaner' ), $backup_timestamp );
+        }
+        return;
+    }
+
+    // Methode 2: Direkt über Storage-Objekte der konfigurierten Dienste
+    $services = isset( $backup_data['service'] ) ? (array) $backup_data['service'] : [];
+    if ( empty( $services ) ) {
+        // Aus globaler UpdraftPlus-Konfiguration lesen
+        $services_raw = get_option( 'updraft_service', [] );
+        $services = is_array( $services_raw ) ? $services_raw : [ $services_raw ];
+    }
+
+    $nonce = isset( $backup_data['nonce'] ) ? $backup_data['nonce'] : '';
+    $types = [ 'db', 'plugins', 'themes', 'uploads', 'others', 'wpcore' ];
+
+    foreach ( $services as $service ) {
+        if ( empty( $service ) || 'none' === $service ) continue;
+
+        $storage = udpc_get_storage_object( $service );
+        if ( ! $storage ) {
+            $log[] = sprintf( __( 'Storage-Objekt für „%s" nicht verfügbar.', 'updraftplus-cleaner' ), $service );
+            continue;
+        }
+
+        foreach ( $types as $type ) {
+            if ( empty( $backup_data[ $type ] ) ) continue;
+            $files_info = $backup_data[ $type ];
+            // Kann Array von Dateien oder einzelne Datei sein
+            $filenames = udpc_extract_filenames( $files_info, $type, $nonce, $backup_timestamp );
+
+            foreach ( $filenames as $filename ) {
+                if ( method_exists( $storage, 'delete_files' ) ) {
+                    $del = $storage->delete_files( $filename );
+                    $log[] = ( $del )
+                        ? sprintf( __( 'Remote [%1$s] gelöscht: %2$s', 'updraftplus-cleaner' ), $service, $filename )
+                        : sprintf( __( 'Remote [%1$s] Fehler beim Löschen: %2$s', 'updraftplus-cleaner' ), $service, $filename );
+                } elseif ( method_exists( $storage, 'delete' ) ) {
+                    $del = $storage->delete( $filename );
+                    $log[] = ( $del )
+                        ? sprintf( __( 'Remote [%1$s] gelöscht: %2$s', 'updraftplus-cleaner' ), $service, $filename )
+                        : sprintf( __( 'Remote [%1$s] Fehler beim Löschen: %2$s', 'updraftplus-cleaner' ), $service, $filename );
+                } else {
+                    $log[] = sprintf( __( 'Remote [%s]: Keine delete()-Methode gefunden.', 'updraftplus-cleaner' ), $service );
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Instanziiert das UpdraftPlus Storage-Objekt für einen Dienst.
+ */
+function udpc_get_storage_object( $service ) {
+    $ud = udpc_get_updraftplus();
+    if ( ! $ud ) return null;
+
+    // UpdraftPlus lädt Storage-Klassen on-demand
+    $class_map = [
+        'googledrive' => 'UpdraftPlus_BackupModule_googledrive',
+        'dropbox'     => 'UpdraftPlus_BackupModule_dropbox',
+        's3'          => 'UpdraftPlus_BackupModule_s3',
+        's3generic'   => 'UpdraftPlus_BackupModule_s3generic',
+        'dreamobjects'=> 'UpdraftPlus_BackupModule_dreamobjects',
+        'ftp'         => 'UpdraftPlus_BackupModule_ftp',
+        'sftp'        => 'UpdraftPlus_BackupModule_sftp',
+        'onedrive'    => 'UpdraftPlus_BackupModule_onedrive',
+        'azure'       => 'UpdraftPlus_BackupModule_azure',
+        'backblaze'   => 'UpdraftPlus_BackupModule_backblaze',
+        'webdav'      => 'UpdraftPlus_BackupModule_webdav',
+        'pcloud'      => 'UpdraftPlus_BackupModule_pcloud',
+        'email'       => 'UpdraftPlus_BackupModule_email',
+    ];
+
+    $class = isset( $class_map[ $service ] ) ? $class_map[ $service ] : null;
+
+    // Versuche, die Klasse zu laden falls noch nicht geladen
+    if ( $class && ! class_exists( $class ) ) {
+        $plugin_dir = plugin_dir_path( __FILE__ );
+        // UpdraftPlus-Pfad ermitteln
+        $ud_dir = trailingslashit( WP_PLUGIN_DIR ) . 'updraftplus/';
+        $possible_paths = [
+            $ud_dir . "methods/{$service}.php",
+            $ud_dir . "addons/{$service}.php",
+        ];
+        foreach ( $possible_paths as $path ) {
+            if ( file_exists( $path ) ) {
+                require_once $path;
+                break;
+            }
+        }
+    }
+
+    if ( $class && class_exists( $class ) ) {
+        return new $class();
+    }
+
+    // Fallback: UpdraftPlus eigene Factory
+    if ( method_exists( $ud, 'get_storage_object' ) ) {
+        return $ud->get_storage_object( $service );
+    }
+
+    return null;
+}
+
+/**
+ * Extrahiert Dateinamen aus einem Backup-Typ-Eintrag.
+ */
+function udpc_extract_filenames( $files_info, $type, $nonce, $timestamp ) {
+    $filenames = [];
+
+    if ( is_array( $files_info ) ) {
+        // Kann ['size'=>..., 'url'=>'filename.zip'] oder [0=>'file1.zip', 1=>'file2.zip'] sein
+        if ( isset( $files_info['url'] ) ) {
+            $filenames[] = basename( $files_info['url'] );
+        } elseif ( isset( $files_info[0] ) && is_string( $files_info[0] ) ) {
+            foreach ( $files_info as $f ) {
+                if ( is_string( $f ) ) $filenames[] = basename( $f );
+            }
+        }
+    } elseif ( is_string( $files_info ) ) {
+        $filenames[] = basename( $files_info );
+    }
+
+    // Fallback: Dateiname aus Nonce und Typ konstruieren
+    if ( empty( $filenames ) && $nonce ) {
+        $date = date( 'Y-m-d-Hi', $timestamp );
+        $site = sanitize_title( get_bloginfo( 'name' ) );
+        $filenames[] = "backup_{$date}_{$site}_{$nonce}_{$type}.zip";
+    }
+
+    return $filenames;
+}
+
+/* =========================================================
+   Haupt-Bereinigung
+   ========================================================= */
+
+function udpc_run_cleanup( $dry_run = null ) {
+    $opts          = udpc_get_opts();
+
+    // Sicherheit: nicht laufen bevor Einstellungen einmal gespeichert wurden
+    if ( empty( $opts['configured'] ) ) {
+        return [ 'skipped' => true, 'reason' => __( 'Bitte zuerst Einstellungen speichern.', 'updraftplus-cleaner' ) ];
+    }
+
+    $dry_run       = ( $dry_run !== null ) ? (bool) $dry_run : (bool) $opts['dry_run'];
+    $keep          = max( 1, (int) $opts['keep_sets'] );
+    $keep_regular  = (int) $opts['keep_regular']; // 0 = nicht bereinigen
+    $delete_remote = (bool) $opts['delete_remote'];
+    $dir           = udpc_get_backup_dir();
+
+    $result = [
+        'timestamp'           => current_time( 'mysql' ),
+        'dry_run'             => $dry_run,
+        'delete_remote'       => $delete_remote,
+        'keep'                => $keep,
+        'keep_regular'        => $keep_regular,
+        'dir'                 => $dir,
+        'sets'                => 0,
+        'sets_deleted'        => 0,
+        'sets_regular'        => 0,
+        'sets_regular_deleted'=> 0,
+        'deleted_local'       => [],
+        'deleted_remote'      => [],
+        'kept'                => [],
+        'errors'              => [],
+        'deleted_remote_only' => [],
+    ];
+
+    // 1) Pre-Update-Sicherungen bereinigen
+    $history = udpc_get_history_sets( true );
+
+    if ( ! empty( $history ) ) {
+        $result['sets'] = count( $history );
+        $i = 0;
+
+        foreach ( $history as $ts_key => $backup ) {
+            $i++;
+            $nonce    = isset( $backup['nonce'] ) ? $backup['nonce'] : '';
+            $label    = date( 'Y-m-d H:i', (int) $ts_key ) . ( $nonce ? " [{$nonce}]" : '' );
+
+            if ( $i <= $keep ) {
+                $result['kept'][] = $label;
+                continue;
+            }
+
+            $result['sets_deleted']++;
+
+            if ( $dry_run ) {
+                $result['deleted_local'][]  = sprintf( __( '[DRY-RUN] Lokal: %s', 'updraftplus-cleaner' ), $label );
+                if ( $delete_remote ) {
+                    $result['deleted_remote'][] = sprintf( __( '[DRY-RUN] Remote: %s', 'updraftplus-cleaner' ), $label );
+                }
+                continue;
+            }
+
+            // 1) Lokale Dateien löschen
+            $local_files = udpc_find_local_files_for_set( $dir, $nonce, (int) $ts_key );
+            if ( empty( $local_files ) ) {
+                // Kein Fehler – Dateien existieren nur remote (UpdraftPlus löscht lokale Kopien nach Upload)
+                $result['deleted_remote_only'][] = $nonce;
+            }
+            foreach ( $local_files as $file ) {
+                if ( @unlink( $file ) ) {
+                    $result['deleted_local'][] = basename( $file );
+                } else {
+                    $result['errors'][] = sprintf( __( 'Lokal: Konnte nicht löschen: %s', 'updraftplus-cleaner' ), basename( $file ) );
+                }
+            }
+
+            // 2) Remote-Dateien löschen
+            if ( $delete_remote ) {
+                $remote_log = [];
+                udpc_delete_remote_set( (int) $ts_key, $backup, $remote_log );
+                foreach ( $remote_log as $entry ) {
+                    $result['deleted_remote'][] = $entry;
+                }
+            }
+
+            // 3) DB-Eintrag entfernen
+            udpc_remove_db_entry( (int) $ts_key );
+        }
+
+    } else {
+        // Keine DB-History vorhanden – sicherheitshalber nichts löschen
+        $result['errors'][] = __( 'Keine UpdraftPlus-Backup-History gefunden. Bereinigung abgebrochen.', 'updraftplus-cleaner' );
+    }
+
+    // 2) Reguläre Sicherungen bereinigen (wenn keep_regular > 0)
+    if ( $keep_regular > 0 ) {
+        $regular = array_filter( udpc_get_history_sets( false ), function( $b ) {
+            if ( ! empty( $b['autobackup'] ) ) return false;
+            if ( isset( $b['label'] ) && $b['label'] === 'Automatische Sicherung vor Update' ) return false;
+            return true;
+        } );
+        $result['sets_regular'] = count( $regular );
+        $j = 0;
+        foreach ( $regular as $ts_key => $backup ) {
+            $j++;
+            $nonce = isset( $backup['nonce'] ) ? $backup['nonce'] : '';
+            $label = date( 'Y-m-d H:i', (int) $ts_key ) . ( $nonce ? " [{$nonce}]" : '' );
+            if ( $j <= $keep_regular ) {
+                continue;
+            }
+            $result['sets_regular_deleted']++;
+            if ( $dry_run ) {
+                $result['deleted_local'][]  = sprintf( __( '[DRY-RUN] Regulär lokal: %s', 'updraftplus-cleaner' ), $label );
+                if ( $delete_remote ) {
+                    $result['deleted_remote'][] = sprintf( __( '[DRY-RUN] Regulär remote: %s', 'updraftplus-cleaner' ), $label );
+                }
+                continue;
+            }
+            // Lokal löschen
+            $local_files = udpc_find_local_files_for_set( $dir, $nonce, (int) $ts_key );
+            if ( empty( $local_files ) ) {
+                $result['deleted_remote_only'][] = $nonce;
+            }
+            foreach ( $local_files as $file ) {
+                if ( @unlink( $file ) ) {
+                    $result['deleted_local'][] = basename( $file );
+                } else {
+                    $result['errors'][] = sprintf( __( 'Lokal: Konnte nicht löschen: %s', 'updraftplus-cleaner' ), basename( $file ) );
+                }
+            }
+            // Remote löschen
+            if ( $delete_remote ) {
+                $remote_log = [];
+                udpc_delete_remote_set( (int) $ts_key, $backup, $remote_log );
+                foreach ( $remote_log as $entry ) {
+                    $result['deleted_remote'][] = $entry;
+                }
+            }
+            // DB-Eintrag entfernen
+            udpc_remove_db_entry( (int) $ts_key );
+        }
+    }
+
+    // Log direkt speichern (kein Cron-Reset, kein array_merge mit Defaults)
+    $all_opts = get_option( UDPC_OPTION, [] );
+    $log = isset( $all_opts['log_entries'] ) ? $all_opts['log_entries'] : [];
+    array_unshift( $log, $result );
+    $all_opts['log_entries'] = array_slice( $log, 0, 20 );
+    update_option( UDPC_OPTION, $all_opts );
+
+    return $result;
+}
+
+/**
+ * Sucht lokale Dateien für ein Set anhand von Nonce oder Timestamp.
+ */
+function udpc_find_local_files_for_set( $dir, $nonce, $timestamp ) {
+    if ( $nonce ) {
+        // Schema 1: backup_DATE_SITE_NONCE_TYPE.ext  (neuere UD-Versionen)
+        $matches = glob( $dir . 'backup_*_' . $nonce . '_*' );
+        if ( $matches ) return array_filter( $matches, fn($f) => !str_ends_with($f, '.txt') );
+        // Schema 2: backup_DATE_SITE_NONCE-TYPE.ext  (ältere UD-Versionen)
+        $matches = glob( $dir . 'backup_*_' . $nonce . '-*' );
+        if ( $matches ) return array_filter( $matches, fn($f) => !str_ends_with($f, '.txt') );
+        // Schema 3: irgendwas mit der Nonce (allgemeiner Fallback)
+        $matches = glob( $dir . '*' . $nonce . '*' );
+        if ( $matches ) return array_filter( $matches, fn($f) => !str_ends_with($f, '.txt') );
+    }
+    // Fallback: über Datum
+    $date_prefix = 'backup_' . date( 'Y-m-d-Hi', $timestamp );
+    $all = glob( $dir . $date_prefix . '*' );
+    return array_filter( $all ?: [], fn($f) => !str_ends_with($f, '.txt') );
+}
+
+/**
+ * Entfernt DB-Eintrag aus updraft_backup_history.
+ */
+function udpc_remove_db_entry( $timestamp ) {
+    $history = get_option( 'updraft_backup_history', [] );
+    if ( ! is_array( $history ) ) return;
+    foreach ( array_keys( $history ) as $ts_key ) {
+        if ( abs( (int) $ts_key - $timestamp ) < 120 ) {
+            unset( $history[ $ts_key ] );
+        }
+    }
+    update_option( 'updraft_backup_history', $history );
+}
+
+/* =========================================================
+   Remote-Dienste erkennen (für Statusanzeige)
+   ========================================================= */
+
+function udpc_get_configured_services() {
+    $services_raw = get_option( 'updraft_service', [] );
+    $services = is_array( $services_raw ) ? $services_raw : [ $services_raw ];
+    $services = array_filter( $services, fn( $s ) => ! empty( $s ) && 'none' !== $s );
+    return array_values( $services );
+}
+
+/* =========================================================
+   Admin
+   ========================================================= */
+
+add_action( 'admin_menu', 'udpc_add_menu' );
+
+function udpc_add_menu() {
+    add_options_page(
+        'Cleaner for UpdraftPlus',
+        'Cleaner for UpdraftPlus',
+        'manage_options',
+        UDPC_SLUG,
+        'udpc_settings_page'
+    );
+}
+
+/**
+ * Gibt einen Text mit wenigen erlaubten Auszeichnungs-Tags (strong, em, small, br) aus.
+ * Die Tags werden über %-Platzhalter eingesetzt, damit sie nicht in der Übersetzung stehen.
+ */
+function udpc_kses( $html ) {
+    return wp_kses( $html, [
+        'strong' => [],
+        'em'     => [],
+        'br'     => [],
+        'small'  => [ 'style' => [] ],
+    ] );
+}
+
+add_action( 'admin_init', 'udpc_handle_actions' );
+
+function udpc_handle_actions() {
+    if ( ! current_user_can( 'manage_options' ) ) return;
+
+    if ( isset( $_POST['udpc_save'] ) && check_admin_referer( 'udpc_settings' ) ) {
+        $schedule = isset( $_POST['schedule'] ) ? sanitize_key( wp_unslash( $_POST['schedule'] ) ) : 'daily';
+        $new_opts = [
+            'keep_sets'     => max( 1, (int) ( $_POST['keep_sets'] ?? 1 ) ),
+            'keep_regular'  => max( 0, (int) ( $_POST['keep_regular'] ?? 0 ) ),
+            'auto_clean'    => ! empty( $_POST['auto_clean'] ),
+            'schedule'      => in_array( $schedule, [ 'hourly', 'twicedaily', 'daily', 'weekly' ], true ) ? $schedule : 'daily',
+            'dry_run'       => ! empty( $_POST['dry_run'] ),
+            'delete_remote' => ! empty( $_POST['delete_remote'] ),
+        ];
+        $new_opts['configured'] = true;
+        // Optionen ohne Cron-Reset speichern
+        udpc_save_opts( $new_opts, false );
+        // Cron separat zurücksetzen
+        udpc_clear_cron();
+        if ( ! empty( $new_opts['auto_clean'] ) ) {
+            wp_schedule_event( time() + 300, $new_opts['schedule'], UDPC_CRON_HOOK );
+        }
+        wp_redirect( add_query_arg( 'udpc_saved', '1', menu_page_url( UDPC_SLUG, false ) ) );
+        exit;
+    }
+
+    if ( isset( $_GET['udpc_fix_cron'] ) && check_admin_referer( 'udpc_fix_cron' ) ) {
+        udpc_clear_cron();
+        $opts = udpc_get_opts();
+        if ( ! empty( $opts['auto_clean'] ) ) {
+            wp_schedule_event( time() + 60, $opts['schedule'], UDPC_CRON_HOOK );
+        }
+        wp_redirect( add_query_arg( 'udpc_cron_fixed', '1', menu_page_url( UDPC_SLUG, false ) ) );
+        exit;
+    }
+
+    if ( isset( $_POST['udpc_run'] ) && check_admin_referer( 'udpc_settings' ) ) {
+        $result = udpc_run_cleanup();
+        set_transient( 'udpc_last_result', $result, 300 );
+        wp_redirect( add_query_arg( 'udpc_ran', '1', menu_page_url( UDPC_SLUG, false ) ) );
+        exit;
+    }
+}
+
+/**
+ * Ist das Backup-Set eine automatische Sicherung vor einem Update?
+ */
+function udpc_is_pre_update( $backup ) {
+    return ! empty( $backup['autobackup'] )
+        || ( isset( $backup['label'] ) && $backup['label'] === 'Automatische Sicherung vor Update' );
+}
+
+function udpc_settings_page() {
+    if ( ! current_user_can( 'manage_options' ) ) wp_die( esc_html__( 'Kein Zugriff.', 'updraftplus-cleaner' ) );
+
+    $opts        = udpc_get_opts();
+    $dir         = udpc_get_backup_dir();
+    $all_history = udpc_get_history_sets( false );  // alle Sets (für Zähler und Tabelle)
+    $history     = udpc_get_history_sets( true );   // nur Pre-Update-Sets
+    $services    = udpc_get_configured_services();
+    $ud_aktiv    = (bool) udpc_get_updraftplus();
+    ?>
+    <div class="wrap">
+        <h1>🗑️ Cleaner for UpdraftPlus <span style="font-size:13px;font-weight:normal;color:#666;">v<?php echo esc_html( UDPC_VERSION ); ?></span></h1>
+        <p class="description"><?php echo esc_html__( 'Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und nicht von ihnen unterstützt.', 'updraftplus-cleaner' ); ?></p>
+
+        <?php if ( isset( $_GET['udpc_saved'] ) ) : ?>
+            <div class="notice notice-success is-dismissible">
+                <p>✅ <?php esc_html_e( 'Einstellungen gespeichert.', 'updraftplus-cleaner' ); ?>
+                <?php if ( ! empty( $opts['auto_clean'] ) ) : ?>
+                    – <?php echo udpc_kses( sprintf( __( 'Automatische Bereinigung aktiv. Für sofortige Ausführung: %s klicken.', 'updraftplus-cleaner' ), '<strong>' . esc_html__( '▶️ Jetzt bereinigen', 'updraftplus-cleaner' ) . '</strong>' ) ); ?>
+                <?php endif; ?>
+                </p>
+            </div>
+        <?php endif; ?>
+
+        <?php if ( empty( $opts['configured'] ) ) : ?>
+            <div class="notice notice-warning">
+                <p>⚠️ <?php echo udpc_kses( sprintf( __( '%1$sNoch nicht konfiguriert.%2$s Bitte Einstellungen prüfen und einmal %3$sSpeichern%4$s klicken – erst dann wird die automatische Bereinigung aktiviert.', 'updraftplus-cleaner' ), '<strong>', '</strong>', '<strong>', '</strong>' ) ); ?></p>
+            </div>
+        <?php endif; ?>
+
+        <?php if ( ! $ud_aktiv ) : ?>
+            <div class="notice notice-warning"><p>⚠️ <?php echo udpc_kses( sprintf( __( '%1$sUpdraftPlus ist nicht aktiv.%2$s Remote-Löschung ist nicht verfügbar. Nur lokale Dateien können bereinigt werden.', 'updraftplus-cleaner' ), '<strong>', '</strong>' ) ); ?></p></div>
+        <?php endif; ?>
+
+        <?php
+        // Doppelte Cron-Einträge erkennen
+        $cron_count = 0;
+        foreach ( (array) _get_cron_array() as $hooks ) {
+            if ( isset( $hooks[ UDPC_CRON_HOOK ] ) ) $cron_count += count( $hooks[ UDPC_CRON_HOOK ] );
+        }
+        if ( $cron_count > 1 ) : ?>
+            <div class="notice notice-warning is-dismissible">
+                <p>⚠️ <?php echo udpc_kses( sprintf( __( '%1$s%2$d doppelte Cron-Einträge%3$s gefunden (Bug aus früherer Version).', 'updraftplus-cleaner' ), '<strong>', $cron_count, '</strong>' ) ); ?>
+                   <a href="<?php echo esc_url( wp_nonce_url( add_query_arg( 'udpc_fix_cron', '1', menu_page_url( UDPC_SLUG, false ) ), 'udpc_fix_cron' ) ); ?>"><?php esc_html_e( 'Jetzt bereinigen', 'updraftplus-cleaner' ); ?></a>
+                </p>
+            </div>
+        <?php endif; ?>
+
+        <?php
+        $last = get_transient( 'udpc_last_result' );
+        // Fallback: letzten Log-Eintrag verwenden falls Transient abgelaufen
+        if ( isset( $_GET['udpc_ran'] ) && ! $last && ! empty( $opts['log_entries'] ) ) {
+            $last = $opts['log_entries'][0];
+        }
+        if ( isset( $_GET['udpc_ran'] ) && $last ) :
+            delete_transient( 'udpc_last_result' );
+        ?>
+            <?php if ( ! empty( $last['skipped'] ) ) : ?>
+                <div class="notice notice-warning is-dismissible"><p><?php echo esc_html( $last['reason'] ); ?></p></div>
+            <?php else : ?>
+            <div class="notice notice-info is-dismissible">
+                <p><strong><?php
+                    if ( $last['dry_run'] ) {
+                        esc_html_e( '🔍 Simulationslauf abgeschlossen', 'updraftplus-cleaner' );
+                    } elseif ( $last['sets_deleted'] > 0 ) {
+                        esc_html_e( '✅ Bereinigung abgeschlossen', 'updraftplus-cleaner' );
+                    } else {
+                        esc_html_e( 'ℹ️ Bereinigung abgeschlossen', 'updraftplus-cleaner' );
+                    }
+                ?></strong> – <?php echo esc_html( $last['timestamp'] ); ?></p>
+                <p>
+                    <strong><?php esc_html_e( 'Pre-Update:', 'updraftplus-cleaner' ); ?></strong>
+                    <?php echo esc_html( sprintf( __( '%d gefunden', 'updraftplus-cleaner' ), (int) $last['sets'] ) ); ?> &nbsp;|&nbsp;
+                    <?php echo esc_html( sprintf( __( '%d behalten', 'updraftplus-cleaner' ), count( $last['kept'] ) ) ); ?> &nbsp;|&nbsp;
+                    <?php echo esc_html( sprintf( __( '%d gelöscht', 'updraftplus-cleaner' ), (int) $last['sets_deleted'] ) ); ?>
+                    <?php if ( ! empty( $last['sets_regular'] ) || ! empty( $last['keep_regular'] ) ) : ?>
+                    &nbsp;&nbsp;<strong><?php esc_html_e( 'Reguläre:', 'updraftplus-cleaner' ); ?></strong>
+                    <?php echo esc_html( sprintf( __( '%d gefunden', 'updraftplus-cleaner' ), (int) ( $last['sets_regular'] ?? 0 ) ) ); ?> &nbsp;|&nbsp;
+                    <?php echo esc_html( sprintf( __( '%d gelöscht', 'updraftplus-cleaner' ), (int) ( $last['sets_regular_deleted'] ?? 0 ) ) ); ?>
+                    <?php endif; ?>
+                    &nbsp;&nbsp;<strong><?php esc_html_e( 'Remote-Aktionen:', 'updraftplus-cleaner' ); ?></strong> <?php echo count( $last['deleted_remote'] ); ?>
+                    &nbsp;|&nbsp;<strong><?php esc_html_e( 'Fehler:', 'updraftplus-cleaner' ); ?></strong> <?php echo count( $last['errors'] ); ?>
+                    <?php if ( ! empty( $last['deleted_remote_only'] ) ) : ?>
+                    <br><small style="color:#888;">ℹ️ <?php echo esc_html( sprintf( __( '%d Set(s) nur remote vorhanden – das ist normal.', 'updraftplus-cleaner' ), count( $last['deleted_remote_only'] ) ) ); ?></small>
+                    <?php endif; ?>
+                </p>
+                <?php if ( $last['deleted_local'] ) : ?>
+                    <details><summary><?php echo esc_html( sprintf( __( 'Lokal gelöscht (%d)', 'updraftplus-cleaner' ), count( $last['deleted_local'] ) ) ); ?></summary>
+                        <ul style="font-size:12px;"><?php foreach ( $last['deleted_local'] as $f ) echo '<li>' . esc_html( $f ) . '</li>'; ?></ul>
+                    </details>
+                <?php endif; ?>
+                <?php if ( $last['deleted_remote'] ) : ?>
+                    <details><summary><?php echo esc_html( sprintf( __( 'Remote-Log (%d)', 'updraftplus-cleaner' ), count( $last['deleted_remote'] ) ) ); ?></summary>
+                        <ul style="font-size:12px;"><?php foreach ( $last['deleted_remote'] as $f ) echo '<li>' . esc_html( $f ) . '</li>'; ?></ul>
+                    </details>
+                <?php endif; ?>
+                <?php if ( $last['errors'] ) : ?>
+                    <p style="color:red;font-weight:bold;">⚠️ <?php echo esc_html( sprintf( __( 'Fehler/Hinweise (%d):', 'updraftplus-cleaner' ), count( $last['errors'] ) ) ); ?></p>
+                    <ul style="font-size:12px;color:red;"><?php foreach ( $last['errors'] as $e ) echo '<li>' . esc_html( $e ) . '</li>'; ?></ul>
+                <?php endif; ?>
+            </div>
+            <?php endif; ?>
+        <?php endif; ?>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1100px;margin-top:16px;">
+
+            <!-- EINSTELLUNGEN -->
+            <div>
+                <h2>⚙️ <?php esc_html_e( 'Einstellungen', 'updraftplus-cleaner' ); ?></h2>
+                <form method="post" action="">
+                    <?php wp_nonce_field( 'udpc_settings' ); ?>
+                    <table class="form-table">
+                        <tr>
+                            <th><label for="keep_sets"><?php esc_html_e( 'Pre-Update-Sets behalten', 'updraftplus-cleaner' ); ?></label></th>
+                            <td>
+                                <input type="number" id="keep_sets" name="keep_sets"
+                                       value="<?php echo (int) $opts['keep_sets']; ?>"
+                                       min="1" max="99" class="small-text">
+                                <p class="description"><?php echo udpc_kses( sprintf( __( 'Empfohlen: %1$s1%2$s – Pre-Update-Sets belegen sonst die UpdraftPlus-Retention und verdrängen reguläre Sicherungen. Nur die neuesten %3$sN%4$s Sets werden behalten, alle älteren gelöscht.', 'updraftplus-cleaner' ), '<strong>', '</strong>', '<em>', '</em>' ) ); ?></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label for="keep_regular"><?php esc_html_e( 'Reguläre Sicherungen behalten', 'updraftplus-cleaner' ); ?></label></th>
+                            <td>
+                                <input type="number" id="keep_regular" name="keep_regular"
+                                       value="<?php echo (int) $opts['keep_regular']; ?>"
+                                       min="0" max="99" class="small-text">
+                                <p class="description"><?php echo udpc_kses( sprintf( __( '%1$s0%2$s = reguläre Sicherungen nicht bereinigen (UpdraftPlus verwaltet sie selbst über die eigene Retention-Einstellung). Bei einem Wert größer als 0 werden nur die neuesten Sets behalten, ältere gelöscht.', 'updraftplus-cleaner' ), '<strong>', '</strong>' ) ); ?></p>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label for="delete_remote"><?php esc_html_e( 'Remote-Backups löschen', 'updraftplus-cleaner' ); ?></label></th>
+                            <td>
+                                <input type="checkbox" id="delete_remote" name="delete_remote"
+                                       <?php checked( $opts['delete_remote'] ); ?>>
+                                <label for="delete_remote"><?php esc_html_e( 'Veraltete Backups auch auf Remote-Speichern löschen', 'updraftplus-cleaner' ); ?></label>
+                                <?php if ( ! empty( $services ) ) : ?>
+                                    <p class="description"><?php esc_html_e( 'Konfigurierte Dienste:', 'updraftplus-cleaner' ); ?>
+                                        <strong><?php echo esc_html( implode( ', ', $services ) ); ?></strong>
+                                    </p>
+                                <?php elseif ( $ud_aktiv ) : ?>
+                                    <p class="description" style="color:#888;"><?php esc_html_e( 'Kein Remote-Speicher in UpdraftPlus konfiguriert.', 'updraftplus-cleaner' ); ?></p>
+                                <?php endif; ?>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label for="auto_clean"><?php esc_html_e( 'Automatisch bereinigen', 'updraftplus-cleaner' ); ?></label></th>
+                            <td>
+                                <input type="checkbox" id="auto_clean" name="auto_clean"
+                                       <?php checked( $opts['auto_clean'] ); ?>>
+                                <label for="auto_clean"><?php esc_html_e( 'WP-Cron-Job aktivieren', 'updraftplus-cleaner' ); ?></label>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label for="schedule"><?php esc_html_e( 'Häufigkeit', 'updraftplus-cleaner' ); ?></label></th>
+                            <td>
+                                <select id="schedule" name="schedule">
+                                    <?php
+                                    $schedules = [
+                                        'hourly'     => __( 'Stündlich', 'updraftplus-cleaner' ),
+                                        'twicedaily' => __( 'Zweimal täglich', 'updraftplus-cleaner' ),
+                                        'daily'      => __( 'Täglich', 'updraftplus-cleaner' ),
+                                        'weekly'     => __( 'Wöchentlich', 'updraftplus-cleaner' ),
+                                    ];
+                                    foreach ( $schedules as $val => $label ) {
+                                        printf( '<option value="%s" %s>%s</option>', esc_attr( $val ), selected( $opts['schedule'], $val, false ), esc_html( $label ) );
+                                    }
+                                    ?>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <th><label for="dry_run"><?php esc_html_e( 'Simulationsmodus', 'updraftplus-cleaner' ); ?></label></th>
+                            <td>
+                                <input type="checkbox" id="dry_run" name="dry_run"
+                                       <?php checked( $opts['dry_run'] ); ?>>
+                                <label for="dry_run"><?php esc_html_e( 'Nur simulieren – nichts wirklich löschen', 'updraftplus-cleaner' ); ?></label>
+                            </td>
+                        </tr>
+                    </table>
+                    <p class="submit">
+                        <button type="submit" name="udpc_save" class="button-primary"><?php esc_html_e( '💾 Speichern', 'updraftplus-cleaner' ); ?></button>
+                    </p>
+                </form>
+
+                <form method="post" action="">
+                    <?php wp_nonce_field( 'udpc_settings' ); ?>
+                    <?php if ( $opts['dry_run'] ) : ?>
+                        <p style="color:#b45309;">⚠️ <?php esc_html_e( 'Simulationsmodus aktiv – es wird nichts gelöscht.', 'updraftplus-cleaner' ); ?></p>
+                    <?php endif; ?>
+                    <p>
+                        <button type="submit" name="udpc_run" class="button button-secondary">
+                            <?php esc_html_e( '▶️ Jetzt bereinigen', 'updraftplus-cleaner' ); ?>
+                        </button>
+                    </p>
+                </form>
+
+                <?php if ( ! empty( $opts['auto_clean'] ) ) :
+                    $next = wp_next_scheduled( UDPC_CRON_HOOK );
+                    if ( $next && $next > time() ) : ?>
+                        <p style="color:#666;font-size:12px;">
+                            ⏰ <?php echo udpc_kses( sprintf( __( 'Nächste automatische Bereinigung: %s', 'updraftplus-cleaner' ), '<strong>' . esc_html( wp_date( 'j. F Y, H:i', $next ) ) . '</strong>' ) ); ?>
+                        </p>
+                    <?php else : ?>
+                        <p style="color:#888;font-size:12px;">
+                            ℹ️ <?php esc_html_e( 'Automatisch aktiv – Bereinigung läuft beim nächsten WordPress-Seitenaufruf nach dem geplanten Intervall.', 'updraftplus-cleaner' ); ?><br>
+                            <small>(<?php esc_html_e( 'WP-Cron ist auf diesem Hosting möglicherweise durch einen Server-Cronjob ersetzt – das ist normal.', 'updraftplus-cleaner' ); ?>)</small>
+                        </p>
+                    <?php endif;
+                endif; ?>
+            </div>
+
+            <!-- BACKUP-ÜBERSICHT -->
+            <div>
+                <h2>📂 <?php esc_html_e( 'Pre-Update-Sicherungen', 'updraftplus-cleaner' ); ?></h2>
+                <p style="color:#666;font-size:12px;"><?php esc_html_e( 'Verzeichnis:', 'updraftplus-cleaner' ); ?> <code><?php echo esc_html( $dir ); ?></code></p>
+                <?php
+                $regular_sets = array_filter( $all_history, function ( $b ) {
+                    return ! udpc_is_pre_update( $b );
+                } );
+                ?>
+                <p style="font-size:12px;">
+                    <?php esc_html_e( 'Alle Sicherungen:', 'updraftplus-cleaner' ); ?> <strong><?php echo count( $all_history ); ?></strong> &nbsp;|&nbsp;
+                    <?php esc_html_e( 'Pre-Update:', 'updraftplus-cleaner' ); ?> <strong><?php echo count( $history ); ?></strong> &nbsp;|&nbsp;
+                    <?php esc_html_e( 'Reguläre:', 'updraftplus-cleaner' ); ?> <strong><?php echo count( $regular_sets ); ?></strong>
+                    <?php if ( $opts['keep_regular'] > 0 ) : ?>
+                    <br><span style="color:#27ae60;">✅ <?php echo esc_html( sprintf( __( 'Pre-Update: neueste %1$d behalten. Reguläre: neueste %2$d behalten.', 'updraftplus-cleaner' ), (int) $opts['keep_sets'], (int) $opts['keep_regular'] ) ); ?></span>
+                    <?php else : ?>
+                    <br><span style="color:#27ae60;">✅ <?php echo esc_html( sprintf( __( 'Pre-Update: neueste %d behalten. Reguläre Sicherungen werden nicht bereinigt.', 'updraftplus-cleaner' ), (int) $opts['keep_sets'] ) ); ?></span>
+                    <?php endif; ?>
+                </p>
+
+                <?php if ( empty( $all_history ) ) : ?>
+                    <p><em><?php esc_html_e( 'Keine Sicherungen gefunden.', 'updraftplus-cleaner' ); ?></em></p>
+                <?php else :
+                    $pre_i = 0; $reg_i = 0;
+                ?>
+                    <table class="widefat striped" style="font-size:12px;">
+                        <thead>
+                            <tr>
+                                <th><?php esc_html_e( 'Datum', 'updraftplus-cleaner' ); ?></th>
+                                <th><?php esc_html_e( 'Typ', 'updraftplus-cleaner' ); ?></th>
+                                <th><?php esc_html_e( 'Dienste', 'updraftplus-cleaner' ); ?></th>
+                                <th><?php esc_html_e( 'Status', 'updraftplus-cleaner' ); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <?php foreach ( $all_history as $ts_key => $backup ) :
+                            $is_pre       = udpc_is_pre_update( $backup );
+                            $set_services = isset( $backup['service'] ) ? (array) $backup['service'] : [];
+                            $set_services = array_filter( $set_services, fn( $s ) => $s && 'none' !== $s );
+
+                            if ( $is_pre ) {
+                                $pre_i++;
+                                $keep_this  = $pre_i <= $opts['keep_sets'];
+                                $type_label = '<span style="color:#0073aa;font-weight:bold;">' . esc_html__( '⬆ Pre-Update', 'updraftplus-cleaner' ) . '</span>';
+                            } else {
+                                $reg_i++;
+                                $keep_this  = (int) $opts['keep_regular'] === 0 || $reg_i <= $opts['keep_regular'];
+                                $type_label = '<span style="color:#555;">' . esc_html__( '● Regulär', 'updraftplus-cleaner' ) . '</span>';
+                            }
+                        ?>
+                            <tr>
+                                <td><?php echo esc_html( wp_date( 'j.n.Y H:i', (int) $ts_key ) ); ?></td>
+                                <td><?php echo $type_label; // bereits escaped ?></td>
+                                <td>
+                                    <?php if ( $set_services ) : ?>
+                                        <?php echo esc_html( implode( ', ', $set_services ) ); ?>
+                                    <?php else : ?>
+                                        <span style="color:#aaa;"><?php esc_html_e( 'nur lokal', 'updraftplus-cleaner' ); ?></span>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <?php if ( $keep_this ) : ?>
+                                        <span style="color:green;"><?php esc_html_e( '✅ Behalten', 'updraftplus-cleaner' ); ?></span>
+                                    <?php else : ?>
+                                        <span style="color:red;"><?php
+                                            echo ( $opts['delete_remote'] && $set_services )
+                                                ? esc_html__( '🗑️ Löschen (lokal+remote)', 'updraftplus-cleaner' )
+                                                : esc_html__( '🗑️ Löschen (lokal)', 'updraftplus-cleaner' );
+                                        ?></span>
+                                    <?php endif; ?>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                <?php endif; ?>
+
+                <?php if ( ! empty( $opts['log_entries'] ) ) : ?>
+                    <h2 style="margin-top:24px;">📋 <?php esc_html_e( 'Letzte Läufe', 'updraftplus-cleaner' ); ?></h2>
+                    <table class="widefat striped" style="font-size:11px;">
+                        <thead>
+                            <tr>
+                                <th><?php esc_html_e( 'Zeitpunkt', 'updraftplus-cleaner' ); ?></th>
+                                <th><?php esc_html_e( 'Pre-Upd.', 'updraftplus-cleaner' ); ?></th>
+                                <th><?php esc_html_e( 'Beh.', 'updraftplus-cleaner' ); ?></th>
+                                <th><?php esc_html_e( 'Gel.', 'updraftplus-cleaner' ); ?></th>
+                                <th><?php esc_html_e( 'Reg.', 'updraftplus-cleaner' ); ?></th>
+                                <th><?php esc_html_e( 'Reg.gel.', 'updraftplus-cleaner' ); ?></th>
+                                <th><?php esc_html_e( 'Rem.', 'updraftplus-cleaner' ); ?></th>
+                                <th><?php esc_html_e( 'Err.', 'updraftplus-cleaner' ); ?></th>
+                                <th><?php esc_html_e( 'Modus', 'updraftplus-cleaner' ); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <?php foreach ( array_slice( $opts['log_entries'], 0, 10 ) as $entry ) :
+                            if ( ! isset( $entry['kept'] ) ) continue; // übersprungene Läufe ohne Statistik ignorieren ?>
+                            <tr>
+                                <td><?php echo esc_html( $entry['timestamp'] ); ?></td>
+                                <td><?php echo (int) $entry['sets']; ?></td>
+                                <td><?php echo count( $entry['kept'] ); ?></td>
+                                <td><?php echo (int) $entry['sets_deleted']; ?></td>
+                                <td><?php echo (int) ( $entry['sets_regular'] ?? 0 ); ?></td>
+                                <td><?php echo (int) ( $entry['sets_regular_deleted'] ?? 0 ); ?></td>
+                                <td><?php echo isset( $entry['deleted_remote'] ) ? count( $entry['deleted_remote'] ) : '–'; ?></td>
+                                <td><?php echo count( $entry['errors'] ); ?></td>
+                                <td><?php echo $entry['dry_run'] ? '🔍' : '✅'; ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                <?php endif; ?>
+
+                <!-- CHANGELOG -->
+                <h2 style="margin-top:24px;">📋 <?php esc_html_e( 'Zuletzt geändert', 'updraftplus-cleaner' ); ?></h2>
+                <?php
+                $latest = array_slice( udpc_get_changelog(), 0, 1, true );
+                foreach ( $latest as $ver => $info ) : ?>
+                    <p style="margin:6px 0 2px;"><strong>v<?php echo esc_html( $ver ); ?></strong>
+                       <span style="color:#888;font-size:11px;"><?php echo esc_html( $info['date'] ); ?></span></p>
+                    <ul style="margin:0 0 6px 16px;font-size:12px;list-style:disc;">
+                        <?php foreach ( $info['changes'] as $c ) : ?>
+                            <li><?php echo esc_html( $c ); ?></li>
+                        <?php endforeach; ?>
+                    </ul>
+                <?php endforeach; ?>
+            </div>
+
+        </div>
+    </div>
+    <?php
+}
+
+add_filter( 'plugin_action_links_' . plugin_basename( __FILE__ ), function ( $links ) {
+    array_unshift( $links, '<a href="' . esc_url( admin_url( 'options-general.php?page=' . UDPC_SLUG ) ) . '">' . esc_html__( 'Einstellungen', 'updraftplus-cleaner' ) . '</a>' );
+    return $links;
+} );

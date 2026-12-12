@@ -1,0 +1,70 @@
+=== Cleaner for UpdraftPlus ===
+Contributors: michelechesi
+Tags: updraftplus, backup, cleanup, maintenance
+Requires at least: 6.0
+Tested up to: 7.2
+Requires PHP: 7.4
+Stable tag: 2.6.1
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Automatically deletes outdated UpdraftPlus backups locally AND on remote storage (Google Drive, S3, Dropbox, …).
+
+== Description ==
+
+UpdraftPlus does not delete its automatic intermediate backups ("Automatic backup before update") by itself. Over time they use up the retention slots and push out regular backups. Cleaner for UpdraftPlus cleans up:
+
+* **Pre-update backups** – all except the newest N
+* **Regular backups** – optional, all except the newest N
+* **Locally and remotely** (Google Drive, Dropbox, S3, FTP, OneDrive, …)
+
+Includes a simulation mode for safe testing. For safety, the plugin does nothing until the settings have been saved once. You will find the settings under **Settings → Cleaner for UpdraftPlus**.
+
+Independent plugin – not affiliated with or endorsed by UpdraftPlus or Team Updraft. "UpdraftPlus" is a trademark of its respective owners.
+
+== Installation ==
+
+1. Download the current ZIP file from the [GitHub repository](https://github.com/Michele64/updraftplus-cleaner/releases)
+2. Upload it under **Plugins → Add New → Upload Plugin**, or extract it into `wp-content/plugins/`
+3. Activate the plugin – it redirects to the settings page
+4. Review the settings and click **Save** once; only then is automatic cleanup active
+
+Updates are fetched automatically from the GitHub repository, no separate update server needed.
+
+== Changelog ==
+
+= 2.6.1 =
+* Renamed to "Cleaner for UpdraftPlus"; added a note that the plugin is independent and not affiliated with UpdraftPlus
+
+= 2.6.0 =
+* New: automatic updates via the GitHub repository
+* New: fully translatable interface, with translations for English, Danish, Italian and French
+* Fix: the "Keep regular backups" field was missing from the form – the value was reset to 0 on every save
+* Fix: times are now shown in the site's time zone
+* Security: "Clean up duplicate cron entries" is now protected by a nonce
+* All stored data is removed when the plugin is deleted
+
+= 2.5.1 =
+* Overview shows all backups in one table; for each type it shows whether it is kept or deleted
+
+= 2.5.0 =
+* Regular backups can optionally be cleaned up (default: off)
+
+= 2.4.0 =
+* Default for pre-update sets changed to 1; redirect after activation; cleanup only runs after the settings have been saved once
+
+= 2.0.0 =
+* Remote deletion via the UpdraftPlus API; only pre-update backups are cleaned up; numerous fixes to cron and file lookup (2.1–2.3)
+
+= 1.0.0 =
+* First version: local cleanup, WP-Cron, simulation mode, log
+
+The detailed history of earlier versions is in the plugin code (constant UDPC_CHANGELOG) and the [GitHub commit history](https://github.com/Michele64/updraftplus-cleaner/commits/main).
+
+== Upgrade Notice ==
+
+= 2.6.1 =
+Name change and notice only, no functional change.
+
+= 2.6.0 =
+From this version on, updates arrive automatically via GitHub; version 2.5.x has to be updated manually once (upload the ZIP). Also fixes "Keep regular backups" being reset to 0 on every save. No further action needed.

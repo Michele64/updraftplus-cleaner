@@ -1,0 +1,453 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Cleaner for UpdraftPlus\n"
+"Report-Msgid-Bugs-To: https://github.com/Michele64/updraftplus-cleaner/issues\n"
+"PO-Revision-Date: 2026-12-11 17:06+0000\n"
+"Last-Translator: Michele Chesi\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: updraftplus-cleaner.php:215
+msgid "Neu: Automatische Updates über das GitHub-Repository"
+msgstr "Nouveau : mises à jour automatiques via le dépôt GitHub"
+
+#: updraftplus-cleaner.php:216
+msgid ""
+"Neu: Oberfläche vollständig übersetzbar, Übersetzungen für Englisch, "
+"Dänisch, Italienisch und Französisch"
+msgstr ""
+"Nouveau : interface entièrement traduisible, avec traductions en anglais, "
+"danois, italien et français"
+
+#: updraftplus-cleaner.php:217
+msgid ""
+"Fix: Das Feld „Reguläre Sicherungen behalten\" fehlte im Formular – der Wert"
+" wurde bei jedem Speichern auf 0 zurückgesetzt"
+msgstr ""
+"Correction : le champ « Conserver les sauvegardes régulières » manquait dans"
+" le formulaire – la valeur était remise à 0 à chaque enregistrement"
+
+#: updraftplus-cleaner.php:218
+msgid "Fix: Zeitangaben werden in der Zeitzone der Website angezeigt"
+msgstr ""
+"Correction : les heures s'affichent désormais dans le fuseau horaire du site"
+
+#: updraftplus-cleaner.php:219
+msgid ""
+"Sicherheit: „Doppelte Cron-Einträge bereinigen\" ist jetzt durch ein Nonce "
+"geschützt"
+msgstr ""
+"Sécurité : « Nettoyer les entrées cron en double » est désormais protégé par"
+" un nonce"
+
+#: updraftplus-cleaner.php:220
+msgid "Beim Löschen des Plugins werden alle gespeicherten Daten entfernt"
+msgstr ""
+"Toutes les données enregistrées sont supprimées lors de la suppression de "
+"l'extension"
+
+#: updraftplus-cleaner.php:442
+msgid "UpdraftPlus nicht geladen – Remote-Löschung übersprungen."
+msgstr "UpdraftPlus n'est pas chargé – suppression distante ignorée."
+
+#: updraftplus-cleaner.php:451
+msgid "Remote gelöscht via BackupHistory::delete_backup (ts=%d)"
+msgstr "Supprimé à distance via BackupHistory::delete_backup (ts=%d)"
+
+#: updraftplus-cleaner.php:453
+msgid "BackupHistory::delete_backup gab false zurück (ts=%d)"
+msgstr "BackupHistory::delete_backup a renvoyé false (ts=%d)"
+
+#: updraftplus-cleaner.php:474
+msgid "Storage-Objekt für „%s\" nicht verfügbar."
+msgstr "Objet de stockage pour « %s » indisponible."
+
+#: updraftplus-cleaner.php:488
+msgid "Remote [%1$s] gelöscht: %2$s"
+msgstr "Distant [%1$s] supprimé : %2$s"
+
+#: updraftplus-cleaner.php:489
+msgid "Remote [%1$s] Fehler beim Löschen: %2$s"
+msgstr "Distant [%1$s] erreur lors de la suppression : %2$s"
+
+#: updraftplus-cleaner.php:496
+msgid "Remote [%s]: Keine delete()-Methode gefunden."
+msgstr "Distant [%s] : aucune méthode delete() trouvée."
+
+#: updraftplus-cleaner.php:596
+msgid "Bitte zuerst Einstellungen speichern."
+msgstr "Veuillez d'abord enregistrer les réglages."
+
+#: updraftplus-cleaner.php:643
+msgid "[DRY-RUN] Lokal: %s"
+msgstr "[DRY-RUN] Local : %s"
+
+#: updraftplus-cleaner.php:645
+msgid "[DRY-RUN] Remote: %s"
+msgstr "[DRY-RUN] Distant : %s"
+
+#: updraftplus-cleaner.php:660
+msgid "Lokal: Konnte nicht löschen: %s"
+msgstr "Local : suppression impossible : %s"
+
+#: updraftplus-cleaner.php:679
+msgid "Keine UpdraftPlus-Backup-History gefunden. Bereinigung abgebrochen."
+msgstr ""
+"Aucun historique de sauvegardes UpdraftPlus trouvé. Nettoyage interrompu."
+
+#: updraftplus-cleaner.php:700
+msgid "[DRY-RUN] Regulär lokal: %s"
+msgstr "[DRY-RUN] Régulière locale : %s"
+
+#: updraftplus-cleaner.php:702
+msgid "[DRY-RUN] Regulär remote: %s"
+msgstr "[DRY-RUN] Régulière distante : %s"
+
+#: updraftplus-cleaner.php:870
+msgid "Kein Zugriff."
+msgstr "Accès refusé."
+
+#: updraftplus-cleaner.php:884
+msgid "Einstellungen gespeichert."
+msgstr "Réglages enregistrés."
+
+#: updraftplus-cleaner.php:886
+msgid "Automatische Bereinigung aktiv. Für sofortige Ausführung: %s klicken."
+msgstr ""
+"Le nettoyage automatique est actif. Pour l'exécuter tout de suite, cliquez "
+"sur %s."
+
+#: updraftplus-cleaner.php:886
+msgid "▶️ Jetzt bereinigen"
+msgstr "▶️ Nettoyer maintenant"
+
+#: updraftplus-cleaner.php:894
+msgid ""
+"%1$sNoch nicht konfiguriert.%2$s Bitte Einstellungen prüfen und einmal "
+"%3$sSpeichern%4$s klicken – erst dann wird die automatische Bereinigung "
+"aktiviert."
+msgstr ""
+"%1$sPas encore configuré.%2$s Vérifiez les réglages et cliquez une fois sur "
+"%3$sEnregistrer%4$s – ce n'est qu'alors que le nettoyage automatique est "
+"activé."
+
+#: updraftplus-cleaner.php:899
+msgid ""
+"%1$sUpdraftPlus ist nicht aktiv.%2$s Remote-Löschung ist nicht verfügbar. "
+"Nur lokale Dateien können bereinigt werden."
+msgstr ""
+"%1$sUpdraftPlus n'est pas actif.%2$s La suppression distante n'est pas "
+"disponible. Seuls les fichiers locaux peuvent être nettoyés."
+
+#: updraftplus-cleaner.php:910
+msgid ""
+"%1$s%2$d doppelte Cron-Einträge%3$s gefunden (Bug aus früherer Version)."
+msgstr ""
+"%1$s%2$d entrées cron en double%3$s trouvées (bogue d'une version "
+"antérieure)."
+
+#: updraftplus-cleaner.php:911
+msgid "Jetzt bereinigen"
+msgstr "Nettoyer maintenant"
+
+#: updraftplus-cleaner.php:931
+msgid "🔍 Simulationslauf abgeschlossen"
+msgstr "🔍 Simulation terminée"
+
+#: updraftplus-cleaner.php:933
+msgid "✅ Bereinigung abgeschlossen"
+msgstr "✅ Nettoyage terminé"
+
+#: updraftplus-cleaner.php:935
+msgid "ℹ️ Bereinigung abgeschlossen"
+msgstr "ℹ️ Nettoyage terminé"
+
+#: updraftplus-cleaner.php:939
+msgid "Pre-Update:"
+msgstr "Avant mise à jour :"
+
+#: updraftplus-cleaner.php:940
+msgid "%d gefunden"
+msgstr "%d trouvés"
+
+#: updraftplus-cleaner.php:941
+msgid "%d behalten"
+msgstr "%d conservés"
+
+#: updraftplus-cleaner.php:942
+msgid "%d gelöscht"
+msgstr "%d supprimés"
+
+#: updraftplus-cleaner.php:944
+msgid "Reguläre:"
+msgstr "Régulières :"
+
+#: updraftplus-cleaner.php:948
+msgid "Remote-Aktionen:"
+msgstr "Actions distantes :"
+
+#: updraftplus-cleaner.php:949
+msgid "Fehler:"
+msgstr "Erreurs :"
+
+#: updraftplus-cleaner.php:951
+msgid "%d Set(s) nur remote vorhanden – das ist normal."
+msgstr "%d jeu(x) n'existe(nt) qu'à distance – c'est normal."
+
+#: updraftplus-cleaner.php:955
+msgid "Lokal gelöscht (%d)"
+msgstr "Supprimés en local (%d)"
+
+#: updraftplus-cleaner.php:960
+msgid "Remote-Log (%d)"
+msgstr "Journal distant (%d)"
+
+#: updraftplus-cleaner.php:965
+msgid "Fehler/Hinweise (%d):"
+msgstr "Erreurs/remarques (%d) :"
+
+#: updraftplus-cleaner.php:976
+msgid "Einstellungen"
+msgstr "Réglages"
+
+#: updraftplus-cleaner.php:981
+msgid "Pre-Update-Sets behalten"
+msgstr "Conserver les jeux avant mise à jour"
+
+#: updraftplus-cleaner.php:986
+msgid ""
+"Empfohlen: %1$s1%2$s – Pre-Update-Sets belegen sonst die UpdraftPlus-"
+"Retention und verdrängen reguläre Sicherungen. Nur die neuesten %3$sN%4$s "
+"Sets werden behalten, alle älteren gelöscht."
+msgstr ""
+"Recommandé : %1$s1%2$s – sinon les jeux avant mise à jour occupent la "
+"rétention d'UpdraftPlus et évincent les sauvegardes régulières. Seuls les "
+"%3$sN%4$s jeux les plus récents sont conservés, tous les plus anciens sont "
+"supprimés."
+
+#: updraftplus-cleaner.php:990
+msgid "Reguläre Sicherungen behalten"
+msgstr "Conserver les sauvegardes régulières"
+
+#: updraftplus-cleaner.php:995
+msgid ""
+"%1$s0%2$s = reguläre Sicherungen nicht bereinigen (UpdraftPlus verwaltet sie"
+" selbst über die eigene Retention-Einstellung). Bei einem Wert größer als 0 "
+"werden nur die neuesten Sets behalten, ältere gelöscht."
+msgstr ""
+"%1$s0%2$s = ne pas nettoyer les sauvegardes régulières (UpdraftPlus les gère"
+" lui-même via son propre réglage de rétention). Avec une valeur supérieure à"
+" 0, seuls les jeux les plus récents sont conservés et les plus anciens sont "
+"supprimés."
+
+#: updraftplus-cleaner.php:999
+msgid "Remote-Backups löschen"
+msgstr "Supprimer les sauvegardes distantes"
+
+#: updraftplus-cleaner.php:1003
+msgid "Veraltete Backups auch auf Remote-Speichern löschen"
+msgstr "Supprimer aussi les sauvegardes obsolètes sur les stockages distants"
+
+#: updraftplus-cleaner.php:1005
+msgid "Konfigurierte Dienste:"
+msgstr "Services configurés :"
+
+#: updraftplus-cleaner.php:1009
+msgid "Kein Remote-Speicher in UpdraftPlus konfiguriert."
+msgstr "Aucun stockage distant configuré dans UpdraftPlus."
+
+#: updraftplus-cleaner.php:1014
+msgid "Automatisch bereinigen"
+msgstr "Nettoyer automatiquement"
+
+#: updraftplus-cleaner.php:1018
+msgid "WP-Cron-Job aktivieren"
+msgstr "Activer la tâche WP-Cron"
+
+#: updraftplus-cleaner.php:1022
+msgid "Häufigkeit"
+msgstr "Fréquence"
+
+#: updraftplus-cleaner.php:1027
+msgid "Stündlich"
+msgstr "Toutes les heures"
+
+#: updraftplus-cleaner.php:1028
+msgid "Zweimal täglich"
+msgstr "Deux fois par jour"
+
+#: updraftplus-cleaner.php:1029
+msgid "Täglich"
+msgstr "Quotidien"
+
+#: updraftplus-cleaner.php:1030
+msgid "Wöchentlich"
+msgstr "Hebdomadaire"
+
+#: updraftplus-cleaner.php:1040
+msgid "Simulationsmodus"
+msgstr "Mode simulation"
+
+#: updraftplus-cleaner.php:1044
+msgid "Nur simulieren – nichts wirklich löschen"
+msgstr "Simuler uniquement – ne rien supprimer réellement"
+
+#: updraftplus-cleaner.php:1049
+msgid "💾 Speichern"
+msgstr "💾 Enregistrer"
+
+#: updraftplus-cleaner.php:1056
+msgid "Simulationsmodus aktiv – es wird nichts gelöscht."
+msgstr "Le mode simulation est actif – rien ne sera supprimé."
+
+#: updraftplus-cleaner.php:1069
+msgid "Nächste automatische Bereinigung: %s"
+msgstr "Prochain nettoyage automatique : %s"
+
+#: updraftplus-cleaner.php:1073
+msgid ""
+"Automatisch aktiv – Bereinigung läuft beim nächsten WordPress-Seitenaufruf "
+"nach dem geplanten Intervall."
+msgstr ""
+"Actif automatiquement – le nettoyage s'exécute à la prochaine visite de "
+"WordPress après l'intervalle prévu."
+
+#: updraftplus-cleaner.php:1074
+msgid ""
+"WP-Cron ist auf diesem Hosting möglicherweise durch einen Server-Cronjob "
+"ersetzt – das ist normal."
+msgstr ""
+"Sur cet hébergement, WP-Cron est peut-être remplacé par une tâche cron du "
+"serveur – c'est normal."
+
+#: updraftplus-cleaner.php:1082
+msgid "Pre-Update-Sicherungen"
+msgstr "Sauvegardes avant mise à jour"
+
+#: updraftplus-cleaner.php:1083
+msgid "Verzeichnis:"
+msgstr "Répertoire :"
+
+#: updraftplus-cleaner.php:1090
+msgid "Alle Sicherungen:"
+msgstr "Toutes les sauvegardes :"
+
+#: updraftplus-cleaner.php:1094
+msgid "Pre-Update: neueste %1$d behalten. Reguläre: neueste %2$d behalten."
+msgstr ""
+"Avant mise à jour : conserver les %1$d plus récents. Régulières : conserver "
+"les %2$d plus récentes."
+
+#: updraftplus-cleaner.php:1096
+msgid ""
+"Pre-Update: neueste %d behalten. Reguläre Sicherungen werden nicht "
+"bereinigt."
+msgstr ""
+"Avant mise à jour : conserver les %d plus récents. Les sauvegardes "
+"régulières ne sont pas nettoyées."
+
+#: updraftplus-cleaner.php:1101
+msgid "Keine Sicherungen gefunden."
+msgstr "Aucune sauvegarde trouvée."
+
+#: updraftplus-cleaner.php:1108
+msgid "Datum"
+msgstr "Date"
+
+#: updraftplus-cleaner.php:1109
+msgid "Typ"
+msgstr "Type"
+
+#: updraftplus-cleaner.php:1110
+msgid "Dienste"
+msgstr "Services"
+
+#: updraftplus-cleaner.php:1111
+msgid "Status"
+msgstr "Statut"
+
+#: updraftplus-cleaner.php:1123
+msgid "⬆ Pre-Update"
+msgstr "⬆ Avant mise à jour"
+
+#: updraftplus-cleaner.php:1127
+msgid "● Regulär"
+msgstr "● Régulière"
+
+#: updraftplus-cleaner.php:1137
+msgid "nur lokal"
+msgstr "local uniquement"
+
+#: updraftplus-cleaner.php:1142
+msgid "✅ Behalten"
+msgstr "✅ Conserver"
+
+#: updraftplus-cleaner.php:1146
+msgid "🗑️ Löschen (lokal+remote)"
+msgstr "🗑️ Supprimer (local+distant)"
+
+#: updraftplus-cleaner.php:1147
+msgid "🗑️ Löschen (lokal)"
+msgstr "🗑️ Supprimer (local)"
+
+#: updraftplus-cleaner.php:1158
+msgid "Letzte Läufe"
+msgstr "Derniers passages"
+
+#: updraftplus-cleaner.php:1162
+msgid "Zeitpunkt"
+msgstr "Heure"
+
+#: updraftplus-cleaner.php:1163
+msgid "Pre-Upd."
+msgstr "Av. MàJ"
+
+#: updraftplus-cleaner.php:1164
+msgid "Beh."
+msgstr "Cons."
+
+#: updraftplus-cleaner.php:1165
+msgid "Gel."
+msgstr "Suppr."
+
+#: updraftplus-cleaner.php:1166
+msgid "Reg."
+msgstr "Rég."
+
+#: updraftplus-cleaner.php:1167
+msgid "Reg.gel."
+msgstr "Rég. suppr."
+
+#: updraftplus-cleaner.php:1168
+msgid "Rem."
+msgstr "Dist."
+
+#: updraftplus-cleaner.php:1169
+msgid "Err."
+msgstr "Err."
+
+#: updraftplus-cleaner.php:1170
+msgid "Modus"
+msgstr "Mode"
+
+#: updraftplus-cleaner.php:1193
+msgid "Zuletzt geändert"
+msgstr "Dernières modifications"
+
+msgid ""
+"Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und "
+"nicht von ihnen unterstützt."
+msgstr ""
+"Extension indépendante – non affiliée à UpdraftPlus ou Team Updraft, ni "
+"approuvée par eux."
+
+msgid ""
+"Umbenannt in „Cleaner for UpdraftPlus\"; Hinweis, dass das Plugin unabhängig"
+" und nicht mit UpdraftPlus verbunden ist"
+msgstr ""
+"Renommé en « Cleaner for UpdraftPlus » ; ajout d'une mention indiquant que "
+"l'extension est indépendante et non affiliée à UpdraftPlus"
