@@ -4,7 +4,7 @@ Tags: updraftplus, sauvegarde, nettoyage, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.10.0
+Stable tag: 2.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Extension indépendante – non affiliée à UpdraftPlus ou Team Updraft, ni app
 Les mises à jour sont récupérées automatiquement depuis le dépôt GitHub — aucun serveur de mise à jour séparé n'est nécessaire.
 
 == Changelog ==
+
+= 2.11.0 =
+* Nouveau : avertissement dans la conservation par paliers lorsque UpdraftPlus conserve lui-même moins de sauvegardes que les paliers n'en nécessitent
 
 = 2.10.0 =
 * Conservation par paliers plus claire : lignes du type « Pendant 7 jours : une par jour » avec des champs de sélection ; lorsque la conservation par paliers est active, « Conserver les sauvegardes régulières » affiche le nombre total et est désactivé (comme l'âge minimum)
@@ -87,6 +90,9 @@ Les mises à jour sont récupérées automatiquement depuis le dépôt GitHub �
 L'historique détaillé des versions antérieures se trouve dans le code de l'extension (constante UDPC_CHANGELOG) et dans l'[historique des commits GitHub](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.11.0 =
+Nouvel avertissement lorsque le réglage de rétention d'UpdraftPlus empêche la conservation par paliers.
 
 = 2.10.0 =
 Réglages de la conservation par paliers plus clairs, avec des champs de sélection.

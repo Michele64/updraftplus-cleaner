@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Cleaner for UpdraftPlus
  * Description:       Löscht automatisch veraltete UpdraftPlus-Sicherungen lokal UND auf Remote-Speichern (Google Drive, S3, Dropbox, …). Unabhängiges Plugin, nicht mit UpdraftPlus verbunden.
- * Version:           2.10.0
+ * Version:           2.11.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -214,6 +214,9 @@ add_action( 'init', function () {
  */
 function udpc_get_changelog() {
     $current = [
+        '2.11.0' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Warnhinweis bei der Staffel-Aufbewahrung, wenn UpdraftPlus selbst weniger Sicherungen behält, als die Staffel benötigt', 'updraftplus-cleaner' ),
+        ]],
         '2.10.0' => [ 'date' => '2026-12-12', 'changes' => [
             __( 'Staffel-Aufbewahrung übersichtlicher: Zeilen „Alle 7 Tage eine pro Tag“ usw. mit Auswahlfeldern; „Reguläre Sicherungen behalten“ zeigt bei aktiver Staffel die Gesamtzahl und ist (wie das Mindestalter) deaktiviert', 'updraftplus-cleaner' ),
         ]],
@@ -511,8 +514,23 @@ function udpc_gfs_strings() {
         'yearly'  => __( 'Darüber hinaus %s Jahre behalten (eine pro Jahr)', 'updraftplus-cleaner' ),
         'zero'    => __( '0 (aus)', 'updraftplus-cleaner' ),
         'none'    => __( 'Alle Stufen stehen auf 0 – es bleibt nur die neueste Sicherung.', 'updraftplus-cleaner' ),
+        'warn'    => __( 'Achtung: UpdraftPlus behält laut seinen Einstellungen nur %1$d Sicherungen (Dateien) bzw. %2$d (Datenbank) und löscht bei jeder Sicherung alles Ältere. Die Staffel braucht bis zu %3$d – erhöhe die Anzahl der aufzubewahrenden Sicherungen in den UpdraftPlus-Einstellungen mindestens auf diesen Wert, sonst kann die Staffel nicht greifen.', 'updraftplus-cleaner' ),
         'total'   => __( 'Es bleiben höchstens %d Sicherungen (bei Überschneidungen der Zeiträume weniger). Alles andere wird gelöscht.', 'updraftplus-cleaner' ),
     ];
+}
+
+/**
+ * Retention-Einstellung von UpdraftPlus (Dateien / Datenbank) oder null, wenn nicht ermittelbar.
+ *
+ * @return array|null [ 'files' => int, 'db' => int ]
+ */
+function udpc_updraft_retention() {
+    $files = get_option( 'updraft_retain', null );
+    if ( null === $files || false === $files || '' === $files ) return null;
+    $files = is_numeric( $files ) ? (int) $files : 1;
+    $db    = get_option( 'updraft_retain_db', $files );
+    $db    = is_numeric( $db ) ? (int) $db : 1;
+    return [ 'files' => $files, 'db' => $db ];
 }
 
 /** Auswahlmöglichkeiten je Stufe (der gespeicherte Wert ist immer dabei). */
@@ -1296,10 +1314,18 @@ function udpc_settings_page() {
                                     <?php endforeach; ?>
                                 </div>
                                 <p class="description" id="udpc-gfs-total"><?php echo esc_html( $gfs_desc['text'] ); ?></p>
+                                <?php
+                                $ud_ret    = udpc_updraft_retention();
+                                $warn_show = $gfs_on && $ud_ret && $gfs_desc['sum'] > 0 && min( $ud_ret['files'], $ud_ret['db'] ) < $gfs_desc['sum'];
+                                ?>
+                                <p id="udpc-gfs-warn" class="notice notice-warning inline" style="padding:8px 12px;margin:8px 0;<?php echo $warn_show ? '' : 'display:none;'; ?>"><?php
+                                    if ( $ud_ret ) echo esc_html( sprintf( $gfs_str['warn'], $ud_ret['files'], $ud_ret['db'], $gfs_desc['sum'] ) );
+                                ?></p>
                                 <p class="description"><?php echo udpc_kses( sprintf( __( '%1$s0%2$s schaltet eine Stufe aus. Bei aktiver Staffel zeigt „Reguläre Sicherungen behalten“ die Gesamtzahl und ist, wie „Reguläre: Mindestalter“, deaktiviert.', 'updraftplus-cleaner' ), '<strong>', '</strong>' ) ); ?></p>
                                 <script>
                                 (function () {
                                     var S = <?php echo wp_json_encode( $gfs_str ); ?>;
+                                    var R = <?php echo wp_json_encode( $ud_ret ); ?>;
                                     var tiers = [ 'gfs_daily', 'gfs_weekly', 'gfs_monthly', 'gfs_yearly' ];
                                     var $ = function ( id ) { return document.getElementById( id ); };
                                     function render() {
@@ -1310,6 +1336,13 @@ function udpc_settings_page() {
                                         }
                                         $( 'udpc-gfs-total' ).textContent = sum ? S.total.replace( '%d', sum ) : S.none;
                                         $( 'udpc-gfs-rows' ).style.opacity = on ? '' : '.55';
+                                        var warn = $( 'udpc-gfs-warn' );
+                                        if ( R && on && sum > 0 && Math.min( R.files, R.db ) < sum ) {
+                                            warn.textContent = S.warn.replace( '%1$d', R.files ).replace( '%2$d', R.db ).replace( '%3$d', sum );
+                                            warn.style.display = '';
+                                        } else {
+                                            warn.style.display = 'none';
+                                        }
                                         var keep = $( 'keep_regular' ), age = $( 'min_age_regular_days' );
                                         if ( on ) {
                                             keep.value = sum;

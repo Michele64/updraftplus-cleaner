@@ -4,7 +4,7 @@ Tags: updraftplus, backup, bereinigung, wartung
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.10.0
+Stable tag: 2.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und n
 Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlicher Update-Server nötig.
 
 == Changelog ==
+
+= 2.11.0 =
+* Neu: Warnhinweis bei der Staffel-Aufbewahrung, wenn UpdraftPlus selbst weniger Sicherungen behält, als die Staffel benötigt
 
 = 2.10.0 =
 * Staffel-Aufbewahrung übersichtlicher: Zeilen „Alle 7 Tage eine pro Tag" usw. mit Auswahlfeldern; „Reguläre Sicherungen behalten" zeigt bei aktiver Staffel die Gesamtzahl und ist (wie das Mindestalter) deaktiviert
@@ -87,6 +90,9 @@ Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlich
 Der ausführliche Verlauf früherer Versionen steht im Plugin-Code (Konstante UDPC_CHANGELOG) und im [GitHub-Commit-Verlauf](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.11.0 =
+Neuer Warnhinweis, wenn die UpdraftPlus-Retention die Staffel-Aufbewahrung ausbremst.
 
 = 2.10.0 =
 Übersichtlichere Einstellung der Staffel-Aufbewahrung mit Auswahlfeldern.

@@ -3,437 +3,437 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cleaner for UpdraftPlus\n"
 "Report-Msgid-Bugs-To: https://github.com/Michele64/updraftplus-cleaner/issues\n"
-"POT-Creation-Date: 2026-12-12 21:06+0000\n"
+"POT-Creation-Date: 2026-12-12 21:43+0000\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: updraftplus-cleaner.php:244
+#: updraftplus-cleaner.php:247
 msgid "Neu: Automatische Updates über das GitHub-Repository"
 msgstr ""
 
-#: updraftplus-cleaner.php:245
+#: updraftplus-cleaner.php:248
 msgid ""
 "Neu: Oberfläche vollständig übersetzbar, Übersetzungen für Englisch, "
 "Dänisch, Italienisch und Französisch"
 msgstr ""
 
-#: updraftplus-cleaner.php:246
+#: updraftplus-cleaner.php:249
 msgid ""
 "Fix: Das Feld „Reguläre Sicherungen behalten\" fehlte im Formular – der Wert"
 " wurde bei jedem Speichern auf 0 zurückgesetzt"
 msgstr ""
 
-#: updraftplus-cleaner.php:247
+#: updraftplus-cleaner.php:250
 msgid "Fix: Zeitangaben werden in der Zeitzone der Website angezeigt"
 msgstr ""
 
-#: updraftplus-cleaner.php:248
+#: updraftplus-cleaner.php:251
 msgid ""
 "Sicherheit: „Doppelte Cron-Einträge bereinigen\" ist jetzt durch ein Nonce "
 "geschützt"
 msgstr ""
 
-#: updraftplus-cleaner.php:249
+#: updraftplus-cleaner.php:252
 msgid "Beim Löschen des Plugins werden alle gespeicherten Daten entfernt"
 msgstr ""
 
-#: updraftplus-cleaner.php:657
+#: updraftplus-cleaner.php:675
 msgid "UpdraftPlus nicht geladen – Remote-Löschung übersprungen."
 msgstr ""
 
-#: updraftplus-cleaner.php:666
+#: updraftplus-cleaner.php:684
 msgid "Remote gelöscht via BackupHistory::delete_backup (ts=%d)"
 msgstr ""
 
-#: updraftplus-cleaner.php:668
+#: updraftplus-cleaner.php:686
 msgid "BackupHistory::delete_backup gab false zurück (ts=%d)"
 msgstr ""
 
-#: updraftplus-cleaner.php:689
+#: updraftplus-cleaner.php:707
 msgid "Storage-Objekt für „%s\" nicht verfügbar."
 msgstr ""
 
-#: updraftplus-cleaner.php:703 updraftplus-cleaner.php:708
+#: updraftplus-cleaner.php:721 updraftplus-cleaner.php:726
 msgid "Remote [%1$s] gelöscht: %2$s"
 msgstr ""
 
-#: updraftplus-cleaner.php:704 updraftplus-cleaner.php:709
+#: updraftplus-cleaner.php:722 updraftplus-cleaner.php:727
 msgid "Remote [%1$s] Fehler beim Löschen: %2$s"
 msgstr ""
 
-#: updraftplus-cleaner.php:711
+#: updraftplus-cleaner.php:729
 msgid "Remote [%s]: Keine delete()-Methode gefunden."
 msgstr ""
 
-#: updraftplus-cleaner.php:811
+#: updraftplus-cleaner.php:829
 msgid "Bitte zuerst Einstellungen speichern."
 msgstr ""
 
-#: updraftplus-cleaner.php:865
+#: updraftplus-cleaner.php:883
 msgid "[DRY-RUN] Lokal: %s"
 msgstr ""
 
-#: updraftplus-cleaner.php:867
+#: updraftplus-cleaner.php:885
 msgid "[DRY-RUN] Remote: %s"
 msgstr ""
 
-#: updraftplus-cleaner.php:882 updraftplus-cleaner.php:936
+#: updraftplus-cleaner.php:900 updraftplus-cleaner.php:954
 msgid "Lokal: Konnte nicht löschen: %s"
 msgstr ""
 
-#: updraftplus-cleaner.php:901
+#: updraftplus-cleaner.php:919
 msgid "Keine UpdraftPlus-Backup-History gefunden. Bereinigung abgebrochen."
 msgstr ""
 
-#: updraftplus-cleaner.php:921
+#: updraftplus-cleaner.php:939
 msgid "[DRY-RUN] Regulär lokal: %s"
 msgstr ""
 
-#: updraftplus-cleaner.php:923
+#: updraftplus-cleaner.php:941
 msgid "[DRY-RUN] Regulär remote: %s"
 msgstr ""
 
-#: updraftplus-cleaner.php:1134
+#: updraftplus-cleaner.php:1152
 msgid "Kein Zugriff."
 msgstr ""
 
-#: updraftplus-cleaner.php:1149
+#: updraftplus-cleaner.php:1167
 msgid "Einstellungen gespeichert."
 msgstr ""
 
-#: updraftplus-cleaner.php:1151
+#: updraftplus-cleaner.php:1169
 msgid "Automatische Bereinigung aktiv. Für sofortige Ausführung: %s klicken."
 msgstr ""
 
-#: updraftplus-cleaner.php:1151 updraftplus-cleaner.php:1391
+#: updraftplus-cleaner.php:1169 updraftplus-cleaner.php:1424
 msgid "▶️ Jetzt bereinigen"
 msgstr ""
 
-#: updraftplus-cleaner.php:1159
+#: updraftplus-cleaner.php:1177
 msgid ""
 "%1$sNoch nicht konfiguriert.%2$s Bitte Einstellungen prüfen und einmal "
 "%3$sSpeichern%4$s klicken – erst dann wird die automatische Bereinigung "
 "aktiviert."
 msgstr ""
 
-#: updraftplus-cleaner.php:1164
+#: updraftplus-cleaner.php:1182
 msgid ""
 "%1$sUpdraftPlus ist nicht aktiv.%2$s Remote-Löschung ist nicht verfügbar. "
 "Nur lokale Dateien können bereinigt werden."
 msgstr ""
 
-#: updraftplus-cleaner.php:1175
+#: updraftplus-cleaner.php:1193
 msgid ""
 "%1$s%2$d doppelte Cron-Einträge%3$s gefunden (Bug aus früherer Version)."
 msgstr ""
 
-#: updraftplus-cleaner.php:1176
+#: updraftplus-cleaner.php:1194
 msgid "Jetzt bereinigen"
 msgstr ""
 
-#: updraftplus-cleaner.php:1196
+#: updraftplus-cleaner.php:1214
 msgid "🔍 Simulationslauf abgeschlossen"
 msgstr ""
 
-#: updraftplus-cleaner.php:1198
+#: updraftplus-cleaner.php:1216
 msgid "✅ Bereinigung abgeschlossen"
 msgstr ""
 
-#: updraftplus-cleaner.php:1200
+#: updraftplus-cleaner.php:1218
 msgid "ℹ️ Bereinigung abgeschlossen"
 msgstr ""
 
-#: updraftplus-cleaner.php:1204 updraftplus-cleaner.php:1423
+#: updraftplus-cleaner.php:1222 updraftplus-cleaner.php:1456
 msgid "Pre-Update:"
 msgstr ""
 
-#: updraftplus-cleaner.php:1205 updraftplus-cleaner.php:1210
+#: updraftplus-cleaner.php:1223 updraftplus-cleaner.php:1228
 msgid "%d gefunden"
 msgstr ""
 
-#: updraftplus-cleaner.php:1206
+#: updraftplus-cleaner.php:1224
 msgid "%d behalten"
 msgstr ""
 
-#: updraftplus-cleaner.php:1207 updraftplus-cleaner.php:1211
+#: updraftplus-cleaner.php:1225 updraftplus-cleaner.php:1229
 msgid "%d gelöscht"
 msgstr ""
 
-#: updraftplus-cleaner.php:1209 updraftplus-cleaner.php:1424
+#: updraftplus-cleaner.php:1227 updraftplus-cleaner.php:1457
 msgid "Reguläre:"
 msgstr ""
 
-#: updraftplus-cleaner.php:1213
+#: updraftplus-cleaner.php:1231
 msgid "Remote-Aktionen:"
 msgstr ""
 
-#: updraftplus-cleaner.php:1214
+#: updraftplus-cleaner.php:1232
 msgid "Fehler:"
 msgstr ""
 
-#: updraftplus-cleaner.php:1216
+#: updraftplus-cleaner.php:1234
 msgid "%d Set(s) nur remote vorhanden – das ist normal."
 msgstr ""
 
-#: updraftplus-cleaner.php:1220
+#: updraftplus-cleaner.php:1238
 msgid "Lokal gelöscht (%d)"
 msgstr ""
 
-#: updraftplus-cleaner.php:1225
+#: updraftplus-cleaner.php:1243
 msgid "Remote-Log (%d)"
 msgstr ""
 
-#: updraftplus-cleaner.php:1230
+#: updraftplus-cleaner.php:1248
 msgid "Fehler/Hinweise (%d):"
 msgstr ""
 
-#: updraftplus-cleaner.php:1241 updraftplus-cleaner.php:1574
+#: updraftplus-cleaner.php:1259 updraftplus-cleaner.php:1607
 msgid "Einstellungen"
 msgstr ""
 
-#: updraftplus-cleaner.php:1246
+#: updraftplus-cleaner.php:1264
 msgid "Pre-Update-Sets behalten"
 msgstr ""
 
-#: updraftplus-cleaner.php:1251
+#: updraftplus-cleaner.php:1269
 msgid ""
 "Empfohlen: %1$s1%2$s – Pre-Update-Sets belegen sonst die UpdraftPlus-"
 "Retention und verdrängen reguläre Sicherungen. Nur die neuesten %3$sN%4$s "
 "Sets werden behalten, alle älteren gelöscht."
 msgstr ""
 
-#: updraftplus-cleaner.php:1269
+#: updraftplus-cleaner.php:1287
 msgid "Reguläre Sicherungen behalten"
 msgstr ""
 
-#: updraftplus-cleaner.php:1275
+#: updraftplus-cleaner.php:1293
 msgid ""
 "%1$s0%2$s = reguläre Sicherungen nicht bereinigen (UpdraftPlus verwaltet sie"
 " selbst über die eigene Retention-Einstellung). Bei einem Wert größer als 0 "
 "werden nur die neuesten Sets behalten, ältere gelöscht."
 msgstr ""
 
-#: updraftplus-cleaner.php:1330
+#: updraftplus-cleaner.php:1363
 msgid "Remote-Backups löschen"
 msgstr ""
 
-#: updraftplus-cleaner.php:1334
+#: updraftplus-cleaner.php:1367
 msgid "Veraltete Backups auch auf Remote-Speichern löschen"
 msgstr ""
 
-#: updraftplus-cleaner.php:1336
+#: updraftplus-cleaner.php:1369
 msgid "Konfigurierte Dienste:"
 msgstr ""
 
-#: updraftplus-cleaner.php:1340
+#: updraftplus-cleaner.php:1373
 msgid "Kein Remote-Speicher in UpdraftPlus konfiguriert."
 msgstr ""
 
-#: updraftplus-cleaner.php:1345
+#: updraftplus-cleaner.php:1378
 msgid "Automatisch bereinigen"
 msgstr ""
 
-#: updraftplus-cleaner.php:1349
+#: updraftplus-cleaner.php:1382
 msgid "WP-Cron-Job aktivieren"
 msgstr ""
 
-#: updraftplus-cleaner.php:1353
+#: updraftplus-cleaner.php:1386
 msgid "Häufigkeit"
 msgstr ""
 
-#: updraftplus-cleaner.php:1358
+#: updraftplus-cleaner.php:1391
 msgid "Stündlich"
 msgstr ""
 
-#: updraftplus-cleaner.php:1359
+#: updraftplus-cleaner.php:1392
 msgid "Zweimal täglich"
 msgstr ""
 
-#: updraftplus-cleaner.php:1360
+#: updraftplus-cleaner.php:1393
 msgid "Täglich"
 msgstr ""
 
-#: updraftplus-cleaner.php:1361
+#: updraftplus-cleaner.php:1394
 msgid "Wöchentlich"
 msgstr ""
 
-#: updraftplus-cleaner.php:1371
+#: updraftplus-cleaner.php:1404
 msgid "Simulationsmodus"
 msgstr ""
 
-#: updraftplus-cleaner.php:1375
+#: updraftplus-cleaner.php:1408
 msgid "Nur simulieren – nichts wirklich löschen"
 msgstr ""
 
-#: updraftplus-cleaner.php:1380
+#: updraftplus-cleaner.php:1413
 msgid "💾 Speichern"
 msgstr ""
 
-#: updraftplus-cleaner.php:1387
+#: updraftplus-cleaner.php:1420
 msgid "Simulationsmodus aktiv – es wird nichts gelöscht."
 msgstr ""
 
-#: updraftplus-cleaner.php:1400
+#: updraftplus-cleaner.php:1433
 msgid "Nächste automatische Bereinigung: %s"
 msgstr ""
 
-#: updraftplus-cleaner.php:1404
+#: updraftplus-cleaner.php:1437
 msgid ""
 "Automatisch aktiv – Bereinigung läuft beim nächsten WordPress-Seitenaufruf "
 "nach dem geplanten Intervall."
 msgstr ""
 
-#: updraftplus-cleaner.php:1405
+#: updraftplus-cleaner.php:1438
 msgid ""
 "WP-Cron ist auf diesem Hosting möglicherweise durch einen Server-Cronjob "
 "ersetzt – das ist normal."
 msgstr ""
 
-#: updraftplus-cleaner.php:1413
+#: updraftplus-cleaner.php:1446
 msgid "Pre-Update-Sicherungen"
 msgstr ""
 
-#: updraftplus-cleaner.php:1414
+#: updraftplus-cleaner.php:1447
 msgid "Verzeichnis:"
 msgstr ""
 
-#: updraftplus-cleaner.php:1422
+#: updraftplus-cleaner.php:1455
 msgid "Alle Sicherungen:"
 msgstr ""
 
-#: updraftplus-cleaner.php:1429
+#: updraftplus-cleaner.php:1462
 msgid "Pre-Update: neueste %1$d behalten. Reguläre: neueste %2$d behalten."
 msgstr ""
 
-#: updraftplus-cleaner.php:1431
+#: updraftplus-cleaner.php:1464
 msgid ""
 "Pre-Update: neueste %d behalten. Reguläre Sicherungen werden nicht "
 "bereinigt."
 msgstr ""
 
-#: updraftplus-cleaner.php:1439
+#: updraftplus-cleaner.php:1472
 msgid "Keine Sicherungen gefunden."
 msgstr ""
 
-#: updraftplus-cleaner.php:1446
+#: updraftplus-cleaner.php:1479
 msgid "Datum"
 msgstr ""
 
-#: updraftplus-cleaner.php:1447
+#: updraftplus-cleaner.php:1480
 msgid "Typ"
 msgstr ""
 
-#: updraftplus-cleaner.php:1448
+#: updraftplus-cleaner.php:1481
 msgid "Dienste"
 msgstr ""
 
-#: updraftplus-cleaner.php:1449
+#: updraftplus-cleaner.php:1482
 msgid "Status"
 msgstr ""
 
-#: updraftplus-cleaner.php:1462
+#: updraftplus-cleaner.php:1495
 msgid "⬆ Pre-Update"
 msgstr ""
 
-#: updraftplus-cleaner.php:1467
+#: updraftplus-cleaner.php:1500
 msgid "● Regulär"
 msgstr ""
 
-#: updraftplus-cleaner.php:1478
+#: updraftplus-cleaner.php:1511
 msgid "nur lokal"
 msgstr ""
 
-#: updraftplus-cleaner.php:1501
+#: updraftplus-cleaner.php:1534
 msgid "✅ Behalten"
 msgstr ""
 
-#: updraftplus-cleaner.php:1507
+#: updraftplus-cleaner.php:1540
 msgid "🗑️ Löschen (lokal+remote)"
 msgstr ""
 
-#: updraftplus-cleaner.php:1508
+#: updraftplus-cleaner.php:1541
 msgid "🗑️ Löschen (lokal)"
 msgstr ""
 
-#: updraftplus-cleaner.php:1519
+#: updraftplus-cleaner.php:1552
 msgid "Letzte Läufe"
 msgstr ""
 
-#: updraftplus-cleaner.php:1523
+#: updraftplus-cleaner.php:1556
 msgid "Zeitpunkt"
 msgstr ""
 
-#: updraftplus-cleaner.php:1524
+#: updraftplus-cleaner.php:1557
 msgid "Pre-Upd."
 msgstr ""
 
-#: updraftplus-cleaner.php:1525
+#: updraftplus-cleaner.php:1558
 msgid "Beh."
 msgstr ""
 
-#: updraftplus-cleaner.php:1526
+#: updraftplus-cleaner.php:1559
 msgid "Gel."
 msgstr ""
 
-#: updraftplus-cleaner.php:1527
+#: updraftplus-cleaner.php:1560
 msgid "Reg."
 msgstr ""
 
-#: updraftplus-cleaner.php:1528
+#: updraftplus-cleaner.php:1561
 msgid "Reg.gel."
 msgstr ""
 
-#: updraftplus-cleaner.php:1529
+#: updraftplus-cleaner.php:1562
 msgid "Rem."
 msgstr ""
 
-#: updraftplus-cleaner.php:1530
+#: updraftplus-cleaner.php:1563
 msgid "Err."
 msgstr ""
 
-#: updraftplus-cleaner.php:1531
+#: updraftplus-cleaner.php:1564
 msgid "Modus"
 msgstr ""
 
-#: updraftplus-cleaner.php:1554
+#: updraftplus-cleaner.php:1587
 msgid "Zuletzt geändert"
 msgstr ""
 
-#: updraftplus-cleaner.php:1145
+#: updraftplus-cleaner.php:1163
 msgid ""
 "Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und "
 "nicht von ihnen unterstützt."
 msgstr ""
 
-#: updraftplus-cleaner.php:241
+#: updraftplus-cleaner.php:244
 msgid ""
 "Umbenannt in „Cleaner for UpdraftPlus\"; Hinweis, dass das Plugin unabhängig"
 " und nicht mit UpdraftPlus verbunden ist"
 msgstr ""
 
-#: updraftplus-cleaner.php:237
+#: updraftplus-cleaner.php:240
 msgid ""
 "Neu: Retention-Regel „Mindestalter\" – ein Set wird nur gelöscht, wenn es "
 "nicht zu den neuesten N gehört und älter als X Tage ist (getrennt für Pre-"
 "Update- und reguläre Sicherungen, Standard 0 = aus)"
 msgstr ""
 
-#: updraftplus-cleaner.php:238
+#: updraftplus-cleaner.php:241
 msgid ""
 "Die Übersicht zeigt, ob ein Set wegen der Anzahl oder wegen des "
 "Mindestalters behalten wird"
 msgstr ""
 
-#: updraftplus-cleaner.php:1260
+#: updraftplus-cleaner.php:1278
 msgid ""
 "%1$s0%2$s = kein Mindestalter. Ein Pre-Update-Set wird nur gelöscht, wenn es"
 " nicht zu den neuesten %3$sN%4$s Sets gehört und älter als diese Anzahl Tage"
 " ist. Jüngere Sets bleiben immer erhalten."
 msgstr ""
 
-#: updraftplus-cleaner.php:1284
+#: updraftplus-cleaner.php:1302
 msgid ""
 "%1$s0%2$s = kein Mindestalter. Gilt nur, wenn die Anzahl der zu behaltenden "
 "regulären Sicherungen größer als 0 ist: Ein reguläres Set wird dann nur "
@@ -441,138 +441,153 @@ msgid ""
 "Anzahl Tage ist."
 msgstr ""
 
-#: updraftplus-cleaner.php:1434
+#: updraftplus-cleaner.php:1467
 msgid ""
 "Mindestalter vor dem Löschen: Pre-Update %1$d Tage, Reguläre %2$d Tage (0 = "
 "kein Mindestalter)."
 msgstr ""
 
-#: updraftplus-cleaner.php:1486
+#: updraftplus-cleaner.php:1519
 msgid "✅ Behalten (jünger als %d Tage)"
 msgstr ""
 
-#: updraftplus-cleaner.php:1255
+#: updraftplus-cleaner.php:1273
 msgid "Pre-Update: Mindestalter (Tage)"
 msgstr ""
 
-#: updraftplus-cleaner.php:1279
+#: updraftplus-cleaner.php:1297
 msgid "Reguläre: Mindestalter (Tage)"
 msgstr ""
 
-#: updraftplus-cleaner.php:234
+#: updraftplus-cleaner.php:237
 msgid ""
 "Fix: Bei geöffneter Einstellungsseite wurde im Admin-Menü der falsche Punkt "
 "(UpdraftPlus) hervorgehoben – die Seiten-Adresse lautet jetzt options-"
 "general.php?page=udpc-cleaner, die alte Adresse leitet weiter"
 msgstr ""
 
-#: updraftplus-cleaner.php:230
+#: updraftplus-cleaner.php:233
 msgid ""
 "Neu: Staffel-Aufbewahrung für reguläre Sicherungen – je Tag, Woche, Monat "
 "und Jahr bleibt die neueste Sicherung erhalten, die Anzahl je Stufe ist "
 "einstellbar (Standard: aus)"
 msgstr ""
 
-#: updraftplus-cleaner.php:231
+#: updraftplus-cleaner.php:234
 msgid ""
 "Die Übersicht zeigt, aus welchem Grund eine Sicherung behalten wird (neueste"
 " des Tages, der Woche, des Monats oder des Jahres)"
 msgstr ""
 
-#: updraftplus-cleaner.php:1288
+#: updraftplus-cleaner.php:1306
 msgid "Reguläre: Staffel-Aufbewahrung"
 msgstr ""
 
-#: updraftplus-cleaner.php:1426
+#: updraftplus-cleaner.php:1459
 msgid "Pre-Update: neueste %d behalten."
 msgstr ""
 
-#: updraftplus-cleaner.php:1427
+#: updraftplus-cleaner.php:1460
 msgid ""
 "Reguläre (Staffel): letzte %1$d Tage, %2$d Wochen, %3$d Monate und %4$d "
 "Jahre je eine Sicherung behalten (0 = Stufe aus)."
 msgstr ""
 
-#: updraftplus-cleaner.php:1489
+#: updraftplus-cleaner.php:1522
 msgid "✅ Behalten (neueste des Tages)"
 msgstr ""
 
-#: updraftplus-cleaner.php:1492
+#: updraftplus-cleaner.php:1525
 msgid "✅ Behalten (neueste der Woche)"
 msgstr ""
 
-#: updraftplus-cleaner.php:1495
+#: updraftplus-cleaner.php:1528
 msgid "✅ Behalten (neueste des Monats)"
 msgstr ""
 
-#: updraftplus-cleaner.php:1498
+#: updraftplus-cleaner.php:1531
 msgid "✅ Behalten (neueste des Jahres)"
 msgstr ""
 
-#: updraftplus-cleaner.php:227
+#: updraftplus-cleaner.php:230
 msgid ""
 "Fix: Die Eingabefelder der Staffel-Aufbewahrung stehen jetzt übersichtlich "
 "untereinander"
 msgstr ""
 
-#: updraftplus-cleaner.php:224
+#: updraftplus-cleaner.php:227
 msgid ""
 "Die Beschreibung der Staffel-Aufbewahrung zeigt die aktuelle Auswahl und "
 "passt sich beim Ändern der Zahlen sofort an"
 msgstr ""
 
-#: updraftplus-cleaner.php:513
+#: updraftplus-cleaner.php:516
 msgid "Alle Stufen stehen auf 0 – es bleibt nur die neueste Sicherung."
 msgstr ""
 
-#: updraftplus-cleaner.php:514
+#: updraftplus-cleaner.php:518
 msgid ""
 "Es bleiben höchstens %d Sicherungen (bei Überschneidungen der Zeiträume "
 "weniger). Alles andere wird gelöscht."
 msgstr ""
 
-#: updraftplus-cleaner.php:221
+#: updraftplus-cleaner.php:224
 msgid ""
 "Staffel-Aufbewahrung: Der Hinweis „es bleibt jeweils die neueste Sicherung“ "
 "steht jetzt einmal im Einleitungstext, die Zeilen der Auswahl sind kürzer"
 msgstr ""
 
-#: updraftplus-cleaner.php:1292
+#: updraftplus-cleaner.php:1310
 msgid ""
 "Ältere reguläre Sicherungen ausdünnen (es bleibt jeweils die neueste "
 "Sicherung)"
 msgstr ""
 
-#: updraftplus-cleaner.php:218
+#: updraftplus-cleaner.php:221
 msgid ""
 "Staffel-Aufbewahrung übersichtlicher: Zeilen „Alle 7 Tage eine pro Tag“ usw."
 " mit Auswahlfeldern; „Reguläre Sicherungen behalten“ zeigt bei aktiver "
 "Staffel die Gesamtzahl und ist (wie das Mindestalter) deaktiviert"
 msgstr ""
 
-#: updraftplus-cleaner.php:508
+#: updraftplus-cleaner.php:511
 msgid "Alle %s Tage eine pro Tag"
 msgstr ""
 
-#: updraftplus-cleaner.php:509
+#: updraftplus-cleaner.php:512
 msgid "Alle %s Wochen eine pro Woche"
 msgstr ""
 
-#: updraftplus-cleaner.php:510
+#: updraftplus-cleaner.php:513
 msgid "Alle %s Monate eine pro Monat"
 msgstr ""
 
-#: updraftplus-cleaner.php:511
+#: updraftplus-cleaner.php:514
 msgid "Darüber hinaus %s Jahre behalten (eine pro Jahr)"
 msgstr ""
 
-#: updraftplus-cleaner.php:512
+#: updraftplus-cleaner.php:515
 msgid "0 (aus)"
 msgstr ""
 
-#: updraftplus-cleaner.php:1299
+#: updraftplus-cleaner.php:1324
 msgid ""
 "%1$s0%2$s schaltet eine Stufe aus. Bei aktiver Staffel zeigt „Reguläre "
 "Sicherungen behalten“ die Gesamtzahl und ist, wie „Reguläre: Mindestalter“, "
 "deaktiviert."
+msgstr ""
+
+#: updraftplus-cleaner.php:218
+msgid ""
+"Warnhinweis bei der Staffel-Aufbewahrung, wenn UpdraftPlus selbst weniger "
+"Sicherungen behält, als die Staffel benötigt"
+msgstr ""
+
+#: updraftplus-cleaner.php:517
+msgid ""
+"Achtung: UpdraftPlus behält laut seinen Einstellungen nur %1$d Sicherungen "
+"(Dateien) bzw. %2$d (Datenbank) und löscht bei jeder Sicherung alles Ältere."
+" Die Staffel braucht bis zu %3$d – erhöhe die Anzahl der aufzubewahrenden "
+"Sicherungen in den UpdraftPlus-Einstellungen mindestens auf diesen Wert, "
+"sonst kann die Staffel nicht greifen."
 msgstr ""

@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus – Anleitung und Entwicklerhinweise
 
-**Version:** 2.10.0
+**Version:** 2.11.0
 
 Schema `major.minor.patch`; die Versionsnummer steht im Plugin-Header, `UDPC_VERSION` wird daraus gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
 
@@ -154,6 +154,7 @@ Eine Sicherung bleibt, sobald sie in **mindestens einer** Stufe ausgewählt ist;
 - Die Zeiträume richten sich nach der Zeitzone der Website.
 - Die vier Stufen werden als Sätze mit **Auswahlfeldern** eingestellt („Alle 7 Tage eine pro Tag“, „Alle 4 Wochen eine pro Woche“, „Alle 12 Monate eine pro Monat“, „Darüber hinaus 3 Jahre behalten“). Darunter steht die **Gesamtzahl** („Es bleiben höchstens 26 Sicherungen …“); sie aktualisiert sich sofort. Bei aktiver Staffel zeigt „Reguläre Sicherungen behalten“ diese Gesamtzahl und ist – wie „Reguläre: Mindestalter“ – deaktiviert; deren gespeicherte Werte bleiben erhalten und gelten wieder, sobald die Staffel ausgeschaltet wird.
 - Ist die Staffel aktiv, gelten „Reguläre Sicherungen behalten" und „Reguläre: Mindestalter" nicht. Pre-Update-Sets sind nicht betroffen und folgen weiter „Pre-Update-Sets behalten" samt Mindestalter.
+- **Zusammenspiel mit UpdraftPlus:** UpdraftPlus löscht am Ende jeder Sicherung alles außer den neuesten N Sets (Einstellung „aufzubewahrende Sicherungen“, getrennt für Dateien und Datenbank). Steht dieser Wert unter der Gesamtzahl der Staffel, kann die Staffel nicht greifen; das Plugin zeigt dann einen Warnhinweis (live beim Ändern der Auswahl). Abhilfe: den Wert in UpdraftPlus mindestens auf die Gesamtzahl der Staffel erhöhen.
 - Standard ist **aus** – bestehende Seiten ändern sich beim Update nicht. Zum Ausprobieren zuerst den Simulationsmodus einschalten: Die Tabelle zeigt je Sicherung, ob und warum sie bleibt („neueste des Tages / der Woche / des Monats / des Jahres").
 - Technik: `udpc_gfs_plan()` berechnet die Auswahl, `udpc_regular_decisions()` wählt zwischen Staffel und Anzahl/Mindestalter; Bereinigung, Simulation und Tabelle nutzen dieselbe Funktion.
 
@@ -163,6 +164,7 @@ Eine Sicherung bleibt, sobald sie in **mindestens einer** Stufe ausgewählt ist;
 
 | Version | Wichtigste Änderung |
 |---------|---------------------|
+| 2.11.0 | Warnhinweis, wenn die Retention von UpdraftPlus (Dateien/Datenbank) kleiner ist als die Gesamtzahl der Staffel |
 | 2.10.0 | Staffel-Aufbewahrung als Sätze mit Auswahlfeldern („Alle 7 Tage eine pro Tag“ …); „Reguläre Sicherungen behalten“ zeigt bei aktiver Staffel die Gesamtzahl und ist zusammen mit dem Mindestalter deaktiviert |
 | 2.9.1 | Staffel-Aufbewahrung: „es bleibt jeweils die neueste Sicherung" einmal im Einleitungstext, kürzere Zeilen in der Auswahl |
 | 2.9.0 | Beschreibung der Staffel-Aufbewahrung zeigt die aktuelle Auswahl und aktualisiert sich beim Ändern der Zahlen sofort (JavaScript) |
