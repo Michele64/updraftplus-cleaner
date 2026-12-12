@@ -4,7 +4,7 @@ Tags: updraftplus, sauvegarde, nettoyage, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.1
+Stable tag: 2.13.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,12 @@ Extension indépendante – non affiliée à UpdraftPlus ou Team Updraft, ni app
 Les mises à jour sont récupérées automatiquement depuis le dépôt GitHub — aucun serveur de mise à jour séparé n'est nécessaire.
 
 == Changelog ==
+
+= 2.13.3 =
+* Conservation par paliers : les champs de sélection affichent désormais « arrêt » au lieu de « 0 »
+
+= 2.13.2 =
+* Conservation par paliers : les champs de sélection sont plus étroits et n'affichent que « 0 » pour zéro
 
 = 2.13.1 =
 * Correction : avec le palier des heures de la conservation par paliers, le texte affiche désormais le total et se met à jour lorsque les heures sont modifiées
@@ -102,6 +108,12 @@ Les mises à jour sont récupérées automatiquement depuis le dépôt GitHub �
 L'historique détaillé des versions antérieures se trouve dans le code de l'extension (constante UDPC_CHANGELOG) et dans l'[historique des commits GitHub](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.3 =
+Les champs de la conservation par paliers affichent « arrêt » au lieu de « 0 ».
+
+= 2.13.2 =
+Champs de sélection plus étroits dans la conservation par paliers.
 
 = 2.13.1 =
 Le total de la conservation par paliers réagit désormais aussi au palier des heures.

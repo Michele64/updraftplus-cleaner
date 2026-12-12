@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Cleaner for UpdraftPlus
  * Description:       Löscht automatisch veraltete UpdraftPlus-Sicherungen lokal UND auf Remote-Speichern (Google Drive, S3, Dropbox, …). Unabhängiges Plugin, nicht mit UpdraftPlus verbunden.
- * Version:           2.13.1
+ * Version:           2.13.3
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -214,6 +214,12 @@ add_action( 'init', function () {
  */
 function udpc_get_changelog() {
     $current = [
+        '2.13.3' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Staffel-Aufbewahrung: In den Auswahlfeldern steht statt „0“ jetzt „aus“', 'updraftplus-cleaner' ),
+        ]],
+        '2.13.2' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Staffel-Aufbewahrung: Die Auswahlfelder sind schmaler und zeigen bei 0 nur noch „0“', 'updraftplus-cleaner' ),
+        ]],
         '2.13.1' => [ 'date' => '2026-12-12', 'changes' => [
             __( 'Fix: Bei der Stundenstufe der Staffel zeigt der Text jetzt die Gesamtzahl und passt sich beim Ändern der Stunden an', 'updraftplus-cleaner' ),
         ]],
@@ -542,7 +548,6 @@ function udpc_gfs_strings() {
         'weekly'  => __( 'Alle %s Wochen eine pro Woche', 'updraftplus-cleaner' ),
         'monthly' => __( 'Alle %s Monate eine pro Monat', 'updraftplus-cleaner' ),
         'yearly'  => __( 'Darüber hinaus %s Jahre behalten (eine pro Jahr)', 'updraftplus-cleaner' ),
-        'zero'    => __( '0 (aus)', 'updraftplus-cleaner' ),
         'none'    => __( 'Alle Stufen stehen auf 0 – es bleibt nur die neueste Sicherung.', 'updraftplus-cleaner' ),
         'warn'    => __( 'Achtung: UpdraftPlus behält laut seinen Einstellungen nur %1$d Sicherungen (Dateien) bzw. %2$d (Datenbank) und löscht bei jeder Sicherung alles Ältere. Die Staffel braucht bis zu %3$d – erhöhe die Anzahl der aufzubewahrenden Sicherungen in den UpdraftPlus-Einstellungen mindestens auf diesen Wert, sonst kann die Staffel nicht greifen.', 'updraftplus-cleaner' ),
         'total_h' => __( 'Es bleiben höchstens %1$d Sicherungen: alle der letzten %2$d Stunden (bis zu %3$d bei deinem UpdraftPlus-Zeitplan) plus höchstens %4$d aus den übrigen Stufen. Bei Überschneidungen der Zeiträume weniger, alles andere wird gelöscht.', 'updraftplus-cleaner' ),
@@ -601,12 +606,11 @@ function udpc_gfs_choices( $tier, $current = null ) {
 
 /** Auswahlfeld (HTML) für eine Staffel-Stufe. */
 function udpc_gfs_select( $tier, $current ) {
-    $L   = udpc_gfs_strings();
     $id  = 'gfs_' . $tier;
-    $out = '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $id ) . '">';
+    $out = '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $id ) . '" style="width:5.5em;min-width:0;">';
     foreach ( udpc_gfs_choices( $tier, $current ) as $n ) {
         $out .= '<option value="' . (int) $n . '"' . selected( (int) $current, $n, false ) . '>'
-              . esc_html( 0 === $n ? $L['zero'] : (string) $n ) . '</option>';
+              . esc_html( 0 === $n ? __( 'aus', 'updraftplus-cleaner' ) : (string) $n ) . '</option>';
     }
     return $out . '</select>';
 }

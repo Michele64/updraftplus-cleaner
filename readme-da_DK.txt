@@ -4,7 +4,7 @@ Tags: updraftplus, sikkerhedskopi, oprydning, vedligeholdelse
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.1
+Stable tag: 2.13.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,12 @@ Uafhængigt plugin – ikke tilknyttet eller godkendt af UpdraftPlus eller Team 
 Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdateringsserver er nødvendig.
 
 == Changelog ==
+
+= 2.13.3 =
+* Trinvis opbevaring: Valgfelterne viser nu "fra" i stedet for "0"
+
+= 2.13.2 =
+* Trinvis opbevaring: Valgfelterne er smallere og viser kun "0" ved nul
 
 = 2.13.1 =
 * Fix: Ved timetrinnet i den trinvise opbevaring viser teksten nu det samlede antal og opdateres, når timerne ændres
@@ -102,6 +108,12 @@ Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdatering
 Den detaljerede historik for tidligere versioner findes i plugin-koden (konstanten UDPC_CHANGELOG) og i [GitHub-commit-historikken](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.3 =
+Valgfelterne i den trinvise opbevaring viser "fra" i stedet for "0".
+
+= 2.13.2 =
+Smallere valgfelter i den trinvise opbevaring.
 
 = 2.13.1 =
 Det samlede antal i den trinvise opbevaring reagerer nu også på timetrinnet.

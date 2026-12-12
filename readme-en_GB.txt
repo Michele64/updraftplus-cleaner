@@ -4,7 +4,7 @@ Tags: updraftplus, backup, cleanup, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.1
+Stable tag: 2.13.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,12 @@ Independent plugin – not affiliated with or endorsed by UpdraftPlus or Team Up
 Updates are fetched automatically from the GitHub repository, no separate update server needed.
 
 == Changelog ==
+
+= 2.13.3 =
+* Tiered retention: the selection fields now show "off" instead of "0"
+
+= 2.13.2 =
+* Tiered retention: the selection fields are narrower and show just "0" for zero
 
 = 2.13.1 =
 * Fix: with the hours tier of the tiered retention the text now shows the total and updates when the hours are changed
@@ -102,6 +108,12 @@ Updates are fetched automatically from the GitHub repository, no separate update
 The detailed history of earlier versions is in the plugin code (constant UDPC_CHANGELOG) and the [GitHub commit history](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.3 =
+Tiered retention fields show "off" instead of "0".
+
+= 2.13.2 =
+Narrower selection fields in the tiered retention.
 
 = 2.13.1 =
 The tiered retention total now also reacts to the hours tier.

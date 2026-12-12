@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus – Anleitung und Entwicklerhinweise
 
-**Version:** 2.13.1
+**Version:** 2.13.3
 
 Schema `major.minor.patch`; die Versionsnummer steht im Plugin-Header, `UDPC_VERSION` wird daraus gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
 
@@ -142,7 +142,7 @@ Für **reguläre** Sicherungen (nicht für Pre-Update-Sets) gibt es optional ein
 
 | Stufe | Einstellung (Standard) | Es bleibt … |
 |---|---|---|
-| Stunden (davor) | 0 (aus) | **alle** Sicherungen der letzten N Stunden bleiben, z. B. 24 bei stündlichen Sicherungen; danach greifen die Stufen darunter |
+| Stunden (davor) | aus | **alle** Sicherungen der letzten N Stunden bleiben, z. B. 24 bei stündlichen Sicherungen; danach greifen die Stufen darunter |
 | Täglich | 7 Tage | die neueste Sicherung jedes der letzten 7 Tage mit Sicherungen |
 | Wöchentlich | 4 Wochen | die neueste Sicherung jeder der letzten 4 Kalenderwochen (ISO, Montag bis Sonntag) |
 | Monatlich | 12 Monate | die neueste Sicherung jedes der letzten 12 Monate |
@@ -172,6 +172,8 @@ In UpdraftPlus kann ein Set als „nur manuell löschen“ gesperrt werden (Feld
 
 | Version | Wichtigste Änderung |
 |---------|---------------------|
+| 2.13.3 | Staffel: Auswahlfelder zeigen „aus“ statt „0“ |
+| 2.13.2 | Staffel: schmalere Auswahlfelder, bei 0 steht nur „0“ |
 | 2.13.1 | Fix: Gesamtzahl-Text der Staffel nennt bei der Stundenstufe die Summe und aktualisiert sich beim Ändern der Stunden |
 | 2.13.0 | Fix: in UpdraftPlus gesperrte Sicherungen („nur manuell löschen“, `always_keep`) werden nie gelöscht und zählen nicht mit; Tabelle zeigt „Gesperrt“ |
 | 2.12.1 | Gesamtzahl der Staffel rechnet mit dem UpdraftPlus-Sicherungsabstand (2, 4, 8, 12 Stunden …) statt mit stündlichen Sicherungen |
