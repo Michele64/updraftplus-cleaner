@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Cleaner for UpdraftPlus
  * Description:       Löscht automatisch veraltete UpdraftPlus-Sicherungen lokal UND auf Remote-Speichern (Google Drive, S3, Dropbox, …). Unabhängiges Plugin, nicht mit UpdraftPlus verbunden.
- * Version:           2.9.1
+ * Version:           2.10.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -214,6 +214,9 @@ add_action( 'init', function () {
  */
 function udpc_get_changelog() {
     $current = [
+        '2.10.0' => [ 'date' => '2026-12-12', 'changes' => [
+            __( 'Staffel-Aufbewahrung übersichtlicher: Zeilen „Alle 7 Tage eine pro Tag“ usw. mit Auswahlfeldern; „Reguläre Sicherungen behalten“ zeigt bei aktiver Staffel die Gesamtzahl und ist (wie das Mindestalter) deaktiviert', 'updraftplus-cleaner' ),
+        ]],
         '2.9.1' => [ 'date' => '2026-12-12', 'changes' => [
             __( 'Staffel-Aufbewahrung: Der Hinweis „es bleibt jeweils die neueste Sicherung“ steht jetzt einmal im Einleitungstext, die Zeilen der Auswahl sind kürzer', 'updraftplus-cleaner' ),
         ]],
@@ -497,44 +500,61 @@ function udpc_gfs_plan( array $timestamps, array $limits, $tz = null ) {
 }
 
 /**
- * Texte für die dynamische Beschreibung der Staffel (Server und JavaScript nutzen dieselben Strings).
+ * Texte für die Staffel-Einstellung (Server und JavaScript nutzen dieselben Strings).
+ * %s in den Zeilen wird durch das Auswahlfeld ersetzt.
  */
 function udpc_gfs_strings() {
     return [
-        'head_on'   => __( 'Aktuelle Auswahl (nur reguläre Sicherungen):', 'updraftplus-cleaner' ),
-        'head_off'  => __( 'Vorschau – die Staffel ist ausgeschaltet:', 'updraftplus-cleaner' ),
-        'daily_1'   => __( 'Letzter Tag: eine Sicherung.', 'updraftplus-cleaner' ),
-        'daily_n'   => __( 'Letzte %d Tage: eine Sicherung pro Tag.', 'updraftplus-cleaner' ),
-        'weekly_1'  => __( 'Letzte Woche: eine Sicherung.', 'updraftplus-cleaner' ),
-        'weekly_n'  => __( 'Letzte %d Wochen: eine Sicherung pro Woche.', 'updraftplus-cleaner' ),
-        'monthly_1' => __( 'Letzter Monat: eine Sicherung.', 'updraftplus-cleaner' ),
-        'monthly_n' => __( 'Letzte %d Monate: eine Sicherung pro Monat.', 'updraftplus-cleaner' ),
-        'yearly_1'  => __( 'Letztes Jahr: eine Sicherung.', 'updraftplus-cleaner' ),
-        'yearly_n'  => __( 'Letzte %d Jahre: eine Sicherung pro Jahr.', 'updraftplus-cleaner' ),
-        'none'      => __( 'Alle Stufen stehen auf 0 – es bleibt nur die neueste Sicherung.', 'updraftplus-cleaner' ),
-        'total'     => __( 'Es bleiben höchstens %d Sicherungen (bei Überschneidungen der Zeiträume weniger). Alles andere wird gelöscht.', 'updraftplus-cleaner' ),
+        'daily'   => __( 'Alle %s Tage eine pro Tag', 'updraftplus-cleaner' ),
+        'weekly'  => __( 'Alle %s Wochen eine pro Woche', 'updraftplus-cleaner' ),
+        'monthly' => __( 'Alle %s Monate eine pro Monat', 'updraftplus-cleaner' ),
+        'yearly'  => __( 'Darüber hinaus %s Jahre behalten (eine pro Jahr)', 'updraftplus-cleaner' ),
+        'zero'    => __( '0 (aus)', 'updraftplus-cleaner' ),
+        'none'    => __( 'Alle Stufen stehen auf 0 – es bleibt nur die neueste Sicherung.', 'updraftplus-cleaner' ),
+        'total'   => __( 'Es bleiben höchstens %d Sicherungen (bei Überschneidungen der Zeiträume weniger). Alles andere wird gelöscht.', 'updraftplus-cleaner' ),
     ];
 }
 
+/** Auswahlmöglichkeiten je Stufe (der gespeicherte Wert ist immer dabei). */
+function udpc_gfs_choices( $tier, $current = null ) {
+    $base = [
+        'daily'   => [ 0, 1, 2, 3, 5, 7, 10, 14, 21, 30 ],
+        'weekly'  => [ 0, 1, 2, 3, 4, 5, 6, 8, 12 ],
+        'monthly' => [ 0, 1, 2, 3, 6, 9, 12, 18, 24, 36 ],
+        'yearly'  => [ 0, 1, 2, 3, 4, 5, 7, 10, 15, 20, 25 ],
+    ];
+    $list = $base[ $tier ];
+    if ( null !== $current && ! in_array( (int) $current, $list, true ) ) {
+        $list[] = (int) $current;
+        sort( $list );
+    }
+    return $list;
+}
+
+/** Auswahlfeld (HTML) für eine Staffel-Stufe. */
+function udpc_gfs_select( $tier, $current ) {
+    $L   = udpc_gfs_strings();
+    $id  = 'gfs_' . $tier;
+    $out = '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $id ) . '">';
+    foreach ( udpc_gfs_choices( $tier, $current ) as $n ) {
+        $out .= '<option value="' . (int) $n . '"' . selected( (int) $current, $n, false ) . '>'
+              . esc_html( 0 === $n ? $L['zero'] : (string) $n ) . '</option>';
+    }
+    return $out . '</select>';
+}
+
 /**
- * Beschreibung der Staffel als Liste von Zeilen (für die Ersteinstellung der Seite; JavaScript spiegelt die Logik).
+ * Gesamtzahl der höchstens behaltenen Sicherungen und Beschreibungstext.
  *
- * @return array [ 'lines' => string[], 'total' => string ]
+ * @return array [ 'sum' => int, 'text' => string ]
  */
 function udpc_gfs_describe( $daily, $weekly, $monthly, $yearly ) {
-    $L     = udpc_gfs_strings();
-    $lines = [];
-    $sum   = 0;
-    foreach ( [ 'daily' => $daily, 'weekly' => $weekly, 'monthly' => $monthly, 'yearly' => $yearly ] as $tier => $n ) {
-        $n = max( 0, (int) $n );
-        if ( $n < 1 ) continue;
-        $sum  += $n;
-        $lines[] = ( 1 === $n ) ? $L[ $tier . '_1' ] : sprintf( $L[ $tier . '_n' ], $n );
-    }
-    if ( ! $lines ) {
-        return [ 'lines' => [ $L['none'] ], 'total' => '' ];
-    }
-    return [ 'lines' => $lines, 'total' => sprintf( $L['total'], $sum ) ];
+    $L   = udpc_gfs_strings();
+    $sum = max( 0, (int) $daily ) + max( 0, (int) $weekly ) + max( 0, (int) $monthly ) + max( 0, (int) $yearly );
+    return [
+        'sum'  => $sum,
+        'text' => $sum ? sprintf( $L['total'], $sum ) : $L['none'],
+    ];
 }
 
 /**
@@ -1055,11 +1075,13 @@ function udpc_handle_actions() {
 
     if ( isset( $_POST['udpc_save'] ) && check_admin_referer( 'udpc_settings' ) ) {
         $schedule = isset( $_POST['schedule'] ) ? sanitize_key( wp_unslash( $_POST['schedule'] ) ) : 'daily';
+        $old_opts = udpc_get_opts();
         $new_opts = [
             'keep_sets'     => max( 1, (int) ( $_POST['keep_sets'] ?? 1 ) ),
-            'keep_regular'  => max( 0, (int) ( $_POST['keep_regular'] ?? 0 ) ),
+            // Bei aktiver Staffel sind die beiden Felder deaktiviert (werden nicht gesendet): alten Wert behalten
+            'keep_regular'  => max( 0, (int) ( $_POST['keep_regular'] ?? $old_opts['keep_regular'] ) ),
             'min_age_days'         => min( 3650, max( 0, (int) ( $_POST['min_age_days'] ?? 0 ) ) ),
-            'min_age_regular_days' => min( 3650, max( 0, (int) ( $_POST['min_age_regular_days'] ?? 0 ) ) ),
+            'min_age_regular_days' => min( 3650, max( 0, (int) ( $_POST['min_age_regular_days'] ?? $old_opts['min_age_regular_days'] ) ) ),
             'gfs_enabled'   => ! empty( $_POST['gfs_enabled'] ),
             'gfs_daily'     => min( 365, max( 0, (int) ( $_POST['gfs_daily'] ?? 0 ) ) ),
             'gfs_weekly'    => min( 520, max( 0, (int) ( $_POST['gfs_weekly'] ?? 0 ) ) ),
@@ -1238,12 +1260,18 @@ function udpc_settings_page() {
                                 <p class="description"><?php echo udpc_kses( sprintf( __( '%1$s0%2$s = kein Mindestalter. Ein Pre-Update-Set wird nur gelöscht, wenn es nicht zu den neuesten %3$sN%4$s Sets gehört und älter als diese Anzahl Tage ist. Jüngere Sets bleiben immer erhalten.', 'updraftplus-cleaner' ), '<strong>', '</strong>', '<em>', '</em>' ) ); ?></p>
                             </td>
                         </tr>
+                        <?php
+                        $gfs_on   = ! empty( $opts['gfs_enabled'] );
+                        $gfs_str  = udpc_gfs_strings();
+                        $gfs_desc = udpc_gfs_describe( $opts['gfs_daily'], $opts['gfs_weekly'], $opts['gfs_monthly'], $opts['gfs_yearly'] );
+                        ?>
                         <tr>
                             <th><label for="keep_regular"><?php esc_html_e( 'Reguläre Sicherungen behalten', 'updraftplus-cleaner' ); ?></label></th>
                             <td>
                                 <input type="number" id="keep_regular" name="keep_regular"
-                                       value="<?php echo (int) $opts['keep_regular']; ?>"
-                                       min="0" max="99" class="small-text">
+                                       value="<?php echo (int) ( $gfs_on ? $gfs_desc['sum'] : $opts['keep_regular'] ); ?>"
+                                       data-orig="<?php echo (int) $opts['keep_regular']; ?>"
+                                       min="0" max="99" class="small-text"<?php disabled( $gfs_on ); ?>>
                                 <p class="description"><?php echo udpc_kses( sprintf( __( '%1$s0%2$s = reguläre Sicherungen nicht bereinigen (UpdraftPlus verwaltet sie selbst über die eigene Retention-Einstellung). Bei einem Wert größer als 0 werden nur die neuesten Sets behalten, ältere gelöscht.', 'updraftplus-cleaner' ), '<strong>', '</strong>' ) ); ?></p>
                             </td>
                         </tr>
@@ -1252,7 +1280,7 @@ function udpc_settings_page() {
                             <td>
                                 <input type="number" id="min_age_regular_days" name="min_age_regular_days"
                                        value="<?php echo (int) $opts['min_age_regular_days']; ?>"
-                                       min="0" max="3650" class="small-text">
+                                       min="0" max="3650" class="small-text"<?php disabled( $gfs_on ); ?>>
                                 <p class="description"><?php echo udpc_kses( sprintf( __( '%1$s0%2$s = kein Mindestalter. Gilt nur, wenn die Anzahl der zu behaltenden regulären Sicherungen größer als 0 ist: Ein reguläres Set wird dann nur gelöscht, wenn es nicht zu den neuesten Sets gehört und älter als diese Anzahl Tage ist.', 'updraftplus-cleaner' ), '<strong>', '</strong>' ) ); ?></p>
                             </td>
                         </tr>
@@ -1262,56 +1290,37 @@ function udpc_settings_page() {
                                 <input type="checkbox" id="gfs_enabled" name="gfs_enabled"
                                        <?php checked( $opts['gfs_enabled'] ); ?>>
                                 <label for="gfs_enabled"><?php esc_html_e( 'Ältere reguläre Sicherungen ausdünnen (es bleibt jeweils die neueste Sicherung)', 'updraftplus-cleaner' ); ?></label>
-                                <div style="display:grid;grid-template-columns:max-content 80px;gap:6px 14px;align-items:center;margin:10px 0 4px;">
-                                    <label for="gfs_daily"><?php esc_html_e( 'Täglich (Tage)', 'updraftplus-cleaner' ); ?></label>
-                                    <input type="number" id="gfs_daily" name="gfs_daily" value="<?php echo (int) $opts['gfs_daily']; ?>" min="0" max="365" class="small-text">
-                                    <label for="gfs_weekly"><?php esc_html_e( 'Wöchentlich (Wochen)', 'updraftplus-cleaner' ); ?></label>
-                                    <input type="number" id="gfs_weekly" name="gfs_weekly" value="<?php echo (int) $opts['gfs_weekly']; ?>" min="0" max="520" class="small-text">
-                                    <label for="gfs_monthly"><?php esc_html_e( 'Monatlich (Monate)', 'updraftplus-cleaner' ); ?></label>
-                                    <input type="number" id="gfs_monthly" name="gfs_monthly" value="<?php echo (int) $opts['gfs_monthly']; ?>" min="0" max="240" class="small-text">
-                                    <label for="gfs_yearly"><?php esc_html_e( 'Jährlich (Jahre)', 'updraftplus-cleaner' ); ?></label>
-                                    <input type="number" id="gfs_yearly" name="gfs_yearly" value="<?php echo (int) $opts['gfs_yearly']; ?>" min="0" max="100" class="small-text">
+                                <div id="udpc-gfs-rows" style="margin:10px 0 4px;line-height:2.2;<?php echo $gfs_on ? '' : 'opacity:.55;'; ?>">
+                                    <?php foreach ( [ 'daily', 'weekly', 'monthly', 'yearly' ] as $tier ) : ?>
+                                        <div><?php echo sprintf( esc_html( $gfs_str[ $tier ] ), udpc_gfs_select( $tier, $opts[ 'gfs_' . $tier ] ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?></div>
+                                    <?php endforeach; ?>
                                 </div>
-                                <?php
-                                $gfs_desc = udpc_gfs_describe( $opts['gfs_daily'], $opts['gfs_weekly'], $opts['gfs_monthly'], $opts['gfs_yearly'] );
-                                $gfs_str  = udpc_gfs_strings();
-                                ?>
-                                <div id="udpc-gfs-summary" class="description" style="margin-top:6px;<?php echo empty( $opts['gfs_enabled'] ) ? 'opacity:.55;' : ''; ?>">
-                                    <strong id="udpc-gfs-head"><?php echo esc_html( empty( $opts['gfs_enabled'] ) ? $gfs_str['head_off'] : $gfs_str['head_on'] ); ?></strong>
-                                    <ul id="udpc-gfs-list" style="list-style:disc;margin:4px 0 4px 20px;">
-                                        <?php foreach ( $gfs_desc['lines'] as $line ) echo '<li>' . esc_html( $line ) . '</li>'; ?>
-                                    </ul>
-                                    <span id="udpc-gfs-total"><?php echo esc_html( $gfs_desc['total'] ); ?></span>
-                                </div>
-                                <p class="description"><?php echo udpc_kses( sprintf( __( '%1$s0%2$s schaltet eine Stufe aus, die neueste Sicherung bleibt immer erhalten. Bei aktiver Staffel gelten „Reguläre Sicherungen behalten“ und „Reguläre: Mindestalter“ nicht.', 'updraftplus-cleaner' ), '<strong>', '</strong>' ) ); ?></p>
+                                <p class="description" id="udpc-gfs-total"><?php echo esc_html( $gfs_desc['text'] ); ?></p>
+                                <p class="description"><?php echo udpc_kses( sprintf( __( '%1$s0%2$s schaltet eine Stufe aus. Bei aktiver Staffel zeigt „Reguläre Sicherungen behalten“ die Gesamtzahl und ist, wie „Reguläre: Mindestalter“, deaktiviert.', 'updraftplus-cleaner' ), '<strong>', '</strong>' ) ); ?></p>
                                 <script>
                                 (function () {
                                     var S = <?php echo wp_json_encode( $gfs_str ); ?>;
-                                    var ids = { daily: 'gfs_daily', weekly: 'gfs_weekly', monthly: 'gfs_monthly', yearly: 'gfs_yearly' };
-                                    function val( id ) { var v = parseInt( document.getElementById( id ).value, 10 ); return isNaN( v ) || v < 0 ? 0 : v; }
+                                    var tiers = [ 'gfs_daily', 'gfs_weekly', 'gfs_monthly', 'gfs_yearly' ];
+                                    var $ = function ( id ) { return document.getElementById( id ); };
                                     function render() {
-                                        var list = document.getElementById( 'udpc-gfs-list' ), sum = 0, n, k, li;
-                                        list.textContent = '';
-                                        for ( k in ids ) {
-                                            n = val( ids[ k ] );
-                                            if ( n < 1 ) continue;
-                                            sum += n;
-                                            li = document.createElement( 'li' );
-                                            li.textContent = ( 1 === n ) ? S[ k + '_1' ] : S[ k + '_n' ].replace( '%d', n );
-                                            list.appendChild( li );
+                                        var sum = 0, i, v, on = $( 'gfs_enabled' ).checked;
+                                        for ( i = 0; i < tiers.length; i++ ) {
+                                            v = parseInt( $( tiers[ i ] ).value, 10 );
+                                            sum += ( isNaN( v ) || v < 0 ) ? 0 : v;
                                         }
-                                        if ( ! sum ) {
-                                            li = document.createElement( 'li' );
-                                            li.textContent = S.none;
-                                            list.appendChild( li );
+                                        $( 'udpc-gfs-total' ).textContent = sum ? S.total.replace( '%d', sum ) : S.none;
+                                        $( 'udpc-gfs-rows' ).style.opacity = on ? '' : '.55';
+                                        var keep = $( 'keep_regular' ), age = $( 'min_age_regular_days' );
+                                        if ( on ) {
+                                            keep.value = sum;
+                                        } else {
+                                            keep.value = keep.getAttribute( 'data-orig' );
                                         }
-                                        document.getElementById( 'udpc-gfs-total' ).textContent = sum ? S.total.replace( '%d', sum ) : '';
-                                        var on = document.getElementById( 'gfs_enabled' ).checked;
-                                        document.getElementById( 'udpc-gfs-head' ).textContent = on ? S.head_on : S.head_off;
-                                        document.getElementById( 'udpc-gfs-summary' ).style.opacity = on ? '' : '.55';
+                                        keep.disabled = on;
+                                        age.disabled = on;
                                     }
-                                    for ( var k in ids ) document.getElementById( ids[ k ] ).addEventListener( 'input', render );
-                                    document.getElementById( 'gfs_enabled' ).addEventListener( 'change', render );
+                                    for ( var i = 0; i < tiers.length; i++ ) $( tiers[ i ] ).addEventListener( 'change', render );
+                                    $( 'gfs_enabled' ).addEventListener( 'change', render );
                                     render();
                                 })();
                                 </script>

@@ -4,7 +4,7 @@ Tags: updraftplus, sikkerhedskopi, oprydning, vedligeholdelse
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.9.1
+Stable tag: 2.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Uafhængigt plugin – ikke tilknyttet eller godkendt af UpdraftPlus eller Team 
 Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdateringsserver er nødvendig.
 
 == Changelog ==
+
+= 2.10.0 =
+* Mere overskuelig trinvis opbevaring: linjer som "I 7 dage: én pr. dag" med valgfelter; når den trinvise opbevaring er aktiv, viser "Behold almindelige sikkerhedskopier" det samlede antal og er deaktiveret (ligesom mindstealderen)
 
 = 2.9.1 =
 * Trinvis opbevaring: Oplysningen "den nyeste sikkerhedskopi beholdes hver gang" står nu én gang i indledningsteksten, og linjerne i valget er kortere
@@ -84,6 +87,9 @@ Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdatering
 Den detaljerede historik for tidligere versioner findes i plugin-koden (konstanten UDPC_CHANGELOG) og i [GitHub-commit-historikken](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.10.0 =
+Mere overskuelige indstillinger til trinvis opbevaring med valgfelter.
 
 = 2.9.1 =
 Mere forståelig beskrivelse af den trinvise opbevaring.
