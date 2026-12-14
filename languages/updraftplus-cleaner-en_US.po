@@ -732,6 +732,14 @@ msgstr "Tiered retention: the selection fields now show “off” instead of “
 msgid "aus"
 msgstr "off"
 
+#: updraftplus-cleaner.php:229
+msgid ""
+"Der Update-Checker wird nur noch im Backend, bei Cron und in WP-CLI "
+"geladen; im Frontend spart das rund 20 PHP-Dateien pro Aufruf"
+msgstr ""
+"The update checker is now only loaded in the backend, on cron and in "
+"WP-CLI; in the frontend this saves around 20 PHP files per request"
+
 #: updraftplus-cleaner.php:218
 msgid ""
 "Einstellungsseite: Das Formular hat jetzt mehr Platz, die Zeilen der "

@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus – Anleitung und Entwicklerhinweise
 
-**Version:** 2.13.4
+**Version:** 2.13.5
 
 Schema `major.minor.patch`; die Versionsnummer steht im Plugin-Header, `UDPC_VERSION` wird daraus gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
 
@@ -116,7 +116,7 @@ Unterstützt: Google Drive, Dropbox, Amazon S3, S3-kompatibel, FTP, SFTP, OneDri
 - `uninstall.php` – entfernt Einstellungen und Cron beim Löschen (UpdraftPlus-Daten bleiben unberührt)
 - `languages/` – `.pot`, `.po`, `.mo` für en_US, en_GB, da_DK, it_IT, fr_FR
 - `readme.txt`, `readme-{locale}.txt` – Quelle für das „Details anzeigen"-Popup (lokalisiert)
-- `vendor/plugin-update-checker/` – Updates über GitHub
+- `vendor/plugin-update-checker/` – Updates über GitHub (wird nur im Backend, bei Cron und in WP-CLI geladen, siehe `udpc_init_updater()`; im Frontend entfallen so rund 20 PHP-Dateien pro Aufruf)
 - `bump-version.sh` – Version setzen, optional committen, pushen, Release erstellen
 - `.gitignore`, `.gitattributes` – `export-ignore` hält Doku, Skript und `.po`/`.pot` aus dem Release-ZIP
 
@@ -172,6 +172,7 @@ In UpdraftPlus kann ein Set als „nur manuell löschen“ gesperrt werden (Feld
 
 | Version | Wichtigste Änderung |
 |---------|---------------------|
+| 2.13.5 | Update-Checker wird nur noch im Backend, bei Cron und in WP-CLI geladen (im Frontend rund 20 PHP-Dateien weniger pro Aufruf) |
 | 2.13.4 | Layout: Formular breiter (Spalten 3:2), Staffel-Zeilen brechen nicht um, unter 1100 px stehen Formular und Übersicht untereinander |
 | 2.13.3 | Staffel: Auswahlfelder zeigen „aus“ statt „0“ |
 | 2.13.2 | Staffel: schmalere Auswahlfelder, bei 0 steht nur „0“ |

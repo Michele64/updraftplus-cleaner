@@ -766,6 +766,15 @@ msgstr ""
 msgid "aus"
 msgstr "arrêt"
 
+#: updraftplus-cleaner.php:229
+msgid ""
+"Der Update-Checker wird nur noch im Backend, bei Cron und in WP-CLI "
+"geladen; im Frontend spart das rund 20 PHP-Dateien pro Aufruf"
+msgstr ""
+"Le vérificateur de mises à jour n'est plus chargé que dans le backend,"
+" via cron et dans WP-CLI ; dans le frontend, cela économise environ 20"
+" fichiers PHP par requête"
+
 #: updraftplus-cleaner.php:218
 msgid ""
 "Einstellungsseite: Das Formular hat jetzt mehr Platz, die Zeilen der "

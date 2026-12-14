@@ -740,6 +740,14 @@ msgstr "Trinvis opbevaring: Valgfelterne viser nu “fra” i stedet for “0”
 msgid "aus"
 msgstr "fra"
 
+#: updraftplus-cleaner.php:229
+msgid ""
+"Der Update-Checker wird nur noch im Backend, bei Cron und in WP-CLI "
+"geladen; im Frontend spart das rund 20 PHP-Dateien pro Aufruf"
+msgstr ""
+"Opdateringskontrollen indlæses nu kun i backend, ved cron og i WP-CLI;"
+" i frontend sparer det omkring 20 PHP-filer pr. forespørgsel"
+
 #: updraftplus-cleaner.php:218
 msgid ""
 "Einstellungsseite: Das Formular hat jetzt mehr Platz, die Zeilen der "

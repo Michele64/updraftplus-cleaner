@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Cleaner for UpdraftPlus
  * Description:       Löscht automatisch veraltete UpdraftPlus-Sicherungen lokal UND auf Remote-Speichern (Google Drive, S3, Dropbox, …). Unabhängiges Plugin, nicht mit UpdraftPlus verbunden.
- * Version:           2.13.4
+ * Version:           2.13.5
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -14,8 +14,16 @@
 
 defined( 'ABSPATH' ) || exit;
 
-// Automatische Updates über das öffentliche GitHub-Repo.
-if ( file_exists( __DIR__ . '/vendor/plugin-update-checker/plugin-update-checker.php' ) ) {
+/**
+ * Automatic updates via the public GitHub repo.
+ *
+ * Only called in the backend, on cron and in WP-CLI (see below): updates are only
+ * checked and installed there, so the frontend does not load the ~20 updater files.
+ */
+function udpc_init_updater() {
+    if ( ! file_exists( __DIR__ . '/vendor/plugin-update-checker/plugin-update-checker.php' ) ) {
+        return;
+    }
     require_once __DIR__ . '/vendor/plugin-update-checker/plugin-update-checker.php';
 
     $udpc_update_checker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
@@ -54,6 +62,10 @@ if ( file_exists( __DIR__ . '/vendor/plugin-update-checker/plugin-update-checker
             return $info;
         }
     );
+}
+
+if ( is_admin() || wp_doing_cron() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+    udpc_init_updater();
 }
 
 // Die Versionsnummer steht nur im Plugin-Header (eine Stelle, von bump-version.sh gepflegt).
@@ -214,6 +226,9 @@ add_action( 'init', function () {
  */
 function udpc_get_changelog() {
     $current = [
+        '2.13.5' => [ 'date' => '2026-12-14', 'changes' => [
+            __( 'Der Update-Checker wird nur noch im Backend, bei Cron und in WP-CLI geladen; im Frontend spart das rund 20 PHP-Dateien pro Aufruf', 'updraftplus-cleaner' ),
+        ]],
         '2.13.4' => [ 'date' => '2026-12-12', 'changes' => [
             __( 'Einstellungsseite: Das Formular hat jetzt mehr Platz, die Zeilen der Staffel-Aufbewahrung brechen nicht mehr um; auf schmalen Bildschirmen stehen Formular und Übersicht untereinander', 'updraftplus-cleaner' ),
         ]],

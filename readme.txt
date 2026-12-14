@@ -4,7 +4,7 @@ Tags: updraftplus, backup, bereinigung, wartung
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.4
+Stable tag: 2.13.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und n
 Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlicher Update-Server nötig.
 
 == Changelog ==
+
+= 2.13.5 =
+* Der Update-Checker wird nur noch im Backend, bei Cron und in WP-CLI geladen; im Frontend spart das rund 20 PHP-Dateien pro Aufruf
 
 = 2.13.4 =
 * Einstellungsseite: Das Formular hat jetzt mehr Platz, die Zeilen der Staffel-Aufbewahrung brechen nicht mehr um; auf schmalen Bildschirmen stehen Formular und Übersicht untereinander
@@ -111,6 +114,9 @@ Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlich
 Der ausführliche Verlauf früherer Versionen steht im Plugin-Code (Konstante UDPC_CHANGELOG) und im [GitHub-Commit-Verlauf](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.5 =
+Lädt den Update-Checker nur noch im Backend, bei Cron und in WP-CLI; im Frontend weniger PHP-Dateien pro Aufruf.
 
 = 2.13.4 =
 Übersichtlicheres Layout der Einstellungsseite.

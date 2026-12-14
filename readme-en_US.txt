@@ -4,7 +4,7 @@ Tags: updraftplus, backup, cleanup, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.4
+Stable tag: 2.13.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Independent plugin – not affiliated with or endorsed by UpdraftPlus or Team Up
 Updates are fetched automatically from the GitHub repository, no separate update server needed.
 
 == Changelog ==
+
+= 2.13.5 =
+* The update checker is now only loaded in the backend, on cron and in WP-CLI; in the frontend this saves around 20 PHP files per request
 
 = 2.13.4 =
 * Settings page: the form now has more room, the rows of the tiered retention no longer wrap; on narrow screens the form and the overview are stacked
@@ -111,6 +114,9 @@ Updates are fetched automatically from the GitHub repository, no separate update
 The detailed history of earlier versions is in the plugin code (constant UDPC_CHANGELOG) and the [GitHub commit history](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.5 =
+Loads the update checker only in the backend, on cron and in WP-CLI; fewer PHP files per frontend request.
 
 = 2.13.4 =
 Clearer settings page layout.

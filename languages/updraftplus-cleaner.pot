@@ -649,6 +649,12 @@ msgstr ""
 msgid "aus"
 msgstr ""
 
+#: updraftplus-cleaner.php:229
+msgid ""
+"Der Update-Checker wird nur noch im Backend, bei Cron und in WP-CLI "
+"geladen; im Frontend spart das rund 20 PHP-Dateien pro Aufruf"
+msgstr ""
+
 #: updraftplus-cleaner.php:218
 msgid ""
 "Einstellungsseite: Das Formular hat jetzt mehr Platz, die Zeilen der "

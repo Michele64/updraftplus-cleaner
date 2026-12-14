@@ -4,7 +4,7 @@ Tags: updraftplus, sikkerhedskopi, oprydning, vedligeholdelse
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.4
+Stable tag: 2.13.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Uafhængigt plugin – ikke tilknyttet eller godkendt af UpdraftPlus eller Team 
 Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdateringsserver er nødvendig.
 
 == Changelog ==
+
+= 2.13.5 =
+* Opdateringskontrollen indlæses nu kun i backend, ved cron og i WP-CLI; i frontend sparer det omkring 20 PHP-filer pr. forespørgsel
 
 = 2.13.4 =
 * Indstillingssiden: Formularen har nu mere plads, linjerne i den trinvise opbevaring brydes ikke længere; på smalle skærme står formular og oversigt under hinanden
@@ -111,6 +114,9 @@ Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdatering
 Den detaljerede historik for tidligere versioner findes i plugin-koden (konstanten UDPC_CHANGELOG) og i [GitHub-commit-historikken](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
+
+= 2.13.5 =
+Indlæser opdateringskontrollen kun i backend, ved cron og i WP-CLI; færre PHP-filer pr. frontend-forespørgsel.
 
 = 2.13.4 =
 Mere overskueligt layout på indstillingssiden.
