@@ -1,6 +1,6 @@
 <?php
 /**
- * Räumt beim Löschen des Plugins alle eigenen Daten auf.
+ * Removes all own data when the plugin is deleted.
  * Die Daten von UpdraftPlus selbst (updraft_*) bleiben unangetastet.
  */
 

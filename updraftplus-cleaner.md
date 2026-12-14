@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus – Anleitung und Entwicklerhinweise
 
-**Version:** 2.13.5
+**Version:** 2.13.6
 
 Schema `major.minor.patch`; die Versionsnummer steht im Plugin-Header, `UDPC_VERSION` wird daraus gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
 
@@ -114,10 +114,10 @@ Unterstützt: Google Drive, Dropbox, Amazon S3, S3-kompatibel, FTP, SFTP, OneDri
 
 - `updraftplus-cleaner.php` – gesamte Plugin-Logik (Funktionen mit Präfix `udpc_`)
 - `uninstall.php` – entfernt Einstellungen und Cron beim Löschen (UpdraftPlus-Daten bleiben unberührt)
-- `languages/` – `.pot`, `.po`, `.mo` für en_US, en_GB, da_DK, it_IT, fr_FR
+- `languages/` – `.pot`, `.po`, `.mo` für de_DE, da_DK, it_IT, fr_FR (Quellsprache der Texte ist Englisch)
 - `readme.txt`, `readme-{locale}.txt` – Quelle für das „Details anzeigen"-Popup (lokalisiert)
-- `vendor/plugin-update-checker/` – Updates über GitHub (wird nur im Backend, bei Cron und in WP-CLI geladen, siehe `udpc_init_updater()`; im Frontend entfallen so rund 20 PHP-Dateien pro Aufruf)
-- `bump-version.sh` – Version setzen, optional committen, pushen, Release erstellen
+- `lib/plugin-update-checker/` – Plugin Update Checker 6.x, Updates über GitHub-Releases (wird nur im Backend, bei Cron und in WP-CLI geladen, siehe `udpc_init_updater()`, Init-Priorität 20; Popup „Details ansehen“ zeigt die lokalisierte `readme-{locale}.txt` über `udpc_localize_plugin_info()`; im Frontend entfallen so rund 20 PHP-Dateien pro Aufruf)
+- `release.sh` – liest die Version (ändert keine Dateien), prüft sie in Header, `README.md`, dieser Datei und allen readmes, committet, taggt, pusht und erstellt das GitHub-Release mit ZIP-Asset
 - `.gitignore`, `.gitattributes` – `export-ignore` hält Doku, Skript und `.po`/`.pot` aus dem Release-ZIP
 
 ### Neue Version veröffentlichen
@@ -125,8 +125,8 @@ Unterstützt: Google Drive, Dropbox, Amazon S3, S3-kompatibel, FTP, SFTP, OneDri
 1. Änderung machen und auf einer Testseite prüfen
 2. Changelog-Eintrag `= x.y.z =` in `readme.txt` und allen `readme-{locale}.txt` ergänzen, Upgrade Notice falls nötig
 3. Neue Version oben in `udpc_get_changelog()` eintragen (übersetzbar mit `__()`); ältere Einträge bleiben in `UDPC_CHANGELOG`
-4. Neue oder geänderte Texte in `.pot`, `.po` und `.mo` (en, da, it, fr) nachziehen
-5. `./bump-version.sh x.y.z --yes --release` – setzt die Version (Header, readmes), committet, pusht und erstellt das GitHub-Release `vx.y.z` mit dem Changelog-Text (setzt `gh auth login` voraus)
+4. Neue oder geänderte Texte in `.pot`, `.po` und `.mo` (de, da, it, fr) nachziehen; Quelltexte sind Englisch
+5. Version von Hand überall eintragen (Header, `**Version:**` in `README.md` und dieser Datei, `Stable tag` in allen readmes), dann `./release.sh` – committet, pusht und erstellt das GitHub-Release `vx.y.z` (setzt `gh auth login` voraus)
 
 ### Hinweise
 
@@ -172,6 +172,7 @@ In UpdraftPlus kann ein Set als „nur manuell löschen“ gesperrt werden (Feld
 
 | Version | Wichtigste Änderung |
 |---------|---------------------|
+| 2.13.6 | Quellsprache jetzt Englisch (de/da/it/fr als Übersetzungen), Update-Checker 6.x in `lib/`, lokalisiertes „Details ansehen“-Popup mit Sprach-Fallback, Plugin URI auf GitHub, `bump-version.sh` durch `release.sh` ersetzt |
 | 2.13.5 | Update-Checker wird nur noch im Backend, bei Cron und in WP-CLI geladen (im Frontend rund 20 PHP-Dateien weniger pro Aufruf) |
 | 2.13.4 | Layout: Formular breiter (Spalten 3:2), Staffel-Zeilen brechen nicht um, unter 1100 px stehen Formular und Übersicht untereinander |
 | 2.13.3 | Staffel: Auswahlfelder zeigen „aus“ statt „0“ |

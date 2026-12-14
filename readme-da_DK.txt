@@ -4,7 +4,7 @@ Tags: updraftplus, sikkerhedskopi, oprydning, vedligeholdelse
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.5
+Stable tag: 2.13.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Uafhængigt plugin – ikke tilknyttet eller godkendt af UpdraftPlus eller Team 
 Opdateringer hentes automatisk fra GitHub-repositoriet, ingen separat opdateringsserver er nødvendig.
 
 == Changelog ==
+
+= 2.13.6 =
+* Engelsk er nu kildesproget (tysk, dansk, italiensk og fransk som oversættelser); opdateringskontrollen er opgraderet til 6.x, og „Se detaljer“-popup'en falder nu også tilbage til samme sprog (fx viser de_AT den tyske tekst).
 
 = 2.13.5 =
 * Opdateringskontrollen indlæses nu kun i backend, ved cron og i WP-CLI; i frontend sparer det omkring 20 PHP-filer pr. forespørgsel

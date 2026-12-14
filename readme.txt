@@ -1,170 +1,173 @@
 === Cleaner for UpdraftPlus ===
 Contributors: michelechesi
-Tags: updraftplus, backup, bereinigung, wartung
+Tags: updraftplus, backup, cleanup, maintenance
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.5
+Stable tag: 2.13.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Löscht automatisch veraltete UpdraftPlus-Sicherungen lokal UND auf Remote-Speichern (Google Drive, S3, Dropbox, …).
+Automatically deletes outdated UpdraftPlus backups locally AND on remote storage (Google Drive, S3, Dropbox, …).
 
 == Description ==
 
-UpdraftPlus löscht automatische Zwischensicherungen („Automatische Sicherung vor Update") nicht selbst. Diese belegen mit der Zeit die Retention-Plätze und verdrängen reguläre Sicherungen. Cleaner for UpdraftPlus bereinigt:
+UpdraftPlus does not delete its automatic intermediate backups ("Automatic backup before update") by itself. Over time they use up the retention slots and push out regular backups. Cleaner for UpdraftPlus cleans up:
 
-* **Pre-Update-Sicherungen** – alle außer den neuesten N
-* **Reguläre Sicherungen** – optional, alle außer den neuesten N
-* **Mindestalter** – optional: Sets werden nur gelöscht, wenn sie zusätzlich älter als X Tage sind
-* **Staffel-Aufbewahrung** – optional für reguläre Sicherungen: je Tag, Woche, Monat und Jahr bleibt die neueste erhalten, Anzahl je Stufe einstellbar
-* **Lokal und remote** (Google Drive, Dropbox, S3, FTP, OneDrive, …)
+* **Pre-update backups** – all except the newest N
+* **Regular backups** – optional, all except the newest N
+* **Minimum age** – optional: sets are only deleted if they are also older than X days
+* **Tiered retention** – optional for regular backups: the newest backup of each day, week, month and year is kept, number per tier adjustable
+* **Locally and remotely** (Google Drive, Dropbox, S3, FTP, OneDrive, …)
 
-Mit Simulationsmodus zum gefahrlosen Ausprobieren. Aus Sicherheitsgründen tut das Plugin erst etwas, nachdem die Einstellungen einmal gespeichert wurden. Die Einstellungen finden sich unter **Einstellungen → Cleaner for UpdraftPlus**.
+Includes a simulation mode for safe testing. For safety, the plugin does nothing until the settings have been saved once. You will find the settings under **Settings → Cleaner for UpdraftPlus**.
 
-Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und nicht von ihnen unterstützt. „UpdraftPlus" ist eine Marke der jeweiligen Inhaber.
+Independent plugin – not affiliated with or endorsed by UpdraftPlus or Team Updraft. "UpdraftPlus" is a trademark of its respective owners.
 
 == Installation ==
 
-1. Die aktuelle ZIP-Datei aus dem [GitHub-Repository](https://github.com/Michele64/updraftplus-cleaner/releases) herunterladen
-2. Unter **Plugins → Installieren → Plugin hochladen** hochladen, oder in `wp-content/plugins/` entpacken
-3. Plugin aktivieren – es leitet zur Einstellungsseite weiter
-4. Einstellungen prüfen und einmal **Speichern**; erst dann ist die automatische Bereinigung aktiv
+1. Download the current ZIP file from the [GitHub repository](https://github.com/Michele64/updraftplus-cleaner/releases)
+2. Upload it under **Plugins → Add New → Upload Plugin**, or extract it into `wp-content/plugins/`
+3. Activate the plugin – it redirects to the settings page
+4. Review the settings and click **Save** once; only then is automatic cleanup active
 
-Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlicher Update-Server nötig.
+Updates are fetched automatically from the GitHub repository, no separate update server needed.
 
 == Changelog ==
 
+= 2.13.6 =
+* English is now the source language (German, Danish, Italian and French as translations); the update checker is upgraded to 6.x and the “View details” popup now also falls back to the same language (e.g. de_AT shows the German text).
+
 = 2.13.5 =
-* Der Update-Checker wird nur noch im Backend, bei Cron und in WP-CLI geladen; im Frontend spart das rund 20 PHP-Dateien pro Aufruf
+* The update checker is now only loaded in the backend, on cron and in WP-CLI; in the frontend this saves around 20 PHP files per request
 
 = 2.13.4 =
-* Einstellungsseite: Das Formular hat jetzt mehr Platz, die Zeilen der Staffel-Aufbewahrung brechen nicht mehr um; auf schmalen Bildschirmen stehen Formular und Übersicht untereinander
+* Settings page: the form now has more room, the rows of the tiered retention no longer wrap; on narrow screens the form and the overview are stacked
 
 = 2.13.3 =
-* Staffel-Aufbewahrung: In den Auswahlfeldern steht statt „0" jetzt „aus"
+* Tiered retention: the selection fields now show "off" instead of "0"
 
 = 2.13.2 =
-* Staffel-Aufbewahrung: Die Auswahlfelder sind schmaler und zeigen bei 0 nur noch „0"
+* Tiered retention: the selection fields are narrower and show just "0" for zero
 
 = 2.13.1 =
-* Fix: Bei der Stundenstufe der Staffel zeigt der Text jetzt die Gesamtzahl und passt sich beim Ändern der Stunden an
+* Fix: with the hours tier of the tiered retention the text now shows the total and updates when the hours are changed
 
 = 2.13.0 =
-* Fix: In UpdraftPlus gesperrte Sicherungen („nur manuell löschen") werden nie gelöscht und zählen nicht zu den Mengen der Aufbewahrungsregeln
+* Fix: backups locked in UpdraftPlus ("only delete manually") are never deleted and do not count towards the retention rules
 
 = 2.12.1 =
-* Staffel-Aufbewahrung: Die Gesamtzahl berücksichtigt den eingestellten UpdraftPlus-Sicherungsabstand (z. B. alle 4 Stunden) statt stündlicher Sicherungen
+* Tiered retention: the total takes the configured UpdraftPlus backup interval (e.g. every 4 hours) into account instead of assuming hourly backups
 
 = 2.12.0 =
-* Neu: Staffel-Aufbewahrung mit Stufe „Innerhalb von N Stunden alle behalten" – z. B. bei stündlichen Sicherungen alle der letzten 24 Stunden und danach je Tag die neueste
+* New: tiered retention tier "Within N hours keep all" – e.g. with hourly backups keep all of the last 24 hours and the newest per day after that
 
 = 2.11.0 =
-* Neu: Warnhinweis bei der Staffel-Aufbewahrung, wenn UpdraftPlus selbst weniger Sicherungen behält, als die Staffel benötigt
+* New: warning in the tiered retention settings when UpdraftPlus itself keeps fewer backups than the tiers need
 
 = 2.10.0 =
-* Staffel-Aufbewahrung übersichtlicher: Zeilen „Alle 7 Tage eine pro Tag" usw. mit Auswahlfeldern; „Reguläre Sicherungen behalten" zeigt bei aktiver Staffel die Gesamtzahl und ist (wie das Mindestalter) deaktiviert
+* Clearer tiered retention: rows such as "For 7 days: one per day" with selection fields; while the tiered retention is active, "Keep regular backups" shows the total number and is disabled (like the minimum age)
 
 = 2.9.1 =
-* Staffel-Aufbewahrung: Der Hinweis „es bleibt jeweils die neueste Sicherung" steht jetzt einmal im Einleitungstext, die Zeilen der Auswahl sind kürzer
+* Tiered retention: the note "the newest backup is kept each time" now appears once in the introductory text, and the lines of the selection are shorter
 
 = 2.9.0 =
-* Die Beschreibung der Staffel-Aufbewahrung zeigt die aktuelle Auswahl und passt sich beim Ändern der Zahlen sofort an
+* The description of the tiered retention shows the current selection and updates immediately when the numbers are changed
 
 = 2.8.1 =
-* Fix: Die Eingabefelder der Staffel-Aufbewahrung stehen jetzt übersichtlich untereinander
+* Fix: the input fields of the tiered retention are now neatly arranged one below the other
 
 = 2.8.0 =
-* Neu: Staffel-Aufbewahrung für reguläre Sicherungen – je Tag, Woche, Monat und Jahr bleibt die neueste Sicherung erhalten, die Anzahl je Stufe ist einstellbar (Standard: aus)
-* Die Übersicht zeigt, aus welchem Grund eine Sicherung behalten wird (neueste des Tages, der Woche, des Monats oder des Jahres)
+* New: tiered retention for regular backups – the newest backup of each day, week, month and year is kept, the number per tier is adjustable (default: off)
+* The overview shows why a backup is kept (newest of the day, week, month or year)
 
 = 2.7.1 =
-* Fix: Bei geöffneter Einstellungsseite wurde im Admin-Menü der falsche Punkt (UpdraftPlus) hervorgehoben – die Seiten-Adresse lautet jetzt options-general.php?page=udpc-cleaner, die alte Adresse leitet weiter
+* Fix: with the settings page open, the wrong admin menu item (UpdraftPlus) was highlighted – the page address is now options-general.php?page=udpc-cleaner, the old address redirects
 
 = 2.7.0 =
-* Neu: Retention-Regel „Mindestalter" – ein Set wird nur gelöscht, wenn es nicht zu den neuesten N gehört und älter als X Tage ist (getrennt für Pre-Update- und reguläre Sicherungen, Standard 0 = aus)
-* Die Übersicht zeigt, ob ein Set wegen der Anzahl oder wegen des Mindestalters behalten wird
+* New: "Minimum age" retention rule – a set is only deleted if it is not among the newest N and is older than X days (separate for pre-update and regular backups, default 0 = off)
+* The overview shows whether a set is kept because of the count or because of the minimum age
 
 = 2.6.1 =
-* Umbenannt in „Cleaner for UpdraftPlus"; Hinweis, dass das Plugin unabhängig und nicht mit UpdraftPlus verbunden ist
+* Renamed to "Cleaner for UpdraftPlus"; added a note that the plugin is independent and not affiliated with UpdraftPlus
 
 = 2.6.0 =
-* Neu: Automatische Updates über das GitHub-Repository
-* Neu: Oberfläche vollständig übersetzbar, Übersetzungen für Englisch, Dänisch, Italienisch und Französisch
-* Fix: Das Feld „Reguläre Sicherungen behalten" fehlte im Formular – der Wert wurde bei jedem Speichern auf 0 zurückgesetzt
-* Fix: Zeitangaben werden in der Zeitzone der Website angezeigt
-* Sicherheit: „Doppelte Cron-Einträge bereinigen" ist jetzt durch ein Nonce geschützt
-* Beim Löschen des Plugins werden alle gespeicherten Daten entfernt
+* New: automatic updates via the GitHub repository
+* New: fully translatable interface, with translations for English, Danish, Italian and French
+* Fix: the "Keep regular backups" field was missing from the form – the value was reset to 0 on every save
+* Fix: times are now shown in the site's time zone
+* Security: "Clean up duplicate cron entries" is now protected by a nonce
+* All stored data is removed when the plugin is deleted
 
 = 2.5.1 =
-* Übersicht zeigt alle Sicherungen in einer Tabelle; für jeden Typ wird angezeigt, ob behalten oder gelöscht wird
+* Overview shows all backups in one table; for each type it shows whether it is kept or deleted
 
 = 2.5.0 =
-* Reguläre Sicherungen können optional bereinigt werden (Standard: aus)
+* Regular backups can optionally be cleaned up (default: off)
 
 = 2.4.0 =
-* Standardwert für Pre-Update-Sets auf 1 geändert; Weiterleitung nach der Aktivierung; die Bereinigung läuft erst nach dem ersten Speichern der Einstellungen
+* Default for pre-update sets changed to 1; redirect after activation; cleanup only runs after the settings have been saved once
 
 = 2.0.0 =
-* Remote-Löschung über die UpdraftPlus-API; es werden nur Pre-Update-Sicherungen bereinigt; zahlreiche Korrekturen an Cron und Dateisuche (2.1–2.3)
+* Remote deletion via the UpdraftPlus API; only pre-update backups are cleaned up; numerous fixes to cron and file lookup (2.1–2.3)
 
 = 1.0.0 =
-* Erste Version: lokale Bereinigung, WP-Cron, Simulationsmodus, Log
+* First version: local cleanup, WP-Cron, simulation mode, log
 
-Der ausführliche Verlauf früherer Versionen steht im Plugin-Code (Konstante UDPC_CHANGELOG) und im [GitHub-Commit-Verlauf](https://github.com/Michele64/updraftplus-cleaner/commits/main).
+The detailed history of earlier versions is in the plugin code (constant UDPC_CHANGELOG) and the [GitHub commit history](https://github.com/Michele64/updraftplus-cleaner/commits/main).
 
 == Upgrade Notice ==
 
 = 2.13.5 =
-Lädt den Update-Checker nur noch im Backend, bei Cron und in WP-CLI; im Frontend weniger PHP-Dateien pro Aufruf.
+Loads the update checker only in the backend, on cron and in WP-CLI; fewer PHP files per frontend request.
 
 = 2.13.4 =
-Übersichtlicheres Layout der Einstellungsseite.
+Clearer settings page layout.
 
 = 2.13.3 =
-Auswahlfelder der Staffel zeigen „aus" statt „0".
+Tiered retention fields show "off" instead of "0".
 
 = 2.13.2 =
-Schmalere Auswahlfelder in der Staffel-Aufbewahrung.
+Narrower selection fields in the tiered retention.
 
 = 2.13.1 =
-Die Gesamtzahl der Staffel reagiert jetzt auch auf die Stundenstufe.
+The tiered retention total now also reacts to the hours tier.
 
 = 2.13.0 =
-Gesperrte UpdraftPlus-Sicherungen werden jetzt zuverlässig nicht gelöscht.
+Locked UpdraftPlus backups are now reliably protected from deletion.
 
 = 2.12.1 =
-Genauere Gesamtzahl bei der Stundenstufe der Staffel.
+More accurate total for the hours tier.
 
 = 2.12.0 =
-Neue Stufe „Stunden alle behalten" in der Staffel-Aufbewahrung (Standard: aus).
+New "keep all within N hours" tier in the tiered retention (default: off).
 
 = 2.11.0 =
-Neuer Warnhinweis, wenn die UpdraftPlus-Retention die Staffel-Aufbewahrung ausbremst.
+New warning when the UpdraftPlus retention setting would defeat the tiered retention.
 
 = 2.10.0 =
-Übersichtlichere Einstellung der Staffel-Aufbewahrung mit Auswahlfeldern.
+Clearer tiered retention settings with selection fields.
 
 = 2.9.1 =
-Verständlichere Beschreibung der Staffel-Aufbewahrung.
+Clearer description of the tiered retention.
 
 = 2.9.0 =
-Die Beschreibung der Staffel-Aufbewahrung passt sich sofort den eingestellten Zahlen an.
+The tiered retention description now updates instantly to match your numbers.
 
 = 2.8.1 =
-Übersichtlichere Eingabefelder bei der Staffel-Aufbewahrung.
+Clearer layout of the tiered retention fields.
 
 = 2.8.0 =
-Neue optionale Staffel-Aufbewahrung für reguläre Sicherungen. Standardmäßig ausgeschaltet – bestehende Einstellungen ändern sich nicht.
+New optional tiered retention for regular backups. Off by default – existing settings do not change.
 
 = 2.7.1 =
-Behebt die falsche Menü-Hervorhebung. Die Adresse der Einstellungsseite hat sich geändert, die alte Adresse leitet weiter.
+Fixes the wrong menu highlighting. The settings page address has changed; the old address redirects.
 
 = 2.7.0 =
-Neue optionale Retention-Regel „Mindestalter". Mit den Standardwerten (0) ändert sich nichts am bisherigen Verhalten.
+New optional retention rule "Minimum age". With the default values (0), nothing changes in the existing behavior.
 
 = 2.6.1 =
-Nur Namensänderung und Hinweis, keine Funktionsänderung.
+Name change and notice only, no functional change.
 
 = 2.6.0 =
-Ab dieser Version kommen Updates automatisch über GitHub; Version 2.5.x muss einmal von Hand aktualisiert werden (ZIP hochladen). Behebt außerdem, dass „Reguläre Sicherungen behalten" bei jedem Speichern auf 0 zurückgesetzt wurde. Kein weiterer Handlungsbedarf.
+From this version on, updates arrive automatically via GitHub; version 2.5.x has to be updated manually once (upload the ZIP). Also fixes "Keep regular backups" being reset to 0 on every save. No further action needed.

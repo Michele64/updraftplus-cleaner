@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus
 
-**Version:** 2.13.5
+**Version:** 2.13.6
 
 A WordPress plugin that automatically deletes outdated UpdraftPlus backups — locally **and** on remote storage (Google Drive, Dropbox, S3, FTP, OneDrive, …).
 
@@ -51,11 +51,11 @@ define( 'UDPC_GITHUB_TOKEN', 'github_pat_...' );
 
 ## Versioning
 
-[Semantic Versioning](https://semver.org/) (`major.minor.patch`). The version in the plugin header must match the Git release tag (header `2.6.0` → tag `v2.6.0`). Use `./bump-version.sh <x.y.z>` to set it everywhere. More in [updraftplus-cleaner.md](updraftplus-cleaner.md).
+[Semantic Versioning](https://semver.org/) (`major.minor.patch`). The version in the plugin header must match the Git release tag (header `2.6.0` → tag `v2.6.0`). Set it by hand everywhere; `./release.sh` only reads it, checks consistency and publishes. More in [updraftplus-cleaner.md](updraftplus-cleaner.md).
 
 ## License
 
-GPL-2.0-or-later — the bundled Plugin Update Checker library has its own license, see [vendor/plugin-update-checker/license.txt](vendor/plugin-update-checker/license.txt).
+GPL-2.0-or-later — the bundled Plugin Update Checker library has its own license, see [lib/plugin-update-checker/license.txt](lib/plugin-update-checker/license.txt).
 
 ## Author
 
