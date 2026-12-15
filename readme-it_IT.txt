@@ -4,7 +4,7 @@ Tags: updraftplus, backup, pulizia, manutenzione
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.6
+Stable tag: 2.13.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Plugin indipendente – non affiliato né approvato da UpdraftPlus o Team Updraf
 Gli aggiornamenti vengono recuperati automaticamente dal repository GitHub, non serve alcun server di aggiornamento separato.
 
 == Changelog ==
+
+= 2.13.7 =
+* Aggiunte traduzioni: spagnolo, portoghese (Brasile), olandese, polacco, giapponese e cinese (semplificato).
 
 = 2.13.6 =
 * L'inglese è ora la lingua di origine (tedesco, danese, italiano e francese come traduzioni); l'update checker è passato alla 6.x e il popup «Visualizza dettagli» ora ripiega anche sulla stessa lingua (ad es. de_AT mostra il testo tedesco).

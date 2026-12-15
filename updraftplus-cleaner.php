@@ -3,7 +3,7 @@
  * Plugin Name:       Cleaner for UpdraftPlus
  * Plugin URI:        https://github.com/Michele64/updraftplus-cleaner
  * Description:       Automatically deletes outdated UpdraftPlus backups locally AND on remote storage (Google Drive, S3, Dropbox, …). Independent plugin, not affiliated with UpdraftPlus.
- * Version:           2.13.6
+ * Version:           2.13.7
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            Michele Chesi
@@ -294,6 +294,9 @@ add_action( 'init', function () {
  */
 function udpc_get_changelog() {
     $current = [
+        '2.13.7' => [ 'date' => '2026-12-14', 'changes' => [
+            __( 'Added translations for Spanish, Portuguese (Brazil), Dutch, Polish, Japanese and Chinese (Simplified)', 'updraftplus-cleaner' ),
+        ]],
         '2.13.6' => [ 'date' => '2026-12-14', 'changes' => [
             __( 'English is now the source language (German, Danish, Italian and French as translations); update checker upgraded to 6.x with a localized “View details” popup', 'updraftplus-cleaner' ),
         ]],

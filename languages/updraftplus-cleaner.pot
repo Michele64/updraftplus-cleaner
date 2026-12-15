@@ -40,6 +40,9 @@ msgstr ""
 msgid "%d set(s) exist only remotely – this is normal."
 msgstr ""
 
+msgid "Added translations for Spanish, Portuguese (Brazil), Dutch, Polish, Japanese and Chinese (Simplified)"
+msgstr ""
+
 msgid "All backups:"
 msgstr ""
 

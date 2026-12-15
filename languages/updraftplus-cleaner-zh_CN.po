@@ -1,0 +1,438 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: updraftplus-cleaner\n"
+"Last-Translator: Michele Chesi\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1$s%2$d duplicate cron entries%3$s found (bug from an earlier version)."
+msgstr "%1$s发现 %2$d 个重复的 cron 条目%3$s(早期版本的错误)。"
+
+msgid "%1$s0%2$s = do not clean up regular backups (UpdraftPlus manages them itself via its own retention setting). With a value above 0, only the newest sets are kept and older ones are deleted."
+msgstr "%1$s0%2$s = 不清理常规备份(UpdraftPlus 通过自己的保留设置管理它们)。大于 0 时,只保留最新的备份集,更旧的会被删除。"
+
+msgid "%1$s0%2$s = no minimum age. A pre-update set is only deleted if it is not among the newest %3$sN%4$s sets and is older than this number of days. Newer sets are always kept."
+msgstr "%1$s0%2$s = 无最短保留天数。更新前备份集只有在不属于最新的 %3$sN%4$s 个备份集且超过此天数时才会被删除。更新的备份集始终保留。"
+
+msgid "%1$s0%2$s = no minimum age. Only applies if the number of regular backups to keep is greater than 0: a regular set is then only deleted if it is not among the newest sets and is older than this number of days."
+msgstr "%1$s0%2$s = 无最短保留天数。仅当要保留的常规备份数量大于 0 时适用:常规备份集只有在不属于最新备份集且超过此天数时才会被删除。"
+
+msgid "%1$s0%2$s switches a tier off. While tiered retention is active, “Keep regular backups” shows the total number and is disabled, as is “Regular: minimum age”."
+msgstr "%1$s0%2$s 表示关闭该层级。启用分层保留时,“保留常规备份”显示总数并被禁用,“常规:最短保留天数”也是如此。"
+
+msgid "%1$sNot configured yet.%2$s Please review the settings and click %3$sSave%4$s once – only then is automatic cleanup enabled."
+msgstr "%1$s尚未配置。%2$s请检查设置并点击一次 %3$s保存%4$s——只有这样才会启用自动清理。"
+
+msgid "%1$sUpdraftPlus is not active.%2$s Remote deletion is not available. Only local files can be cleaned up."
+msgstr "%1$sUpdraftPlus 未启用。%2$s远程删除不可用。只能清理本地文件。"
+
+msgid "%d deleted"
+msgstr "已删除 %d 个"
+
+msgid "%d found"
+msgstr "已找到 %d 个"
+
+msgid "%d kept"
+msgstr "已保留 %d 个"
+
+msgid "%d set(s) exist only remotely – this is normal."
+msgstr "有 %d 个备份集仅存在于远程——这是正常的。"
+
+msgid "Added translations for Spanish, Portuguese (Brazil), Dutch, Polish, Japanese and Chinese (Simplified)"
+msgstr "新增翻译:西班牙语、葡萄牙语(巴西)、荷兰语、波兰语、日语和简体中文"
+
+msgid "All backups:"
+msgstr "所有备份:"
+
+msgid "All stored data is removed when the plugin is deleted"
+msgstr "删除插件时会移除所有已存储的数据"
+
+msgid "All tiers are set to 0 – only the newest backup is kept."
+msgstr "所有层级均为 0——仅保留最新的备份。"
+
+msgid "Also delete outdated backups on remote storage"
+msgstr "同时删除远程存储上已过期的备份"
+
+msgid "At most %1$d backups are kept: all of the last %2$d hours (up to %3$d with your UpdraftPlus schedule) plus at most %4$d from the other tiers. Fewer if the periods overlap; everything else is deleted."
+msgstr "最多保留 %1$d 个备份:最近 %2$d 小时内的全部备份(按您的 UpdraftPlus 计划最多 %3$d 个),加上其他层级中最多 %4$d 个。如果时间段重叠则更少;其余全部删除。"
+
+msgid "At most %d backups are kept (fewer if the periods overlap). Everything else is deleted."
+msgstr "最多保留 %d 个备份(时间段重叠时更少)。其余全部删除。"
+
+msgid "Automatic cleanup is active. To run it right away, click %s."
+msgstr "自动清理已启用。要立即运行,请点击 %s。"
+
+msgid "Automatically active – cleanup runs on the next WordPress page view after the scheduled interval."
+msgstr "自动启用——在计划的间隔之后,清理会在下一次 WordPress 页面访问时运行。"
+
+msgid "Automatically deletes outdated UpdraftPlus backups locally AND on remote storage (Google Drive, S3, Dropbox, …). Independent plugin, not affiliated with UpdraftPlus."
+msgstr "自动删除本地以及远程存储(Google Drive、S3、Dropbox 等)上已过期的 UpdraftPlus 备份。独立插件,与 UpdraftPlus 无关联。"
+
+msgid "BackupHistory::delete_backup returned false (ts=%d)"
+msgstr "BackupHistory::delete_backup 返回 false (ts=%d)"
+
+msgid "Beyond that, keep %s years (one per year)"
+msgstr "此外再保留 %s 年(每年一个)"
+
+msgid "Clean up automatically"
+msgstr "自动清理"
+
+msgid "Clean up now"
+msgstr "立即清理"
+
+msgid "Cleaner for UpdraftPlus"
+msgstr "Cleaner for UpdraftPlus"
+
+msgid "Clearer tiered retention: rows such as “For 7 days: one per day” with selection fields; while the tiered retention is active, “Keep regular backups” shows the total number and is disabled (like the minimum age)"
+msgstr "更清晰的分层保留:带选择字段的行,例如“最近 7 天:每天一个”;启用分层保留时,“保留常规备份”显示总数并被禁用(与最短保留天数一样)"
+
+msgid "Configured services:"
+msgstr "已配置的服务:"
+
+msgid "Daily"
+msgstr "每天"
+
+msgid "Date"
+msgstr "日期"
+
+msgid "Del."
+msgstr "删除"
+
+msgid "Delete remote backups"
+msgstr "删除远程备份"
+
+msgid "Deleted locally (%d)"
+msgstr "已在本地删除 (%d)"
+
+msgid "Directory:"
+msgstr "目录:"
+
+msgid "Enable WP-Cron job"
+msgstr "启用 WP-Cron 任务"
+
+msgid "English is now the source language (German, Danish, Italian and French as translations); update checker upgraded to 6.x with a localized “View details” popup"
+msgstr "英语现为源语言(德语、丹麦语、意大利语和法语为翻译);更新检查器升级到 6.x,并提供本地化的“查看详情”弹窗"
+
+msgid "Err."
+msgstr "错误"
+
+msgid "Errors/notes (%d):"
+msgstr "错误/备注 (%d):"
+
+msgid "Errors:"
+msgstr "错误:"
+
+msgid "Fix: backups locked in UpdraftPlus (“only delete manually”) are never deleted and do not count towards the retention rules"
+msgstr "修复:在 UpdraftPlus 中锁定的备份(“仅手动删除”)永远不会被删除,也不计入保留规则"
+
+msgid "Fix: the input fields of the tiered retention are now neatly arranged one below the other"
+msgstr "修复:分层保留的输入字段现在整齐地上下排列"
+
+msgid "Fix: the “Keep regular backups” field was missing from the form – the value was reset to 0 on every save"
+msgstr "修复:表单中缺少“保留常规备份”字段——每次保存时该值都会被重置为 0"
+
+msgid "Fix: times are now shown in the site's time zone"
+msgstr "修复:时间现在按站点时区显示"
+
+msgid "Fix: with the hours tier of the tiered retention the text now shows the total and updates when the hours are changed"
+msgstr "修复:使用分层保留的小时层级时,文本现在显示总数,并在更改小时数时更新"
+
+msgid "Fix: with the settings page open, the wrong admin menu item (UpdraftPlus) was highlighted – the page address is now options-general.php?page=udpc-cleaner, the old address redirects"
+msgstr "修复:打开设置页面时,高亮了错误的管理菜单项 (UpdraftPlus)——页面地址现在是 options-general.php?page=udpc-cleaner,旧地址会重定向"
+
+msgid "For %s days: one per day"
+msgstr "最近 %s 天:每天一个"
+
+msgid "For %s months: one per month"
+msgstr "最近 %s 个月:每月一个"
+
+msgid "For %s weeks: one per week"
+msgstr "最近 %s 周:每周一个"
+
+msgid "Frequency"
+msgstr "频率"
+
+msgid "Hourly"
+msgstr "每小时"
+
+msgid "Independent plugin – not affiliated with or endorsed by UpdraftPlus or Team Updraft."
+msgstr "独立插件——与 UpdraftPlus 或 Team Updraft 无关联,也未获其认可。"
+
+msgid "Keep pre-update sets"
+msgstr "保留更新前备份集"
+
+msgid "Keep regular backups"
+msgstr "保留常规备份"
+
+msgid "Kept"
+msgstr "已保留"
+
+msgid "Local: could not delete: %s"
+msgstr "本地:无法删除:%s"
+
+msgid "Minimum age before deletion: pre-update %1$d days, regular %2$d days (0 = no minimum age)."
+msgstr "删除前的最短保留天数:更新前 %1$d 天,常规 %2$d 天(0 = 无最短保留天数)。"
+
+msgid "Mode"
+msgstr "模式"
+
+msgid "New: automatic updates via the GitHub repository"
+msgstr "新增:通过 GitHub 仓库自动更新"
+
+msgid "New: fully translatable interface, with translations for English, Danish, Italian and French"
+msgstr "新增:界面完全可翻译,附带英语、丹麦语、意大利语和法语翻译"
+
+msgid "New: tiered retention for regular backups – the newest backup of each day, week, month and year is kept, the number per tier is adjustable (default: off)"
+msgstr "新增:常规备份的分层保留——保留每天、每周、每月和每年的最新备份,每个层级的数量可调(默认:关闭)"
+
+msgid "New: “Minimum age” retention rule – a set is only deleted if it is not among the newest N and is older than X days (separate for pre-update and regular backups, default 0 = off)"
+msgstr "新增:“最短保留天数”保留规则——备份集只有在不属于最新的 N 个且超过 X 天时才会被删除(更新前备份与常规备份分别设置,默认 0 = 关闭)"
+
+msgid "Next automatic cleanup: %s"
+msgstr "下次自动清理:%s"
+
+msgid "No UpdraftPlus backup history found. Cleanup aborted."
+msgstr "未找到 UpdraftPlus 备份历史。清理已中止。"
+
+msgid "No access."
+msgstr "无访问权限。"
+
+msgid "No backups found."
+msgstr "未找到备份。"
+
+msgid "No remote storage configured in UpdraftPlus."
+msgstr "UpdraftPlus 中未配置远程存储。"
+
+msgid "Only simulate – do not actually delete anything"
+msgstr "仅模拟——不实际删除任何内容"
+
+msgid "Please save the settings first."
+msgstr "请先保存设置。"
+
+msgid "Pre-upd."
+msgstr "更新前"
+
+msgid "Pre-update backups"
+msgstr "更新前备份"
+
+msgid "Pre-update:"
+msgstr "更新前:"
+
+msgid "Pre-update: keep the newest %1$d. Regular: keep the newest %2$d."
+msgstr "更新前:保留最新的 %1$d 个。常规:保留最新的 %2$d 个。"
+
+msgid "Pre-update: keep the newest %d."
+msgstr "更新前:保留最新的 %d 个。"
+
+msgid "Pre-update: keep the newest %d. Regular backups are not cleaned up."
+msgstr "更新前:保留最新的 %d 个。不清理常规备份。"
+
+msgid "Pre-update: minimum age (days)"
+msgstr "更新前:最短保留天数(天)"
+
+msgid "Recent runs"
+msgstr "最近的运行"
+
+msgid "Recently changed"
+msgstr "最近更改"
+
+msgid "Recommended: %1$s1%2$s – otherwise pre-update sets use up UpdraftPlus's retention and push out regular backups. Only the newest %3$sN%4$s sets are kept, all older ones are deleted."
+msgstr "建议:%1$s1%2$s——否则更新前备份集会占用 UpdraftPlus 的保留额度,挤掉常规备份。只保留最新的 %3$sN%4$s 个备份集,所有更旧的都会被删除。"
+
+msgid "Reg."
+msgstr "常规"
+
+msgid "Reg. del."
+msgstr "常规删除"
+
+msgid "Regular (tiered): keep one backup for each of the last %1$d days, %2$d weeks, %3$d months and %4$d years (0 = tier off)."
+msgstr "常规(分层):为最近 %1$d 天、%2$d 周、%3$d 个月和 %4$d 年各保留一个备份(0 = 关闭该层级)。"
+
+msgid "Regular:"
+msgstr "常规:"
+
+msgid "Regular: minimum age (days)"
+msgstr "常规:最短保留天数(天)"
+
+msgid "Regular: tiered retention"
+msgstr "常规:分层保留"
+
+msgid "Rem."
+msgstr "远程"
+
+msgid "Remote [%1$s] deleted: %2$s"
+msgstr "远程 [%1$s] 已删除:%2$s"
+
+msgid "Remote [%1$s] error while deleting: %2$s"
+msgstr "远程 [%1$s] 删除时出错:%2$s"
+
+msgid "Remote [%s]: no delete() method found."
+msgstr "远程 [%s]:未找到 delete() 方法。"
+
+msgid "Remote actions:"
+msgstr "远程操作:"
+
+msgid "Remote deleted via BackupHistory::delete_backup (ts=%d)"
+msgstr "已通过 BackupHistory::delete_backup 在远程删除 (ts=%d)"
+
+msgid "Remote log (%d)"
+msgstr "远程日志 (%d)"
+
+msgid "Renamed to \"Cleaner for UpdraftPlus\"; added a note that the plugin is independent and not affiliated with UpdraftPlus"
+msgstr "已重命名为“Cleaner for UpdraftPlus”;并添加了说明,表明该插件是独立的,与 UpdraftPlus 无关联"
+
+msgid "Security: “Clean up duplicate cron entries” is now protected by a nonce"
+msgstr "安全:“清理重复的 cron 条目”现在受 nonce 保护"
+
+msgid "Services"
+msgstr "服务"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Settings page: the form now has more room, the rows of the tiered retention no longer wrap; on narrow screens the form and the overview are stacked"
+msgstr "设置页面:表单现在有更多空间,分层保留的各行不再换行;在窄屏上,表单和概览会上下堆叠"
+
+msgid "Settings saved."
+msgstr "设置已保存。"
+
+msgid "Simulation mode"
+msgstr "模拟模式"
+
+msgid "Simulation mode is active – nothing will be deleted."
+msgstr "模拟模式已启用——不会删除任何内容。"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Storage object for “%s” not available."
+msgstr "“%s”的存储对象不可用。"
+
+msgid "The description of the tiered retention shows the current selection and updates immediately when the numbers are changed"
+msgstr "分层保留的说明会显示当前选择,并在更改数字时立即更新"
+
+msgid "The overview shows whether a set is kept because of the count or because of the minimum age"
+msgstr "概览显示某个备份集是因数量还是最短保留天数而被保留"
+
+msgid "The overview shows why a backup is kept (newest of the day, week, month or year)"
+msgstr "概览显示备份被保留的原因(当天、当周、当月或当年的最新)"
+
+msgid "The update checker is now only loaded in the backend, on cron and in WP-CLI; in the frontend this saves around 20 PHP files per request"
+msgstr "更新检查器现在仅在后台、cron 和 WP-CLI 中加载;在前台每个请求可节省约 20 个 PHP 文件"
+
+msgid "Thin out older regular backups (the newest backup is always kept)"
+msgstr "精简较旧的常规备份(最新的备份始终保留)"
+
+msgid "Tiered retention: new tier “Within N hours keep all” – e.g. with hourly backups keep all of the last 24 hours and the newest per day after that"
+msgstr "分层保留:新增层级“N 小时内全部保留”——例如每小时备份时,保留最近 24 小时的全部备份,之后每天保留最新的一个"
+
+msgid "Tiered retention: the note “the newest backup is kept each time” now appears once in the introductory text, and the lines of the selection are shorter"
+msgstr "分层保留:“始终保留最新的备份”这条说明现在只在介绍文字中出现一次,选择各行也更短"
+
+msgid "Tiered retention: the selection fields are narrower and show just “0” for zero"
+msgstr "分层保留:选择字段更窄,零只显示“0”"
+
+msgid "Tiered retention: the selection fields now show “off” instead of “0”"
+msgstr "分层保留:选择字段现在显示“关闭”而不是“0”"
+
+msgid "Tiered retention: the total takes the configured UpdraftPlus backup interval (e.g. every 4 hours) into account instead of assuming hourly backups"
+msgstr "分层保留:总数会考虑配置的 UpdraftPlus 备份间隔(例如每 4 小时),而不是假定每小时备份"
+
+msgid "Time"
+msgstr "时间"
+
+msgid "Twice daily"
+msgstr "每天两次"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "UpdraftPlus not loaded – remote deletion skipped."
+msgstr "UpdraftPlus 未加载——已跳过远程删除。"
+
+msgid "WP-Cron may be replaced by a server cron job on this hosting – that is normal."
+msgstr "在此主机上,WP-Cron 可能被服务器 cron 任务取代——这是正常的。"
+
+msgid "Warning in the tiered retention settings when UpdraftPlus itself keeps fewer backups than the tiers need"
+msgstr "当 UpdraftPlus 自身保留的备份少于各层级所需时,在分层保留设置中显示警告"
+
+msgid "Warning: according to its settings, UpdraftPlus keeps only %1$d backups (files) and %2$d (database) and deletes everything older with every backup. The tiers need up to %3$d – raise the number of backups to retain in the UpdraftPlus settings to at least this value, otherwise the tiered retention cannot take effect."
+msgstr "警告:根据其设置,UpdraftPlus 只保留 %1$d 个备份(文件)和 %2$d 个(数据库),并在每次备份时删除所有更旧的备份。各层级最多需要 %3$d 个——请在 UpdraftPlus 设置中将保留的备份数量至少提高到该值,否则分层保留无法生效。"
+
+msgid "Weekly"
+msgstr "每周"
+
+msgid "Within %s hours keep all"
+msgstr "%s 小时内全部保留"
+
+msgid "[DRY-RUN] Local: %s"
+msgstr "[试运行] 本地:%s"
+
+msgid "[DRY-RUN] Regular local: %s"
+msgstr "[试运行] 常规本地:%s"
+
+msgid "[DRY-RUN] Regular remote: %s"
+msgstr "[试运行] 常规远程:%s"
+
+msgid "[DRY-RUN] Remote: %s"
+msgstr "[试运行] 远程:%s"
+
+msgid "local only"
+msgstr "仅本地"
+
+msgid "off"
+msgstr "关闭"
+
+msgid "ℹ️ Cleanup completed"
+msgstr "ℹ️ 清理完成"
+
+msgid "▶️ Clean up now"
+msgstr "▶️ 立即清理"
+
+msgid "● Regular"
+msgstr "● 常规"
+
+msgid "✅ Cleanup completed"
+msgstr "✅ 清理完成"
+
+msgid "✅ Keep"
+msgstr "✅ 保留"
+
+msgid "✅ Keep (newest of the day)"
+msgstr "✅ 保留(当天最新)"
+
+msgid "✅ Keep (newest of the month)"
+msgstr "✅ 保留(当月最新)"
+
+msgid "✅ Keep (newest of the week)"
+msgstr "✅ 保留(当周最新)"
+
+msgid "✅ Keep (newest of the year)"
+msgstr "✅ 保留(当年最新)"
+
+msgid "✅ Keep (within the last %d hours)"
+msgstr "✅ 保留(最近 %d 小时内)"
+
+msgid "✅ Keep (younger than %d days)"
+msgstr "✅ 保留(不足 %d 天)"
+
+msgid "⬆ Pre-update"
+msgstr "⬆ 更新前"
+
+msgid "💾 Save"
+msgstr "💾 保存"
+
+msgid "🔍 Simulation run completed"
+msgstr "🔍 模拟运行完成"
+
+msgid "🔒 Locked – never deleted"
+msgstr "🔒 已锁定——永不删除"
+
+msgid "🗑️ Delete (local)"
+msgstr "🗑️ 删除(本地)"
+
+msgid "🗑️ Delete (local+remote)"
+msgstr "🗑️ 删除(本地+远程)"

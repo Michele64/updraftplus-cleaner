@@ -1,0 +1,438 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: updraftplus-cleaner\n"
+"Last-Translator: Michele Chesi\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%1$s%2$d duplicate cron entries%3$s found (bug from an earlier version)."
+msgstr "%1$s%2$d entradas de cron duplicadas%3$s encontradas (erro de uma versão anterior)."
+
+msgid "%1$s0%2$s = do not clean up regular backups (UpdraftPlus manages them itself via its own retention setting). With a value above 0, only the newest sets are kept and older ones are deleted."
+msgstr "%1$s0%2$s = não limpar os backups regulares (o UpdraftPlus os gerencia sozinho com sua própria retenção). Com um valor acima de 0, apenas os conjuntos mais recentes são mantidos e os mais antigos são excluídos."
+
+msgid "%1$s0%2$s = no minimum age. A pre-update set is only deleted if it is not among the newest %3$sN%4$s sets and is older than this number of days. Newer sets are always kept."
+msgstr "%1$s0%2$s = sem idade mínima. Um conjunto pré-atualização só é excluído se não estiver entre os %3$sN%4$s conjuntos mais recentes e tiver mais dias do que este número. Conjuntos mais novos são sempre mantidos."
+
+msgid "%1$s0%2$s = no minimum age. Only applies if the number of regular backups to keep is greater than 0: a regular set is then only deleted if it is not among the newest sets and is older than this number of days."
+msgstr "%1$s0%2$s = sem idade mínima. Só se aplica se o número de backups regulares a manter for maior que 0: um conjunto regular só é excluído se não estiver entre os mais recentes e tiver mais dias do que este número."
+
+msgid "%1$s0%2$s switches a tier off. While tiered retention is active, “Keep regular backups” shows the total number and is disabled, as is “Regular: minimum age”."
+msgstr "%1$s0%2$s desativa um nível. Enquanto a retenção em níveis estiver ativa, “Manter backups regulares” mostra o total e fica desativado, assim como “Regulares: idade mínima”."
+
+msgid "%1$sNot configured yet.%2$s Please review the settings and click %3$sSave%4$s once – only then is automatic cleanup enabled."
+msgstr "%1$sAinda não configurado.%2$s Revise as configurações e clique em %3$sSalvar%4$s uma vez – só então a limpeza automática é ativada."
+
+msgid "%1$sUpdraftPlus is not active.%2$s Remote deletion is not available. Only local files can be cleaned up."
+msgstr "%1$sO UpdraftPlus não está ativo.%2$s A exclusão remota não está disponível. Apenas arquivos locais podem ser limpos."
+
+msgid "%d deleted"
+msgstr "%d excluídos"
+
+msgid "%d found"
+msgstr "%d encontrados"
+
+msgid "%d kept"
+msgstr "%d mantidos"
+
+msgid "%d set(s) exist only remotely – this is normal."
+msgstr "%d conjunto(s) existem apenas remotamente – isso é normal."
+
+msgid "Added translations for Spanish, Portuguese (Brazil), Dutch, Polish, Japanese and Chinese (Simplified)"
+msgstr "Adicionadas traduções para espanhol, português (Brasil), holandês, polonês, japonês e chinês (simplificado)"
+
+msgid "All backups:"
+msgstr "Todos os backups:"
+
+msgid "All stored data is removed when the plugin is deleted"
+msgstr "Todos os dados armazenados são removidos quando o plugin é excluído"
+
+msgid "All tiers are set to 0 – only the newest backup is kept."
+msgstr "Todos os níveis estão em 0 – apenas o backup mais recente é mantido."
+
+msgid "Also delete outdated backups on remote storage"
+msgstr "Excluir também backups desatualizados no armazenamento remoto"
+
+msgid "At most %1$d backups are kept: all of the last %2$d hours (up to %3$d with your UpdraftPlus schedule) plus at most %4$d from the other tiers. Fewer if the periods overlap; everything else is deleted."
+msgstr "No máximo %1$d backups são mantidos: todos das últimas %2$d horas (até %3$d com o agendamento do seu UpdraftPlus) mais no máximo %4$d dos outros níveis. Menos se os períodos se sobrepuserem; todo o resto é excluído."
+
+msgid "At most %d backups are kept (fewer if the periods overlap). Everything else is deleted."
+msgstr "No máximo %d backups são mantidos (menos se os períodos se sobrepuserem). Todo o resto é excluído."
+
+msgid "Automatic cleanup is active. To run it right away, click %s."
+msgstr "A limpeza automática está ativa. Para executá-la imediatamente, clique em %s."
+
+msgid "Automatically active – cleanup runs on the next WordPress page view after the scheduled interval."
+msgstr "Ativo automaticamente – a limpeza é executada na próxima visualização de página do WordPress após o intervalo agendado."
+
+msgid "Automatically deletes outdated UpdraftPlus backups locally AND on remote storage (Google Drive, S3, Dropbox, …). Independent plugin, not affiliated with UpdraftPlus."
+msgstr "Exclui automaticamente backups desatualizados do UpdraftPlus localmente E no armazenamento remoto (Google Drive, S3, Dropbox, …). Plugin independente, sem afiliação com o UpdraftPlus."
+
+msgid "BackupHistory::delete_backup returned false (ts=%d)"
+msgstr "BackupHistory::delete_backup retornou false (ts=%d)"
+
+msgid "Beyond that, keep %s years (one per year)"
+msgstr "Além disso, manter %s anos (um por ano)"
+
+msgid "Clean up automatically"
+msgstr "Limpar automaticamente"
+
+msgid "Clean up now"
+msgstr "Limpar agora"
+
+msgid "Cleaner for UpdraftPlus"
+msgstr "Cleaner for UpdraftPlus"
+
+msgid "Clearer tiered retention: rows such as “For 7 days: one per day” with selection fields; while the tiered retention is active, “Keep regular backups” shows the total number and is disabled (like the minimum age)"
+msgstr "Retenção em níveis mais clara: linhas como “Por 7 dias: um por dia” com campos de seleção; enquanto a retenção em níveis estiver ativa, “Manter backups regulares” mostra o total e fica desativado (como a idade mínima)"
+
+msgid "Configured services:"
+msgstr "Serviços configurados:"
+
+msgid "Daily"
+msgstr "Diário"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Del."
+msgstr "Excl."
+
+msgid "Delete remote backups"
+msgstr "Excluir backups remotos"
+
+msgid "Deleted locally (%d)"
+msgstr "Excluídos localmente (%d)"
+
+msgid "Directory:"
+msgstr "Diretório:"
+
+msgid "Enable WP-Cron job"
+msgstr "Ativar a tarefa do WP-Cron"
+
+msgid "English is now the source language (German, Danish, Italian and French as translations); update checker upgraded to 6.x with a localized “View details” popup"
+msgstr "O inglês agora é o idioma de origem (alemão, dinamarquês, italiano e francês como traduções); verificador de atualizações atualizado para a 6.x com popup “Ver detalhes” localizado"
+
+msgid "Err."
+msgstr "Err."
+
+msgid "Errors/notes (%d):"
+msgstr "Erros/observações (%d):"
+
+msgid "Errors:"
+msgstr "Erros:"
+
+msgid "Fix: backups locked in UpdraftPlus (“only delete manually”) are never deleted and do not count towards the retention rules"
+msgstr "Correção: backups bloqueados no UpdraftPlus (“excluir somente manualmente”) nunca são excluídos e não contam para as regras de retenção"
+
+msgid "Fix: the input fields of the tiered retention are now neatly arranged one below the other"
+msgstr "Correção: os campos de entrada da retenção em níveis agora ficam organizados um embaixo do outro"
+
+msgid "Fix: the “Keep regular backups” field was missing from the form – the value was reset to 0 on every save"
+msgstr "Correção: o campo “Manter backups regulares” estava ausente do formulário – o valor era redefinido para 0 a cada salvamento"
+
+msgid "Fix: times are now shown in the site's time zone"
+msgstr "Correção: os horários agora são exibidos no fuso horário do site"
+
+msgid "Fix: with the hours tier of the tiered retention the text now shows the total and updates when the hours are changed"
+msgstr "Correção: com o nível de horas da retenção em níveis, o texto agora mostra o total e é atualizado quando as horas são alteradas"
+
+msgid "Fix: with the settings page open, the wrong admin menu item (UpdraftPlus) was highlighted – the page address is now options-general.php?page=udpc-cleaner, the old address redirects"
+msgstr "Correção: com a página de configurações aberta, o item de menu errado (UpdraftPlus) era destacado – o endereço da página agora é options-general.php?page=udpc-cleaner, e o endereço antigo redireciona"
+
+msgid "For %s days: one per day"
+msgstr "Por %s dias: um por dia"
+
+msgid "For %s months: one per month"
+msgstr "Por %s meses: um por mês"
+
+msgid "For %s weeks: one per week"
+msgstr "Por %s semanas: um por semana"
+
+msgid "Frequency"
+msgstr "Frequência"
+
+msgid "Hourly"
+msgstr "A cada hora"
+
+msgid "Independent plugin – not affiliated with or endorsed by UpdraftPlus or Team Updraft."
+msgstr "Plugin independente – sem afiliação ou endosso do UpdraftPlus ou da Team Updraft."
+
+msgid "Keep pre-update sets"
+msgstr "Manter conjuntos pré-atualização"
+
+msgid "Keep regular backups"
+msgstr "Manter backups regulares"
+
+msgid "Kept"
+msgstr "Mantido"
+
+msgid "Local: could not delete: %s"
+msgstr "Local: não foi possível excluir: %s"
+
+msgid "Minimum age before deletion: pre-update %1$d days, regular %2$d days (0 = no minimum age)."
+msgstr "Idade mínima antes da exclusão: pré-atualização %1$d dias, regular %2$d dias (0 = sem idade mínima)."
+
+msgid "Mode"
+msgstr "Modo"
+
+msgid "New: automatic updates via the GitHub repository"
+msgstr "Novo: atualizações automáticas pelo repositório do GitHub"
+
+msgid "New: fully translatable interface, with translations for English, Danish, Italian and French"
+msgstr "Novo: interface totalmente traduzível, com traduções para inglês, dinamarquês, italiano e francês"
+
+msgid "New: tiered retention for regular backups – the newest backup of each day, week, month and year is kept, the number per tier is adjustable (default: off)"
+msgstr "Novo: retenção em níveis para backups regulares – o backup mais recente de cada dia, semana, mês e ano é mantido, e o número por nível é ajustável (padrão: desativado)"
+
+msgid "New: “Minimum age” retention rule – a set is only deleted if it is not among the newest N and is older than X days (separate for pre-update and regular backups, default 0 = off)"
+msgstr "Novo: regra de retenção “Idade mínima” – um conjunto só é excluído se não estiver entre os N mais recentes e tiver mais de X dias (separado para pré-atualização e regulares, padrão 0 = desativado)"
+
+msgid "Next automatic cleanup: %s"
+msgstr "Próxima limpeza automática: %s"
+
+msgid "No UpdraftPlus backup history found. Cleanup aborted."
+msgstr "Nenhum histórico de backups do UpdraftPlus encontrado. Limpeza cancelada."
+
+msgid "No access."
+msgstr "Sem acesso."
+
+msgid "No backups found."
+msgstr "Nenhum backup encontrado."
+
+msgid "No remote storage configured in UpdraftPlus."
+msgstr "Nenhum armazenamento remoto configurado no UpdraftPlus."
+
+msgid "Only simulate – do not actually delete anything"
+msgstr "Apenas simular – não excluir nada de fato"
+
+msgid "Please save the settings first."
+msgstr "Salve as configurações primeiro."
+
+msgid "Pre-upd."
+msgstr "Pré-atual."
+
+msgid "Pre-update backups"
+msgstr "Backups pré-atualização"
+
+msgid "Pre-update:"
+msgstr "Pré-atualização:"
+
+msgid "Pre-update: keep the newest %1$d. Regular: keep the newest %2$d."
+msgstr "Pré-atualização: manter os %1$d mais recentes. Regulares: manter os %2$d mais recentes."
+
+msgid "Pre-update: keep the newest %d."
+msgstr "Pré-atualização: manter os %d mais recentes."
+
+msgid "Pre-update: keep the newest %d. Regular backups are not cleaned up."
+msgstr "Pré-atualização: manter os %d mais recentes. Backups regulares não são limpos."
+
+msgid "Pre-update: minimum age (days)"
+msgstr "Pré-atualização: idade mínima (dias)"
+
+msgid "Recent runs"
+msgstr "Execuções recentes"
+
+msgid "Recently changed"
+msgstr "Alterado recentemente"
+
+msgid "Recommended: %1$s1%2$s – otherwise pre-update sets use up UpdraftPlus's retention and push out regular backups. Only the newest %3$sN%4$s sets are kept, all older ones are deleted."
+msgstr "Recomendado: %1$s1%2$s – caso contrário, os conjuntos pré-atualização consomem a retenção do UpdraftPlus e empurram os backups regulares para fora. Apenas os %3$sN%4$s conjuntos mais recentes são mantidos, todos os mais antigos são excluídos."
+
+msgid "Reg."
+msgstr "Reg."
+
+msgid "Reg. del."
+msgstr "Excl. reg."
+
+msgid "Regular (tiered): keep one backup for each of the last %1$d days, %2$d weeks, %3$d months and %4$d years (0 = tier off)."
+msgstr "Regulares (em níveis): manter um backup para cada um dos últimos %1$d dias, %2$d semanas, %3$d meses e %4$d anos (0 = nível desativado)."
+
+msgid "Regular:"
+msgstr "Regulares:"
+
+msgid "Regular: minimum age (days)"
+msgstr "Regulares: idade mínima (dias)"
+
+msgid "Regular: tiered retention"
+msgstr "Regulares: retenção em níveis"
+
+msgid "Rem."
+msgstr "Rem."
+
+msgid "Remote [%1$s] deleted: %2$s"
+msgstr "Remoto [%1$s] excluído: %2$s"
+
+msgid "Remote [%1$s] error while deleting: %2$s"
+msgstr "Remoto [%1$s] erro ao excluir: %2$s"
+
+msgid "Remote [%s]: no delete() method found."
+msgstr "Remoto [%s]: nenhum método delete() encontrado."
+
+msgid "Remote actions:"
+msgstr "Ações remotas:"
+
+msgid "Remote deleted via BackupHistory::delete_backup (ts=%d)"
+msgstr "Excluído remotamente via BackupHistory::delete_backup (ts=%d)"
+
+msgid "Remote log (%d)"
+msgstr "Log remoto (%d)"
+
+msgid "Renamed to \"Cleaner for UpdraftPlus\"; added a note that the plugin is independent and not affiliated with UpdraftPlus"
+msgstr "Renomeado para “Cleaner for UpdraftPlus”; adicionada uma nota de que o plugin é independente e não é afiliado ao UpdraftPlus"
+
+msgid "Security: “Clean up duplicate cron entries” is now protected by a nonce"
+msgstr "Segurança: “Limpar entradas de cron duplicadas” agora é protegido por um nonce"
+
+msgid "Services"
+msgstr "Serviços"
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "Settings page: the form now has more room, the rows of the tiered retention no longer wrap; on narrow screens the form and the overview are stacked"
+msgstr "Página de configurações: o formulário agora tem mais espaço, as linhas da retenção em níveis não quebram mais; em telas estreitas, o formulário e a visão geral ficam empilhados"
+
+msgid "Settings saved."
+msgstr "Configurações salvas."
+
+msgid "Simulation mode"
+msgstr "Modo de simulação"
+
+msgid "Simulation mode is active – nothing will be deleted."
+msgstr "O modo de simulação está ativo – nada será excluído."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Storage object for “%s” not available."
+msgstr "Objeto de armazenamento para “%s” não disponível."
+
+msgid "The description of the tiered retention shows the current selection and updates immediately when the numbers are changed"
+msgstr "A descrição da retenção em níveis mostra a seleção atual e é atualizada imediatamente quando os números são alterados"
+
+msgid "The overview shows whether a set is kept because of the count or because of the minimum age"
+msgstr "A visão geral mostra se um conjunto é mantido por causa da quantidade ou da idade mínima"
+
+msgid "The overview shows why a backup is kept (newest of the day, week, month or year)"
+msgstr "A visão geral mostra por que um backup é mantido (o mais recente do dia, da semana, do mês ou do ano)"
+
+msgid "The update checker is now only loaded in the backend, on cron and in WP-CLI; in the frontend this saves around 20 PHP files per request"
+msgstr "O verificador de atualizações agora só é carregado no backend, no cron e no WP-CLI; no frontend isso economiza cerca de 20 arquivos PHP por requisição"
+
+msgid "Thin out older regular backups (the newest backup is always kept)"
+msgstr "Reduzir backups regulares mais antigos (o backup mais recente é sempre mantido)"
+
+msgid "Tiered retention: new tier “Within N hours keep all” – e.g. with hourly backups keep all of the last 24 hours and the newest per day after that"
+msgstr "Retenção em níveis: novo nível “Dentro de N horas manter todos” – p. ex., com backups a cada hora, manter todos das últimas 24 horas e o mais recente de cada dia depois"
+
+msgid "Tiered retention: the note “the newest backup is kept each time” now appears once in the introductory text, and the lines of the selection are shorter"
+msgstr "Retenção em níveis: a nota “o backup mais recente é sempre mantido” agora aparece uma vez no texto introdutório, e as linhas da seleção são mais curtas"
+
+msgid "Tiered retention: the selection fields are narrower and show just “0” for zero"
+msgstr "Retenção em níveis: os campos de seleção são mais estreitos e mostram apenas “0” para zero"
+
+msgid "Tiered retention: the selection fields now show “off” instead of “0”"
+msgstr "Retenção em níveis: os campos de seleção agora mostram “desativado” em vez de “0”"
+
+msgid "Tiered retention: the total takes the configured UpdraftPlus backup interval (e.g. every 4 hours) into account instead of assuming hourly backups"
+msgstr "Retenção em níveis: o total considera o intervalo de backup configurado no UpdraftPlus (p. ex., a cada 4 horas) em vez de supor backups a cada hora"
+
+msgid "Time"
+msgstr "Hora"
+
+msgid "Twice daily"
+msgstr "Duas vezes ao dia"
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "UpdraftPlus not loaded – remote deletion skipped."
+msgstr "UpdraftPlus não carregado – exclusão remota ignorada."
+
+msgid "WP-Cron may be replaced by a server cron job on this hosting – that is normal."
+msgstr "Neste servidor de hospedagem, o WP-Cron pode ser substituído por uma tarefa cron do servidor – isso é normal."
+
+msgid "Warning in the tiered retention settings when UpdraftPlus itself keeps fewer backups than the tiers need"
+msgstr "Aviso nas configurações da retenção em níveis quando o próprio UpdraftPlus mantém menos backups do que os níveis precisam"
+
+msgid "Warning: according to its settings, UpdraftPlus keeps only %1$d backups (files) and %2$d (database) and deletes everything older with every backup. The tiers need up to %3$d – raise the number of backups to retain in the UpdraftPlus settings to at least this value, otherwise the tiered retention cannot take effect."
+msgstr "Aviso: segundo suas configurações, o UpdraftPlus mantém apenas %1$d backups (arquivos) e %2$d (banco de dados) e exclui tudo que for mais antigo a cada backup. Os níveis precisam de até %3$d – aumente o número de backups a reter nas configurações do UpdraftPlus para pelo menos esse valor, caso contrário a retenção em níveis não terá efeito."
+
+msgid "Weekly"
+msgstr "Semanal"
+
+msgid "Within %s hours keep all"
+msgstr "Dentro de %s horas manter todos"
+
+msgid "[DRY-RUN] Local: %s"
+msgstr "[SIMULAÇÃO] Local: %s"
+
+msgid "[DRY-RUN] Regular local: %s"
+msgstr "[SIMULAÇÃO] Regular local: %s"
+
+msgid "[DRY-RUN] Regular remote: %s"
+msgstr "[SIMULAÇÃO] Regular remoto: %s"
+
+msgid "[DRY-RUN] Remote: %s"
+msgstr "[SIMULAÇÃO] Remoto: %s"
+
+msgid "local only"
+msgstr "somente local"
+
+msgid "off"
+msgstr "desativado"
+
+msgid "ℹ️ Cleanup completed"
+msgstr "ℹ️ Limpeza concluída"
+
+msgid "▶️ Clean up now"
+msgstr "▶️ Limpar agora"
+
+msgid "● Regular"
+msgstr "● Regular"
+
+msgid "✅ Cleanup completed"
+msgstr "✅ Limpeza concluída"
+
+msgid "✅ Keep"
+msgstr "✅ Manter"
+
+msgid "✅ Keep (newest of the day)"
+msgstr "✅ Manter (mais recente do dia)"
+
+msgid "✅ Keep (newest of the month)"
+msgstr "✅ Manter (mais recente do mês)"
+
+msgid "✅ Keep (newest of the week)"
+msgstr "✅ Manter (mais recente da semana)"
+
+msgid "✅ Keep (newest of the year)"
+msgstr "✅ Manter (mais recente do ano)"
+
+msgid "✅ Keep (within the last %d hours)"
+msgstr "✅ Manter (dentro das últimas %d horas)"
+
+msgid "✅ Keep (younger than %d days)"
+msgstr "✅ Manter (mais novo que %d dias)"
+
+msgid "⬆ Pre-update"
+msgstr "⬆ Pré-atualização"
+
+msgid "💾 Save"
+msgstr "💾 Salvar"
+
+msgid "🔍 Simulation run completed"
+msgstr "🔍 Simulação concluída"
+
+msgid "🔒 Locked – never deleted"
+msgstr "🔒 Bloqueado – nunca excluído"
+
+msgid "🗑️ Delete (local)"
+msgstr "🗑️ Excluir (local)"
+
+msgid "🗑️ Delete (local+remote)"
+msgstr "🗑️ Excluir (local+remoto)"

@@ -4,7 +4,7 @@ Tags: updraftplus, backup, bereinigung, wartung
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.13.6
+Stable tag: 2.13.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -34,6 +34,9 @@ Unabhängiges Plugin – nicht mit UpdraftPlus oder Team Updraft verbunden und n
 Updates werden automatisch über das GitHub-Repository bezogen, kein zusätzlicher Update-Server nötig.
 
 == Changelog ==
+
+= 2.13.7 =
+* Übersetzungen ergänzt: Spanisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Japanisch und Chinesisch (vereinfacht).
 
 = 2.13.6 =
 * Englisch ist jetzt die Quellsprache (Deutsch, Dänisch, Italienisch und Französisch als Übersetzungen); der Update-Checker wurde auf 6.x aktualisiert, und das Popup „Details ansehen“ fällt jetzt auch auf dieselbe Sprache zurück (z. B. zeigt de_AT den deutschen Text).

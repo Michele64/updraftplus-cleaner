@@ -41,6 +41,9 @@ msgstr "%d behalten"
 msgid "%d set(s) exist only remotely – this is normal."
 msgstr "%d Set(s) nur remote vorhanden – das ist normal."
 
+msgid "Added translations for Spanish, Portuguese (Brazil), Dutch, Polish, Japanese and Chinese (Simplified)"
+msgstr "Übersetzungen ergänzt: Spanisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Japanisch und Chinesisch (vereinfacht)"
+
 msgid "All backups:"
 msgstr "Alle Sicherungen:"
 

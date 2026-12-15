@@ -41,6 +41,9 @@ msgstr "%d conservés"
 msgid "%d set(s) exist only remotely – this is normal."
 msgstr "%d jeu(x) n'existe(nt) qu'à distance – c'est normal."
 
+msgid "Added translations for Spanish, Portuguese (Brazil), Dutch, Polish, Japanese and Chinese (Simplified)"
+msgstr "Ajout de traductions : espagnol, portugais (Brésil), néerlandais, polonais, japonais et chinois (simplifié)"
+
 msgid "All backups:"
 msgstr "Toutes les sauvegardes :"
 

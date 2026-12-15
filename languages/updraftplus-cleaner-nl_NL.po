@@ -1,0 +1,438 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: updraftplus-cleaner\n"
+"Last-Translator: Michele Chesi\n"
+"Language: nl_NL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$s%2$d duplicate cron entries%3$s found (bug from an earlier version)."
+msgstr "%1$s%2$d dubbele cron-items%3$s gevonden (bug uit een eerdere versie)."
+
+msgid "%1$s0%2$s = do not clean up regular backups (UpdraftPlus manages them itself via its own retention setting). With a value above 0, only the newest sets are kept and older ones are deleted."
+msgstr "%1$s0%2$s = reguliere back-ups niet opschonen (UpdraftPlus beheert ze zelf via zijn eigen bewaarinstelling). Bij een waarde boven 0 blijven alleen de nieuwste sets behouden en worden oudere verwijderd."
+
+msgid "%1$s0%2$s = no minimum age. A pre-update set is only deleted if it is not among the newest %3$sN%4$s sets and is older than this number of days. Newer sets are always kept."
+msgstr "%1$s0%2$s = geen minimumleeftijd. Een set van vóór een update wordt alleen verwijderd als hij niet tot de nieuwste %3$sN%4$s sets hoort en ouder is dan dit aantal dagen. Nieuwere sets blijven altijd behouden."
+
+msgid "%1$s0%2$s = no minimum age. Only applies if the number of regular backups to keep is greater than 0: a regular set is then only deleted if it is not among the newest sets and is older than this number of days."
+msgstr "%1$s0%2$s = geen minimumleeftijd. Geldt alleen als het aantal te bewaren reguliere back-ups groter is dan 0: een reguliere set wordt dan alleen verwijderd als hij niet tot de nieuwste sets hoort en ouder is dan dit aantal dagen."
+
+msgid "%1$s0%2$s switches a tier off. While tiered retention is active, “Keep regular backups” shows the total number and is disabled, as is “Regular: minimum age”."
+msgstr "%1$s0%2$s schakelt een niveau uit. Zolang gelaagde bewaring actief is, toont “Reguliere back-ups bewaren” het totaal en is het uitgeschakeld, net als “Regulier: minimumleeftijd”."
+
+msgid "%1$sNot configured yet.%2$s Please review the settings and click %3$sSave%4$s once – only then is automatic cleanup enabled."
+msgstr "%1$sNog niet geconfigureerd.%2$s Controleer de instellingen en klik één keer op %3$sOpslaan%4$s – pas dan wordt automatisch opschonen ingeschakeld."
+
+msgid "%1$sUpdraftPlus is not active.%2$s Remote deletion is not available. Only local files can be cleaned up."
+msgstr "%1$sUpdraftPlus is niet actief.%2$s Verwijderen op afstand is niet beschikbaar. Alleen lokale bestanden kunnen worden opgeschoond."
+
+msgid "%d deleted"
+msgstr "%d verwijderd"
+
+msgid "%d found"
+msgstr "%d gevonden"
+
+msgid "%d kept"
+msgstr "%d bewaard"
+
+msgid "%d set(s) exist only remotely – this is normal."
+msgstr "%d set(s) bestaan alleen op afstand – dit is normaal."
+
+msgid "Added translations for Spanish, Portuguese (Brazil), Dutch, Polish, Japanese and Chinese (Simplified)"
+msgstr "Vertalingen toegevoegd voor Spaans, Portugees (Brazilië), Nederlands, Pools, Japans en Chinees (vereenvoudigd)"
+
+msgid "All backups:"
+msgstr "Alle back-ups:"
+
+msgid "All stored data is removed when the plugin is deleted"
+msgstr "Alle opgeslagen gegevens worden verwijderd wanneer de plugin wordt verwijderd"
+
+msgid "All tiers are set to 0 – only the newest backup is kept."
+msgstr "Alle niveaus staan op 0 – alleen de nieuwste back-up blijft behouden."
+
+msgid "Also delete outdated backups on remote storage"
+msgstr "Ook verouderde back-ups op externe opslag verwijderen"
+
+msgid "At most %1$d backups are kept: all of the last %2$d hours (up to %3$d with your UpdraftPlus schedule) plus at most %4$d from the other tiers. Fewer if the periods overlap; everything else is deleted."
+msgstr "Maximaal %1$d back-ups blijven behouden: alle van de laatste %2$d uur (tot %3$d met jouw UpdraftPlus-schema) plus maximaal %4$d uit de andere niveaus. Minder als de periodes overlappen; al het andere wordt verwijderd."
+
+msgid "At most %d backups are kept (fewer if the periods overlap). Everything else is deleted."
+msgstr "Maximaal %d back-ups blijven behouden (minder als de periodes overlappen). Al het andere wordt verwijderd."
+
+msgid "Automatic cleanup is active. To run it right away, click %s."
+msgstr "Automatisch opschonen is actief. Klik op %s om het meteen uit te voeren."
+
+msgid "Automatically active – cleanup runs on the next WordPress page view after the scheduled interval."
+msgstr "Automatisch actief – het opschonen wordt uitgevoerd bij de volgende WordPress-paginaweergave na het geplande interval."
+
+msgid "Automatically deletes outdated UpdraftPlus backups locally AND on remote storage (Google Drive, S3, Dropbox, …). Independent plugin, not affiliated with UpdraftPlus."
+msgstr "Verwijdert verouderde UpdraftPlus-back-ups automatisch lokaal EN op externe opslag (Google Drive, S3, Dropbox, …). Onafhankelijke plugin, niet gelieerd aan UpdraftPlus."
+
+msgid "BackupHistory::delete_backup returned false (ts=%d)"
+msgstr "BackupHistory::delete_backup gaf false terug (ts=%d)"
+
+msgid "Beyond that, keep %s years (one per year)"
+msgstr "Bewaar daarnaast %s jaar (één per jaar)"
+
+msgid "Clean up automatically"
+msgstr "Automatisch opschonen"
+
+msgid "Clean up now"
+msgstr "Nu opschonen"
+
+msgid "Cleaner for UpdraftPlus"
+msgstr "Cleaner for UpdraftPlus"
+
+msgid "Clearer tiered retention: rows such as “For 7 days: one per day” with selection fields; while the tiered retention is active, “Keep regular backups” shows the total number and is disabled (like the minimum age)"
+msgstr "Duidelijkere gelaagde bewaring: rijen zoals “Gedurende 7 dagen: één per dag” met selectievelden; zolang de gelaagde bewaring actief is, toont “Reguliere back-ups bewaren” het totaal en is het uitgeschakeld (net als de minimumleeftijd)"
+
+msgid "Configured services:"
+msgstr "Geconfigureerde diensten:"
+
+msgid "Daily"
+msgstr "Dagelijks"
+
+msgid "Date"
+msgstr "Datum"
+
+msgid "Del."
+msgstr "Verw."
+
+msgid "Delete remote backups"
+msgstr "Back-ups op afstand verwijderen"
+
+msgid "Deleted locally (%d)"
+msgstr "Lokaal verwijderd (%d)"
+
+msgid "Directory:"
+msgstr "Map:"
+
+msgid "Enable WP-Cron job"
+msgstr "WP-Cron-taak inschakelen"
+
+msgid "English is now the source language (German, Danish, Italian and French as translations); update checker upgraded to 6.x with a localized “View details” popup"
+msgstr "Engels is nu de brontaal (Duits, Deens, Italiaans en Frans als vertalingen); update-checker geüpgraded naar 6.x met een gelokaliseerde popup “Details bekijken”"
+
+msgid "Err."
+msgstr "Fout"
+
+msgid "Errors/notes (%d):"
+msgstr "Fouten/opmerkingen (%d):"
+
+msgid "Errors:"
+msgstr "Fouten:"
+
+msgid "Fix: backups locked in UpdraftPlus (“only delete manually”) are never deleted and do not count towards the retention rules"
+msgstr "Fix: in UpdraftPlus vergrendelde back-ups (“alleen handmatig verwijderen”) worden nooit verwijderd en tellen niet mee voor de bewaarregels"
+
+msgid "Fix: the input fields of the tiered retention are now neatly arranged one below the other"
+msgstr "Fix: de invoervelden van de gelaagde bewaring staan nu netjes onder elkaar"
+
+msgid "Fix: the “Keep regular backups” field was missing from the form – the value was reset to 0 on every save"
+msgstr "Fix: het veld “Reguliere back-ups bewaren” ontbrak in het formulier – de waarde werd bij elke keer opslaan naar 0 teruggezet"
+
+msgid "Fix: times are now shown in the site's time zone"
+msgstr "Fix: tijden worden nu weergegeven in de tijdzone van de site"
+
+msgid "Fix: with the hours tier of the tiered retention the text now shows the total and updates when the hours are changed"
+msgstr "Fix: bij het urenniveau van de gelaagde bewaring toont de tekst nu het totaal en wordt bijgewerkt wanneer de uren worden gewijzigd"
+
+msgid "Fix: with the settings page open, the wrong admin menu item (UpdraftPlus) was highlighted – the page address is now options-general.php?page=udpc-cleaner, the old address redirects"
+msgstr "Fix: bij een geopende instellingenpagina werd het verkeerde beheermenu-item (UpdraftPlus) gemarkeerd – het paginaadres is nu options-general.php?page=udpc-cleaner, het oude adres verwijst door"
+
+msgid "For %s days: one per day"
+msgstr "Gedurende %s dagen: één per dag"
+
+msgid "For %s months: one per month"
+msgstr "Gedurende %s maanden: één per maand"
+
+msgid "For %s weeks: one per week"
+msgstr "Gedurende %s weken: één per week"
+
+msgid "Frequency"
+msgstr "Frequentie"
+
+msgid "Hourly"
+msgstr "Elk uur"
+
+msgid "Independent plugin – not affiliated with or endorsed by UpdraftPlus or Team Updraft."
+msgstr "Onafhankelijke plugin – niet gelieerd aan of goedgekeurd door UpdraftPlus of Team Updraft."
+
+msgid "Keep pre-update sets"
+msgstr "Sets van vóór updates bewaren"
+
+msgid "Keep regular backups"
+msgstr "Reguliere back-ups bewaren"
+
+msgid "Kept"
+msgstr "Bewaard"
+
+msgid "Local: could not delete: %s"
+msgstr "Lokaal: kon niet worden verwijderd: %s"
+
+msgid "Minimum age before deletion: pre-update %1$d days, regular %2$d days (0 = no minimum age)."
+msgstr "Minimumleeftijd vóór verwijdering: vóór update %1$d dagen, regulier %2$d dagen (0 = geen minimumleeftijd)."
+
+msgid "Mode"
+msgstr "Modus"
+
+msgid "New: automatic updates via the GitHub repository"
+msgstr "Nieuw: automatische updates via de GitHub-repository"
+
+msgid "New: fully translatable interface, with translations for English, Danish, Italian and French"
+msgstr "Nieuw: volledig vertaalbare interface, met vertalingen voor Engels, Deens, Italiaans en Frans"
+
+msgid "New: tiered retention for regular backups – the newest backup of each day, week, month and year is kept, the number per tier is adjustable (default: off)"
+msgstr "Nieuw: gelaagde bewaring voor reguliere back-ups – de nieuwste back-up van elke dag, week, maand en jaar blijft behouden, het aantal per niveau is instelbaar (standaard: uit)"
+
+msgid "New: “Minimum age” retention rule – a set is only deleted if it is not among the newest N and is older than X days (separate for pre-update and regular backups, default 0 = off)"
+msgstr "Nieuw: bewaarregel “Minimumleeftijd” – een set wordt alleen verwijderd als hij niet tot de nieuwste N hoort en ouder is dan X dagen (apart voor vóór-update en reguliere back-ups, standaard 0 = uit)"
+
+msgid "Next automatic cleanup: %s"
+msgstr "Volgende automatische opschoning: %s"
+
+msgid "No UpdraftPlus backup history found. Cleanup aborted."
+msgstr "Geen UpdraftPlus-back-upgeschiedenis gevonden. Opschonen afgebroken."
+
+msgid "No access."
+msgstr "Geen toegang."
+
+msgid "No backups found."
+msgstr "Geen back-ups gevonden."
+
+msgid "No remote storage configured in UpdraftPlus."
+msgstr "Geen externe opslag geconfigureerd in UpdraftPlus."
+
+msgid "Only simulate – do not actually delete anything"
+msgstr "Alleen simuleren – niets daadwerkelijk verwijderen"
+
+msgid "Please save the settings first."
+msgstr "Sla eerst de instellingen op."
+
+msgid "Pre-upd."
+msgstr "Vóór-upd."
+
+msgid "Pre-update backups"
+msgstr "Back-ups van vóór updates"
+
+msgid "Pre-update:"
+msgstr "Vóór update:"
+
+msgid "Pre-update: keep the newest %1$d. Regular: keep the newest %2$d."
+msgstr "Vóór update: de nieuwste %1$d bewaren. Regulier: de nieuwste %2$d bewaren."
+
+msgid "Pre-update: keep the newest %d."
+msgstr "Vóór update: de nieuwste %d bewaren."
+
+msgid "Pre-update: keep the newest %d. Regular backups are not cleaned up."
+msgstr "Vóór update: de nieuwste %d bewaren. Reguliere back-ups worden niet opgeschoond."
+
+msgid "Pre-update: minimum age (days)"
+msgstr "Vóór update: minimumleeftijd (dagen)"
+
+msgid "Recent runs"
+msgstr "Recente runs"
+
+msgid "Recently changed"
+msgstr "Recent gewijzigd"
+
+msgid "Recommended: %1$s1%2$s – otherwise pre-update sets use up UpdraftPlus's retention and push out regular backups. Only the newest %3$sN%4$s sets are kept, all older ones are deleted."
+msgstr "Aanbevolen: %1$s1%2$s – anders verbruiken sets van vóór updates de bewaarinstelling van UpdraftPlus en verdringen ze reguliere back-ups. Alleen de nieuwste %3$sN%4$s sets blijven behouden, alle oudere worden verwijderd."
+
+msgid "Reg."
+msgstr "Reg."
+
+msgid "Reg. del."
+msgstr "Reg. verw."
+
+msgid "Regular (tiered): keep one backup for each of the last %1$d days, %2$d weeks, %3$d months and %4$d years (0 = tier off)."
+msgstr "Regulier (gelaagd): bewaar één back-up voor elk van de laatste %1$d dagen, %2$d weken, %3$d maanden en %4$d jaar (0 = niveau uit)."
+
+msgid "Regular:"
+msgstr "Regulier:"
+
+msgid "Regular: minimum age (days)"
+msgstr "Regulier: minimumleeftijd (dagen)"
+
+msgid "Regular: tiered retention"
+msgstr "Regulier: gelaagde bewaring"
+
+msgid "Rem."
+msgstr "Ext."
+
+msgid "Remote [%1$s] deleted: %2$s"
+msgstr "Extern [%1$s] verwijderd: %2$s"
+
+msgid "Remote [%1$s] error while deleting: %2$s"
+msgstr "Extern [%1$s] fout bij verwijderen: %2$s"
+
+msgid "Remote [%s]: no delete() method found."
+msgstr "Extern [%s]: geen delete()-methode gevonden."
+
+msgid "Remote actions:"
+msgstr "Acties op afstand:"
+
+msgid "Remote deleted via BackupHistory::delete_backup (ts=%d)"
+msgstr "Op afstand verwijderd via BackupHistory::delete_backup (ts=%d)"
+
+msgid "Remote log (%d)"
+msgstr "Extern log (%d)"
+
+msgid "Renamed to \"Cleaner for UpdraftPlus\"; added a note that the plugin is independent and not affiliated with UpdraftPlus"
+msgstr "Hernoemd naar “Cleaner for UpdraftPlus”; opmerking toegevoegd dat de plugin onafhankelijk is en niet gelieerd aan UpdraftPlus"
+
+msgid "Security: “Clean up duplicate cron entries” is now protected by a nonce"
+msgstr "Beveiliging: “Dubbele cron-items opschonen” is nu beveiligd met een nonce"
+
+msgid "Services"
+msgstr "Diensten"
+
+msgid "Settings"
+msgstr "Instellingen"
+
+msgid "Settings page: the form now has more room, the rows of the tiered retention no longer wrap; on narrow screens the form and the overview are stacked"
+msgstr "Instellingenpagina: het formulier heeft nu meer ruimte, de rijen van de gelaagde bewaring breken niet meer af; op smalle schermen staan het formulier en het overzicht onder elkaar"
+
+msgid "Settings saved."
+msgstr "Instellingen opgeslagen."
+
+msgid "Simulation mode"
+msgstr "Simulatiemodus"
+
+msgid "Simulation mode is active – nothing will be deleted."
+msgstr "Simulatiemodus is actief – er wordt niets verwijderd."
+
+msgid "Status"
+msgstr "Status"
+
+msgid "Storage object for “%s” not available."
+msgstr "Opslagobject voor “%s” niet beschikbaar."
+
+msgid "The description of the tiered retention shows the current selection and updates immediately when the numbers are changed"
+msgstr "De beschrijving van de gelaagde bewaring toont de huidige selectie en wordt direct bijgewerkt wanneer de getallen worden gewijzigd"
+
+msgid "The overview shows whether a set is kept because of the count or because of the minimum age"
+msgstr "Het overzicht toont of een set wordt bewaard vanwege het aantal of de minimumleeftijd"
+
+msgid "The overview shows why a backup is kept (newest of the day, week, month or year)"
+msgstr "Het overzicht toont waarom een back-up wordt bewaard (nieuwste van de dag, week, maand of jaar)"
+
+msgid "The update checker is now only loaded in the backend, on cron and in WP-CLI; in the frontend this saves around 20 PHP files per request"
+msgstr "De update-checker wordt nu alleen nog geladen in de backend, bij cron en in WP-CLI; in de frontend scheelt dit ongeveer 20 PHP-bestanden per verzoek"
+
+msgid "Thin out older regular backups (the newest backup is always kept)"
+msgstr "Oudere reguliere back-ups uitdunnen (de nieuwste back-up blijft altijd behouden)"
+
+msgid "Tiered retention: new tier “Within N hours keep all” – e.g. with hourly backups keep all of the last 24 hours and the newest per day after that"
+msgstr "Gelaagde bewaring: nieuw niveau “Binnen N uur alles bewaren” – bijv. bij uurlijkse back-ups alles van de laatste 24 uur bewaren en daarna de nieuwste per dag"
+
+msgid "Tiered retention: the note “the newest backup is kept each time” now appears once in the introductory text, and the lines of the selection are shorter"
+msgstr "Gelaagde bewaring: de opmerking “de nieuwste back-up blijft altijd behouden” staat nu eenmalig in de inleidende tekst en de regels van de selectie zijn korter"
+
+msgid "Tiered retention: the selection fields are narrower and show just “0” for zero"
+msgstr "Gelaagde bewaring: de selectievelden zijn smaller en tonen voor nul alleen “0”"
+
+msgid "Tiered retention: the selection fields now show “off” instead of “0”"
+msgstr "Gelaagde bewaring: de selectievelden tonen nu “uit” in plaats van “0”"
+
+msgid "Tiered retention: the total takes the configured UpdraftPlus backup interval (e.g. every 4 hours) into account instead of assuming hourly backups"
+msgstr "Gelaagde bewaring: het totaal houdt rekening met het ingestelde UpdraftPlus-back-upinterval (bijv. elke 4 uur) in plaats van uurlijkse back-ups aan te nemen"
+
+msgid "Time"
+msgstr "Tijd"
+
+msgid "Twice daily"
+msgstr "Twee keer per dag"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "UpdraftPlus not loaded – remote deletion skipped."
+msgstr "UpdraftPlus niet geladen – verwijderen op afstand overgeslagen."
+
+msgid "WP-Cron may be replaced by a server cron job on this hosting – that is normal."
+msgstr "WP-Cron kan bij deze hosting door een server-cronjob zijn vervangen – dat is normaal."
+
+msgid "Warning in the tiered retention settings when UpdraftPlus itself keeps fewer backups than the tiers need"
+msgstr "Waarschuwing in de instellingen van de gelaagde bewaring wanneer UpdraftPlus zelf minder back-ups bewaart dan de niveaus nodig hebben"
+
+msgid "Warning: according to its settings, UpdraftPlus keeps only %1$d backups (files) and %2$d (database) and deletes everything older with every backup. The tiers need up to %3$d – raise the number of backups to retain in the UpdraftPlus settings to at least this value, otherwise the tiered retention cannot take effect."
+msgstr "Waarschuwing: volgens zijn instellingen bewaart UpdraftPlus slechts %1$d back-ups (bestanden) en %2$d (database) en verwijdert het bij elke back-up alles wat ouder is. De niveaus hebben tot %3$d nodig – verhoog het aantal te bewaren back-ups in de UpdraftPlus-instellingen tot minstens deze waarde, anders kan de gelaagde bewaring niet werken."
+
+msgid "Weekly"
+msgstr "Wekelijks"
+
+msgid "Within %s hours keep all"
+msgstr "Binnen %s uur alles bewaren"
+
+msgid "[DRY-RUN] Local: %s"
+msgstr "[DRY-RUN] Lokaal: %s"
+
+msgid "[DRY-RUN] Regular local: %s"
+msgstr "[DRY-RUN] Regulier lokaal: %s"
+
+msgid "[DRY-RUN] Regular remote: %s"
+msgstr "[DRY-RUN] Regulier extern: %s"
+
+msgid "[DRY-RUN] Remote: %s"
+msgstr "[DRY-RUN] Extern: %s"
+
+msgid "local only"
+msgstr "alleen lokaal"
+
+msgid "off"
+msgstr "uit"
+
+msgid "ℹ️ Cleanup completed"
+msgstr "ℹ️ Opschonen voltooid"
+
+msgid "▶️ Clean up now"
+msgstr "▶️ Nu opschonen"
+
+msgid "● Regular"
+msgstr "● Regulier"
+
+msgid "✅ Cleanup completed"
+msgstr "✅ Opschonen voltooid"
+
+msgid "✅ Keep"
+msgstr "✅ Bewaren"
+
+msgid "✅ Keep (newest of the day)"
+msgstr "✅ Bewaren (nieuwste van de dag)"
+
+msgid "✅ Keep (newest of the month)"
+msgstr "✅ Bewaren (nieuwste van de maand)"
+
+msgid "✅ Keep (newest of the week)"
+msgstr "✅ Bewaren (nieuwste van de week)"
+
+msgid "✅ Keep (newest of the year)"
+msgstr "✅ Bewaren (nieuwste van het jaar)"
+
+msgid "✅ Keep (within the last %d hours)"
+msgstr "✅ Bewaren (binnen de laatste %d uur)"
+
+msgid "✅ Keep (younger than %d days)"
+msgstr "✅ Bewaren (jonger dan %d dagen)"
+
+msgid "⬆ Pre-update"
+msgstr "⬆ Vóór update"
+
+msgid "💾 Save"
+msgstr "💾 Opslaan"
+
+msgid "🔍 Simulation run completed"
+msgstr "🔍 Simulatie voltooid"
+
+msgid "🔒 Locked – never deleted"
+msgstr "🔒 Vergrendeld – nooit verwijderd"
+
+msgid "🗑️ Delete (local)"
+msgstr "🗑️ Verwijderen (lokaal)"
+
+msgid "🗑️ Delete (local+remote)"
+msgstr "🗑️ Verwijderen (lokaal+extern)"

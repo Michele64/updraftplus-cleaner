@@ -1,0 +1,438 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: updraftplus-cleaner\n"
+"Last-Translator: Michele Chesi\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%1$s%2$d duplicate cron entries%3$s found (bug from an earlier version)."
+msgstr "%1$s重複した cron エントリが %2$d 件%3$s見つかりました(以前のバージョンのバグ)。"
+
+msgid "%1$s0%2$s = do not clean up regular backups (UpdraftPlus manages them itself via its own retention setting). With a value above 0, only the newest sets are kept and older ones are deleted."
+msgstr "%1$s0%2$s = 通常バックアップをクリーンアップしない(UpdraftPlus が独自の保持設定で管理します)。0 より大きい値では、最新のセットだけを保持し、それより古いものは削除されます。"
+
+msgid "%1$s0%2$s = no minimum age. A pre-update set is only deleted if it is not among the newest %3$sN%4$s sets and is older than this number of days. Newer sets are always kept."
+msgstr "%1$s0%2$s = 最低経過日数なし。更新前セットは、最新の %3$sN%4$s セットに含まれず、かつこの日数より古い場合にのみ削除されます。それより新しいセットは常に保持されます。"
+
+msgid "%1$s0%2$s = no minimum age. Only applies if the number of regular backups to keep is greater than 0: a regular set is then only deleted if it is not among the newest sets and is older than this number of days."
+msgstr "%1$s0%2$s = 最低経過日数なし。保持する通常バックアップの数が 0 より大きい場合のみ適用されます。通常セットは、最新のセットに含まれず、かつこの日数より古い場合にのみ削除されます。"
+
+msgid "%1$s0%2$s switches a tier off. While tiered retention is active, “Keep regular backups” shows the total number and is disabled, as is “Regular: minimum age”."
+msgstr "%1$s0%2$s でその階層をオフにします。階層型保持が有効な間は、「通常バックアップを保持」に合計数が表示されて無効になり、「通常: 最低経過日数」も同様です。"
+
+msgid "%1$sNot configured yet.%2$s Please review the settings and click %3$sSave%4$s once – only then is automatic cleanup enabled."
+msgstr "%1$sまだ設定されていません。%2$s設定を確認して %3$s保存%4$s を一度クリックしてください。そのときに初めて自動クリーンアップが有効になります。"
+
+msgid "%1$sUpdraftPlus is not active.%2$s Remote deletion is not available. Only local files can be cleaned up."
+msgstr "%1$sUpdraftPlus が有効ではありません。%2$sリモート削除は利用できません。ローカルファイルのみクリーンアップできます。"
+
+msgid "%d deleted"
+msgstr "%d 件削除"
+
+msgid "%d found"
+msgstr "%d 件見つかりました"
+
+msgid "%d kept"
+msgstr "%d 件保持"
+
+msgid "%d set(s) exist only remotely – this is normal."
+msgstr "リモートにのみ存在するセットが %d 件あります。これは正常です。"
+
+msgid "Added translations for Spanish, Portuguese (Brazil), Dutch, Polish, Japanese and Chinese (Simplified)"
+msgstr "スペイン語、ポルトガル語(ブラジル)、オランダ語、ポーランド語、日本語、中国語(簡体字)の翻訳を追加しました"
+
+msgid "All backups:"
+msgstr "すべてのバックアップ:"
+
+msgid "All stored data is removed when the plugin is deleted"
+msgstr "プラグインを削除すると、保存されたすべてのデータが削除されます"
+
+msgid "All tiers are set to 0 – only the newest backup is kept."
+msgstr "すべての階層が 0 です。最新のバックアップのみが保持されます。"
+
+msgid "Also delete outdated backups on remote storage"
+msgstr "リモートストレージ上の古いバックアップも削除する"
+
+msgid "At most %1$d backups are kept: all of the last %2$d hours (up to %3$d with your UpdraftPlus schedule) plus at most %4$d from the other tiers. Fewer if the periods overlap; everything else is deleted."
+msgstr "保持されるバックアップは最大 %1$d 件です: 直近 %2$d 時間のすべて(UpdraftPlus のスケジュールでは最大 %3$d 件)と、その他の階層から最大 %4$d 件。期間が重なる場合はそれより少なくなり、それ以外はすべて削除されます。"
+
+msgid "At most %d backups are kept (fewer if the periods overlap). Everything else is deleted."
+msgstr "保持されるバックアップは最大 %d 件です(期間が重なる場合はそれより少なくなります)。それ以外はすべて削除されます。"
+
+msgid "Automatic cleanup is active. To run it right away, click %s."
+msgstr "自動クリーンアップは有効です。今すぐ実行するには %s をクリックしてください。"
+
+msgid "Automatically active – cleanup runs on the next WordPress page view after the scheduled interval."
+msgstr "自動的に有効 – 予定された間隔の後、次回の WordPress ページ表示時にクリーンアップが実行されます。"
+
+msgid "Automatically deletes outdated UpdraftPlus backups locally AND on remote storage (Google Drive, S3, Dropbox, …). Independent plugin, not affiliated with UpdraftPlus."
+msgstr "古い UpdraftPlus バックアップを、ローカルとリモートストレージ(Google Drive、S3、Dropbox など)の両方から自動的に削除します。UpdraftPlus とは無関係の独立したプラグインです。"
+
+msgid "BackupHistory::delete_backup returned false (ts=%d)"
+msgstr "BackupHistory::delete_backup が false を返しました (ts=%d)"
+
+msgid "Beyond that, keep %s years (one per year)"
+msgstr "さらに %s 年分を保持(1 年につき 1 件)"
+
+msgid "Clean up automatically"
+msgstr "自動でクリーンアップ"
+
+msgid "Clean up now"
+msgstr "今すぐクリーンアップ"
+
+msgid "Cleaner for UpdraftPlus"
+msgstr "Cleaner for UpdraftPlus"
+
+msgid "Clearer tiered retention: rows such as “For 7 days: one per day” with selection fields; while the tiered retention is active, “Keep regular backups” shows the total number and is disabled (like the minimum age)"
+msgstr "わかりやすくなった階層型保持: 選択フィールド付きの「7 日間: 1 日 1 件」といった行。階層型保持が有効な間は、「通常バックアップを保持」に合計数が表示されて無効になります(最低経過日数と同様)"
+
+msgid "Configured services:"
+msgstr "設定済みのサービス:"
+
+msgid "Daily"
+msgstr "毎日"
+
+msgid "Date"
+msgstr "日付"
+
+msgid "Del."
+msgstr "削除"
+
+msgid "Delete remote backups"
+msgstr "リモートバックアップを削除"
+
+msgid "Deleted locally (%d)"
+msgstr "ローカルで削除 (%d)"
+
+msgid "Directory:"
+msgstr "ディレクトリ:"
+
+msgid "Enable WP-Cron job"
+msgstr "WP-Cron ジョブを有効にする"
+
+msgid "English is now the source language (German, Danish, Italian and French as translations); update checker upgraded to 6.x with a localized “View details” popup"
+msgstr "英語がソース言語になりました(ドイツ語、デンマーク語、イタリア語、フランス語は翻訳)。アップデートチェッカーを 6.x にアップグレードし、ローカライズされた「詳細を表示」ポップアップに対応"
+
+msgid "Err."
+msgstr "エラー"
+
+msgid "Errors/notes (%d):"
+msgstr "エラー/メモ (%d):"
+
+msgid "Errors:"
+msgstr "エラー:"
+
+msgid "Fix: backups locked in UpdraftPlus (“only delete manually”) are never deleted and do not count towards the retention rules"
+msgstr "修正: UpdraftPlus でロックされたバックアップ(「手動でのみ削除」)は削除されず、保持ルールの対象にもなりません"
+
+msgid "Fix: the input fields of the tiered retention are now neatly arranged one below the other"
+msgstr "修正: 階層型保持の入力フィールドが縦に整列して表示されるようになりました"
+
+msgid "Fix: the “Keep regular backups” field was missing from the form – the value was reset to 0 on every save"
+msgstr "修正: フォームに「通常バックアップを保持」フィールドがなく、保存のたびに値が 0 にリセットされていました"
+
+msgid "Fix: times are now shown in the site's time zone"
+msgstr "修正: 時刻がサイトのタイムゾーンで表示されるようになりました"
+
+msgid "Fix: with the hours tier of the tiered retention the text now shows the total and updates when the hours are changed"
+msgstr "修正: 階層型保持の時間階層で、テキストに合計が表示され、時間を変更すると更新されるようになりました"
+
+msgid "Fix: with the settings page open, the wrong admin menu item (UpdraftPlus) was highlighted – the page address is now options-general.php?page=udpc-cleaner, the old address redirects"
+msgstr "修正: 設定ページを開いたとき、誤った管理メニュー項目(UpdraftPlus)がハイライトされていました。ページのアドレスは options-general.php?page=udpc-cleaner になり、旧アドレスはリダイレクトされます"
+
+msgid "For %s days: one per day"
+msgstr "%s 日間: 1 日 1 件"
+
+msgid "For %s months: one per month"
+msgstr "%s か月間: 1 か月 1 件"
+
+msgid "For %s weeks: one per week"
+msgstr "%s 週間: 1 週間 1 件"
+
+msgid "Frequency"
+msgstr "頻度"
+
+msgid "Hourly"
+msgstr "毎時"
+
+msgid "Independent plugin – not affiliated with or endorsed by UpdraftPlus or Team Updraft."
+msgstr "独立したプラグインです。UpdraftPlus または Team Updraft とは無関係であり、承認も受けていません。"
+
+msgid "Keep pre-update sets"
+msgstr "更新前セットを保持"
+
+msgid "Keep regular backups"
+msgstr "通常バックアップを保持"
+
+msgid "Kept"
+msgstr "保持"
+
+msgid "Local: could not delete: %s"
+msgstr "ローカル: 削除できませんでした: %s"
+
+msgid "Minimum age before deletion: pre-update %1$d days, regular %2$d days (0 = no minimum age)."
+msgstr "削除までの最低経過日数: 更新前 %1$d 日、通常 %2$d 日(0 = 最低経過日数なし)。"
+
+msgid "Mode"
+msgstr "モード"
+
+msgid "New: automatic updates via the GitHub repository"
+msgstr "新機能: GitHub リポジトリ経由の自動更新"
+
+msgid "New: fully translatable interface, with translations for English, Danish, Italian and French"
+msgstr "新機能: 完全に翻訳可能なインターフェイス。英語、デンマーク語、イタリア語、フランス語の翻訳付き"
+
+msgid "New: tiered retention for regular backups – the newest backup of each day, week, month and year is kept, the number per tier is adjustable (default: off)"
+msgstr "新機能: 通常バックアップの階層型保持 – 各日、週、月、年の最新バックアップを保持し、階層ごとの件数を調整可能(初期値: オフ)"
+
+msgid "New: “Minimum age” retention rule – a set is only deleted if it is not among the newest N and is older than X days (separate for pre-update and regular backups, default 0 = off)"
+msgstr "新機能: 保持ルール「最低経過日数」 – セットは、最新の N 件に含まれず、かつ X 日より古い場合にのみ削除されます(更新前と通常で別設定、初期値 0 = オフ)"
+
+msgid "Next automatic cleanup: %s"
+msgstr "次回の自動クリーンアップ: %s"
+
+msgid "No UpdraftPlus backup history found. Cleanup aborted."
+msgstr "UpdraftPlus のバックアップ履歴が見つかりません。クリーンアップを中止しました。"
+
+msgid "No access."
+msgstr "アクセス権がありません。"
+
+msgid "No backups found."
+msgstr "バックアップが見つかりません。"
+
+msgid "No remote storage configured in UpdraftPlus."
+msgstr "UpdraftPlus にリモートストレージが設定されていません。"
+
+msgid "Only simulate – do not actually delete anything"
+msgstr "シミュレーションのみ – 実際には何も削除しない"
+
+msgid "Please save the settings first."
+msgstr "先に設定を保存してください。"
+
+msgid "Pre-upd."
+msgstr "更新前"
+
+msgid "Pre-update backups"
+msgstr "更新前バックアップ"
+
+msgid "Pre-update:"
+msgstr "更新前:"
+
+msgid "Pre-update: keep the newest %1$d. Regular: keep the newest %2$d."
+msgstr "更新前: 最新の %1$d 件を保持。通常: 最新の %2$d 件を保持。"
+
+msgid "Pre-update: keep the newest %d."
+msgstr "更新前: 最新の %d 件を保持。"
+
+msgid "Pre-update: keep the newest %d. Regular backups are not cleaned up."
+msgstr "更新前: 最新の %d 件を保持。通常バックアップはクリーンアップされません。"
+
+msgid "Pre-update: minimum age (days)"
+msgstr "更新前: 最低経過日数(日)"
+
+msgid "Recent runs"
+msgstr "最近の実行"
+
+msgid "Recently changed"
+msgstr "最近変更"
+
+msgid "Recommended: %1$s1%2$s – otherwise pre-update sets use up UpdraftPlus's retention and push out regular backups. Only the newest %3$sN%4$s sets are kept, all older ones are deleted."
+msgstr "推奨: %1$s1%2$s – そうしないと、更新前セットが UpdraftPlus の保持枠を使い切り、通常バックアップを押し出してしまいます。最新の %3$sN%4$s セットのみが保持され、それより古いものはすべて削除されます。"
+
+msgid "Reg."
+msgstr "通常"
+
+msgid "Reg. del."
+msgstr "通常削除"
+
+msgid "Regular (tiered): keep one backup for each of the last %1$d days, %2$d weeks, %3$d months and %4$d years (0 = tier off)."
+msgstr "通常(階層型): 直近 %1$d 日、%2$d 週間、%3$d か月、%4$d 年のそれぞれにつき 1 件のバックアップを保持(0 = 階層オフ)。"
+
+msgid "Regular:"
+msgstr "通常:"
+
+msgid "Regular: minimum age (days)"
+msgstr "通常: 最低経過日数(日)"
+
+msgid "Regular: tiered retention"
+msgstr "通常: 階層型保持"
+
+msgid "Rem."
+msgstr "リモート"
+
+msgid "Remote [%1$s] deleted: %2$s"
+msgstr "リモート [%1$s] を削除しました: %2$s"
+
+msgid "Remote [%1$s] error while deleting: %2$s"
+msgstr "リモート [%1$s] の削除中にエラー: %2$s"
+
+msgid "Remote [%s]: no delete() method found."
+msgstr "リモート [%s]: delete() メソッドが見つかりません。"
+
+msgid "Remote actions:"
+msgstr "リモート操作:"
+
+msgid "Remote deleted via BackupHistory::delete_backup (ts=%d)"
+msgstr "BackupHistory::delete_backup 経由でリモート削除しました (ts=%d)"
+
+msgid "Remote log (%d)"
+msgstr "リモートログ (%d)"
+
+msgid "Renamed to \"Cleaner for UpdraftPlus\"; added a note that the plugin is independent and not affiliated with UpdraftPlus"
+msgstr "名称を「Cleaner for UpdraftPlus」に変更し、このプラグインが独立しており UpdraftPlus とは無関係であることを追記しました"
+
+msgid "Security: “Clean up duplicate cron entries” is now protected by a nonce"
+msgstr "セキュリティ: 「重複した cron エントリをクリーンアップ」が nonce で保護されるようになりました"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Settings page: the form now has more room, the rows of the tiered retention no longer wrap; on narrow screens the form and the overview are stacked"
+msgstr "設定ページ: フォームの幅が広がり、階層型保持の行が折り返されなくなりました。狭い画面ではフォームと概要が縦に並びます"
+
+msgid "Settings saved."
+msgstr "設定を保存しました。"
+
+msgid "Simulation mode"
+msgstr "シミュレーションモード"
+
+msgid "Simulation mode is active – nothing will be deleted."
+msgstr "シミュレーションモードが有効です。何も削除されません。"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgid "Storage object for “%s” not available."
+msgstr "「%s」のストレージオブジェクトは利用できません。"
+
+msgid "The description of the tiered retention shows the current selection and updates immediately when the numbers are changed"
+msgstr "階層型保持の説明に現在の選択が表示され、数値を変更するとすぐに更新されます"
+
+msgid "The overview shows whether a set is kept because of the count or because of the minimum age"
+msgstr "概要に、セットが件数によるものか最低経過日数によるものかが表示されます"
+
+msgid "The overview shows why a backup is kept (newest of the day, week, month or year)"
+msgstr "概要に、バックアップが保持される理由(その日、週、月、年の最新)が表示されます"
+
+msgid "The update checker is now only loaded in the backend, on cron and in WP-CLI; in the frontend this saves around 20 PHP files per request"
+msgstr "アップデートチェッカーは、管理画面、cron、WP-CLI でのみ読み込まれるようになりました。フロントエンドでは 1 リクエストあたり約 20 個の PHP ファイルを節約できます"
+
+msgid "Thin out older regular backups (the newest backup is always kept)"
+msgstr "古い通常バックアップを間引く(最新のバックアップは常に保持されます)"
+
+msgid "Tiered retention: new tier “Within N hours keep all” – e.g. with hourly backups keep all of the last 24 hours and the newest per day after that"
+msgstr "階層型保持: 新しい階層「N 時間以内はすべて保持」 – たとえば毎時バックアップの場合、直近 24 時間のすべてを保持し、それ以降は各日の最新を保持"
+
+msgid "Tiered retention: the note “the newest backup is kept each time” now appears once in the introductory text, and the lines of the selection are shorter"
+msgstr "階層型保持: 「最新のバックアップは常に保持されます」という注記が導入文に 1 回だけ表示されるようになり、選択の行が短くなりました"
+
+msgid "Tiered retention: the selection fields are narrower and show just “0” for zero"
+msgstr "階層型保持: 選択フィールドが狭くなり、ゼロは「0」のみ表示されます"
+
+msgid "Tiered retention: the selection fields now show “off” instead of “0”"
+msgstr "階層型保持: 選択フィールドに「0」の代わりに「オフ」と表示されるようになりました"
+
+msgid "Tiered retention: the total takes the configured UpdraftPlus backup interval (e.g. every 4 hours) into account instead of assuming hourly backups"
+msgstr "階層型保持: 合計では、毎時バックアップを仮定する代わりに、設定済みの UpdraftPlus のバックアップ間隔(例: 4 時間ごと)が考慮されます"
+
+msgid "Time"
+msgstr "時刻"
+
+msgid "Twice daily"
+msgstr "1 日 2 回"
+
+msgid "Type"
+msgstr "種類"
+
+msgid "UpdraftPlus not loaded – remote deletion skipped."
+msgstr "UpdraftPlus が読み込まれていません – リモート削除をスキップしました。"
+
+msgid "WP-Cron may be replaced by a server cron job on this hosting – that is normal."
+msgstr "このホスティングでは WP-Cron がサーバーの cron ジョブに置き換えられている場合があります。これは正常です。"
+
+msgid "Warning in the tiered retention settings when UpdraftPlus itself keeps fewer backups than the tiers need"
+msgstr "UpdraftPlus 自体が階層の必要数より少ないバックアップしか保持しない場合に、階層型保持の設定で警告を表示"
+
+msgid "Warning: according to its settings, UpdraftPlus keeps only %1$d backups (files) and %2$d (database) and deletes everything older with every backup. The tiers need up to %3$d – raise the number of backups to retain in the UpdraftPlus settings to at least this value, otherwise the tiered retention cannot take effect."
+msgstr "警告: 設定によると、UpdraftPlus は %1$d 件(ファイル)と %2$d 件(データベース)のバックアップしか保持せず、バックアップのたびにそれより古いものをすべて削除します。階層には最大 %3$d 件が必要です。UpdraftPlus の設定で保持するバックアップ数を少なくともこの値まで増やしてください。そうしないと階層型保持は機能しません。"
+
+msgid "Weekly"
+msgstr "毎週"
+
+msgid "Within %s hours keep all"
+msgstr "%s 時間以内はすべて保持"
+
+msgid "[DRY-RUN] Local: %s"
+msgstr "[DRY-RUN] ローカル: %s"
+
+msgid "[DRY-RUN] Regular local: %s"
+msgstr "[DRY-RUN] 通常ローカル: %s"
+
+msgid "[DRY-RUN] Regular remote: %s"
+msgstr "[DRY-RUN] 通常リモート: %s"
+
+msgid "[DRY-RUN] Remote: %s"
+msgstr "[DRY-RUN] リモート: %s"
+
+msgid "local only"
+msgstr "ローカルのみ"
+
+msgid "off"
+msgstr "オフ"
+
+msgid "ℹ️ Cleanup completed"
+msgstr "ℹ️ クリーンアップが完了しました"
+
+msgid "▶️ Clean up now"
+msgstr "▶️ 今すぐクリーンアップ"
+
+msgid "● Regular"
+msgstr "● 通常"
+
+msgid "✅ Cleanup completed"
+msgstr "✅ クリーンアップが完了しました"
+
+msgid "✅ Keep"
+msgstr "✅ 保持"
+
+msgid "✅ Keep (newest of the day)"
+msgstr "✅ 保持(その日の最新)"
+
+msgid "✅ Keep (newest of the month)"
+msgstr "✅ 保持(その月の最新)"
+
+msgid "✅ Keep (newest of the week)"
+msgstr "✅ 保持(その週の最新)"
+
+msgid "✅ Keep (newest of the year)"
+msgstr "✅ 保持(その年の最新)"
+
+msgid "✅ Keep (within the last %d hours)"
+msgstr "✅ 保持(直近 %d 時間以内)"
+
+msgid "✅ Keep (younger than %d days)"
+msgstr "✅ 保持(%d 日より新しい)"
+
+msgid "⬆ Pre-update"
+msgstr "⬆ 更新前"
+
+msgid "💾 Save"
+msgstr "💾 保存"
+
+msgid "🔍 Simulation run completed"
+msgstr "🔍 シミュレーションが完了しました"
+
+msgid "🔒 Locked – never deleted"
+msgstr "🔒 ロック済み – 削除されません"
+
+msgid "🗑️ Delete (local)"
+msgstr "🗑️ 削除(ローカル)"
+
+msgid "🗑️ Delete (local+remote)"
+msgstr "🗑️ 削除(ローカル+リモート)"

@@ -1,6 +1,6 @@
 # Cleaner for UpdraftPlus – Anleitung und Entwicklerhinweise
 
-**Version:** 2.13.6
+**Version:** 2.13.7
 
 Schema `major.minor.patch`; die Versionsnummer steht im Plugin-Header, `UDPC_VERSION` wird daraus gelesen · Autor: Michele Chesi · Lizenz: GPL-2.0-or-later
 
@@ -114,7 +114,7 @@ Unterstützt: Google Drive, Dropbox, Amazon S3, S3-kompatibel, FTP, SFTP, OneDri
 
 - `updraftplus-cleaner.php` – gesamte Plugin-Logik (Funktionen mit Präfix `udpc_`)
 - `uninstall.php` – entfernt Einstellungen und Cron beim Löschen (UpdraftPlus-Daten bleiben unberührt)
-- `languages/` – `.pot`, `.po`, `.mo` für de_DE, da_DK, it_IT, fr_FR (Quellsprache der Texte ist Englisch)
+- `languages/` – `.pot`, `.po`, `.mo` für de_DE, da_DK, it_IT, fr_FR, es_ES, pt_BR, nl_NL, pl_PL, ja, zh_CN (Quellsprache der Texte ist Englisch)
 - `readme.txt`, `readme-{locale}.txt` – Quelle für das „Details anzeigen"-Popup (lokalisiert)
 - `lib/plugin-update-checker/` – Plugin Update Checker 6.x, Updates über GitHub-Releases (wird nur im Backend, bei Cron und in WP-CLI geladen, siehe `udpc_init_updater()`, Init-Priorität 20; Popup „Details ansehen“ zeigt die lokalisierte `readme-{locale}.txt` über `udpc_localize_plugin_info()`; im Frontend entfallen so rund 20 PHP-Dateien pro Aufruf)
 - `release.sh` – liest die Version (ändert keine Dateien), prüft sie in Header, `README.md`, dieser Datei und allen readmes, committet, taggt, pusht und erstellt das GitHub-Release mit ZIP-Asset
@@ -172,6 +172,7 @@ In UpdraftPlus kann ein Set als „nur manuell löschen“ gesperrt werden (Feld
 
 | Version | Wichtigste Änderung |
 |---------|---------------------|
+| 2.13.7 | Übersetzungen für Spanisch, Portugiesisch (Brasilien), Niederländisch, Polnisch, Japanisch und Chinesisch samt lokalisierten `readme-<locale>.txt` |
 | 2.13.6 | Quellsprache jetzt Englisch (de/da/it/fr als Übersetzungen), Update-Checker 6.x in `lib/`, lokalisiertes „Details ansehen“-Popup mit Sprach-Fallback, Plugin URI auf GitHub, `bump-version.sh` durch `release.sh` ersetzt |
 | 2.13.5 | Update-Checker wird nur noch im Backend, bei Cron und in WP-CLI geladen (im Frontend rund 20 PHP-Dateien weniger pro Aufruf) |
 | 2.13.4 | Layout: Formular breiter (Spalten 3:2), Staffel-Zeilen brechen nicht um, unter 1100 px stehen Formular und Übersicht untereinander |
